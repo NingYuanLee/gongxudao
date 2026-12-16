@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: 自检（格式、编译、测试、Python 语法、文档引用）
+        shell: pwsh
+        run: ./scripts/check.ps1
+
+      - name: clippy（告警即失败）
+        shell: pwsh
+        run: cargo clippy --all-targets --locked -- -D warnings

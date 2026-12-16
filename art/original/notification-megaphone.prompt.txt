@@ -1,0 +1,7 @@
+Tool: built-in image_gen.imagegen (transparent_background=true).
+Style reference: art/original/gongxudao-poses.png. Original character artwork is unchanged.
+Saved asset: assets/notification-megaphone.png (1536 x 1024 RGBA).
+The runtime downsamples the prop once and attaches it to the original rig.
+
+Prompt:
+Use case: stylized-concept. Asset type: transparent isolated prop sprite for an existing hand-painted 2D desktop pet. Reference image is STYLE REFERENCE ONLY: preserve its watercolor paper grain, dark teal organic outlines, warm coral red scarf and gold bell color vocabulary. Generate ONE isolated LARGE HANDHELD MEGAPHONE, no character, no paws, no hands, no limbs, no lettering. Side view pointing to viewer's RIGHT, with narrow mouthpiece at left upper middle and large flared oval bell at right. Coral-red body, warm cream inner cone, muted gold trim, a short vertical handle underneath the left half. Cute, round and soft, hand painted and slightly irregular outlines, same illustrated softness as original pet. The megaphone must be a clear recognisable standalone object, use most of canvas with a modest transparent margin. True transparent alpha background, no shadow backdrop, no glow, no sound waves or extra objects. No characters, no body parts, no text, no watermark. This will be attached to the original pet rig and animated in code; do not redraw the pet.

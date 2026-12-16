@@ -1,0 +1,5 @@
+# 格式化基准：与 2026-12-11 全量格式化（提交 a4d6b03）使用的 rustfmt 默认配置一致。
+# 固定这几项，避免以后升级 rustfmt 时默认行为变化导致整库重新排版。
+edition = "2021"
+max_width = 100
+use_small_heuristics = "Default"

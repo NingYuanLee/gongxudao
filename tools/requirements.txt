@@ -1,0 +1,13 @@
+# 烘焙脚本的 Python 依赖。版本会直接改变产出的美术，不能随意升级。
+#
+# opencv-python 4.14.0.94：本机实测（Python 3.14 / numpy 2.5.5）下四个烘焙脚本
+#   全部跑通，13 张图集里 12 张与仓库已提交的 assets/ 素材逐字节一致。换成
+#   opencv-python 5.1.0.95 后光流结果改变，产出的图集最大像素差达 255：过渡帧由
+#   DIS 光流推算，光流实现随 OpenCV 版本变化。
+#
+# numpy：脚本原本按 1.x 的标量类型提升规则编写（np.sin(np.pi*t) 这类 numpy 标量与
+#   float32 数组运算，1.x 得 float32，2.x 得 float64），numpy 2.x 下两个脚本直接报错。
+#   现已把这些标量显式转成 Python float，恢复 1.x 的行为，numpy 2.x 可直接使用。
+#
+# 换版本后先设置 GONGXUDAO_ASSETS 指向临时副本再跑，确认产出与已提交素材一致。
+opencv-python==4.14.0.94
