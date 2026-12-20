@@ -1251,8 +1251,20 @@ def check_library(page):
         b.click();
         const n=Number(b.textContent);
         const parts=[...$('stack').querySelectorAll('[data-part]')].map(el=>el.dataset.part);
-        if(parts.join()!=Object.keys(X.model(n)).join()||$('stack').querySelector('image,use,img')||
-           $('checks').children.length!==parts.length)throw Error('分层图不匹配 '+n);
+        // 颅顶轮廓单独放在耳后。核对原始路径和画序，不能简单忽略新增笔触。
+        const model=X.model(n),expected=Object.keys(model);
+        const ear=expected.findIndex(k=>k.startsWith('ear'));
+        const rim=$('stack').querySelectorAll('[data-part="headRim"]');
+        if(ear>=0&&model.head?.art.crown){
+          expected.splice(ear,0,'headRim');
+          if(rim.length!==1||rim[0].children.length!==1||
+             rim[0].querySelector('path')?.getAttribute('d')!==model.head.art.crown)
+            throw Error('头顶轮廓未按原稿分层 '+n);
+        }
+        const toggles=[...$('checks').children].map(el=>el.dataset.key);
+        if(parts.join()!==expected.join()||$('stack').querySelector('image,use,img')||
+           toggles.reverse().join()!==parts.join())
+          throw Error('分层图不匹配 '+n+' 预期 '+expected.join()+' 实际 '+parts.join());
       }
       if($('pick').children.length!==33)throw Error('缺少区域');
       const modes=$('rigModes').children;
