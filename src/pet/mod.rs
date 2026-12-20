@@ -1251,7 +1251,7 @@ impl Pet {
                     || (frame.home.is_some()
                         && (frame.clip == "playRoll") == (image.frame.clip == "playRoll")))
                     && self.correct_pull_frame(frame, image.frame)
-                    && (self.hold.active() || image.frame.zoom == [1.; 2])
+                    && self.hold.accepts(&image.frame)
             }),
             Err(error) => {
                 eprintln!("{error}");

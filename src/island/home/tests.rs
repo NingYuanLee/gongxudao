@@ -282,8 +282,15 @@ unsafe fn check_hold(island: &mut Island, pet: &mut pet::Pet, out: Option<&std::
     assert!(island.last_tap.is_none() && island.pet_drag.is_none());
     let mut stage = 0;
     let mut blew = false;
+    let mut reached = [None; 3];
+    let mut last_phase = -1.;
+    let released = Instant::now();
     for _ in 0..130 {
         let f = pet.test_game_frame().unwrap();
+        if f.clip == "puffUp" {
+            assert!(f.live[1] >= last_phase, "放气时收到了较早的吸气相位");
+            last_phase = f.live[1];
+        }
         if f.clip == "puffUp" && f.live[1] > 0.045 && f.live[1] < 0.174 {
             if !blew {
                 mark(pet, 7);
@@ -297,14 +304,16 @@ unsafe fn check_hold(island: &mut Island, pet: &mut pet::Pet, out: Option<&std::
             2 => [sx, sy] == [1.; 2],
             _ => false,
         } {
+            reached[stage] = Some(released.elapsed());
             stage += 1;
-            mark(pet, stage + 3);
+            mark(pet, stage as i32 + 3);
             if stage == 3 {
                 break;
             }
         }
         std::thread::sleep(Duration::from_millis(12));
     }
+    eprintln!("松手后压扁、上弹、归位 {reached:?}，末次放气相位 {last_phase:.3}");
     assert!(blew, "缩小时缺少放气动作");
     assert_eq!(stage, 3, "回弹不完整");
     let end = pet.contact_rect();

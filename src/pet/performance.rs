@@ -180,7 +180,7 @@ impl RestPaint {
         }
         if let Some((old, size, at)) = self.last {
             if now >= at
-                && now - at < 0.048
+                && now - at < 0.5
                 && core == size
                 && f.from == old.from
                 && f.to == old.to
@@ -214,7 +214,15 @@ impl RestPaint {
                     .zip(weights)
                     .map(|((&a, b), k)| (a - b).abs() * k)
                     .fold(0.0, f32::max);
-                if shift * factor < 0.18 {
+                // 完全静止时只做低频保底重画。表情有独立时间轴，保留原来的更新精度。
+                let (window, pixels) = if f.face > 0 {
+                    (0.048, 0.18)
+                } else {
+                    (0.092, 0.30)
+                };
+                if (shift == 0. && f.progress == old.progress)
+                    || (now - at < window && shift * factor < pixels)
+                {
                     return false;
                 }
             }
@@ -235,7 +243,7 @@ mod tests {
         f.live[9] = 0.01;
         assert!(!q.required(f, 180, 0.016, true));
         assert!(!q.required(f, 180, 0.033, true));
-        assert!(q.required(f, 180, 0.050, true));
+        assert!(!q.required(f, 180, 0.050, true));
         f.live[2] = 0.1;
         assert!(q.required(f, 180, 0.066, true));
         f.face = 1;
@@ -251,5 +259,32 @@ mod tests {
         f.clip = "transition";
         assert!(q.required(f, 110, 0.18, true));
         assert!(q.required(f, 110, 0.2, true));
+    }
+    #[test]
+    fn rest_budget_is_cumulative_and_applies_only_to_visible_channels() {
+        let mut q = RestPaint::default();
+        let mut f = Frame::new(0, 0, 0, "stand");
+        f.tucked = true;
+        assert!(q.required(f, 110, 0., true));
+        f.live[5] = 40.;
+        assert!(!q.required(f, 110, 0.42, true));
+        assert!(q.required(f, 110, 0.51, true));
+        f.live[3] = 0.25;
+        assert!(!q.required(f, 110, 0.526, true));
+        f.live[3] = 0.5;
+        assert!(q.required(f, 110, 0.543, true));
+        f.live[4] = 0.07;
+        assert!(!q.required(f, 110, 0.6, true));
+        assert!(q.required(f, 110, 0.643, true));
+        f.face = 2;
+        assert!(q.required(f, 110, 0.660, true));
+        f.progress = 0.01;
+        assert!(q.required(f, 110, 0.710, true));
+        assert!(q.required(f, 220, 0.726, true));
+        f.live[3] += 0.26;
+        assert!(q.required(f, 220, 0.743, true));
+        f.motions.toggle(crate::config::follow::Motion::RightEar);
+        assert!(q.required(f, 220, 0.760, true));
+        assert!(q.required(f, 220, 0.761, false));
     }
 }

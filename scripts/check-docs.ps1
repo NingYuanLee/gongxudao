@@ -6,19 +6,29 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
-$skip = '(^|[\\/])(target|dist)[\\/]|(^|[\\/])\.'
-
-$docs = Get-ChildItem -Path $root -Recurse -Filter *.md -File |
-    Where-Object { $_.FullName.Substring($root.Length + 1) -notmatch $skip }
-
+# 先跳过构建输出再进入子目录，避免文档检查遍历整个编译缓存和各轮导出的动画帧。
 $known = @{}
-Get-ChildItem -Path $root -Recurse -File |
-    Where-Object { $_.FullName.Substring($root.Length + 1) -notmatch $skip } |
-    ForEach-Object {
-        $rel = $_.FullName.Substring($root.Length + 1).Replace('\', '/')
+$docs = [System.Collections.Generic.List[IO.FileInfo]]::new()
+$pending = [System.Collections.Generic.Stack[IO.DirectoryInfo]]::new()
+$pending.Push([IO.DirectoryInfo]::new($root))
+while ($pending.Count -gt 0) {
+    foreach ($item in $pending.Pop().EnumerateFileSystemInfos()) {
+        if ($item.Name.StartsWith('.') -or ($item.Attributes -band [IO.FileAttributes]::Hidden)) {
+            continue
+        }
+        if ($item -is [IO.DirectoryInfo]) {
+            if ($item.Name -notin 'target', 'dist' -and
+                !($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                $pending.Push($item)
+            }
+            continue
+        }
+        $rel = $item.FullName.Substring($root.Length + 1).Replace('\', '/')
         $known[$rel] = $true
-        $known[$_.Name] = $true
+        $known[$item.Name] = $true
+        if ($item.Extension -eq '.md') { $docs.Add($item) }
     }
+}
 
 foreach ($doc in $docs) {
     $text = Get-Content -LiteralPath $doc.FullName -Raw -Encoding utf8

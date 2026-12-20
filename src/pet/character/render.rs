@@ -24,6 +24,12 @@ struct Stamp {
     local: Transform,
     scale: f32,
     last: u64,
+    oversized: bool,
+}
+
+// 原尺寸的最后一拍仍是放气动画。等这一拍显示后才恢复跟随的采样精度。
+fn zoom_pass(frame: &Frame) -> bool {
+    frame.clip == "puffUp" || frame.zoom != [1.; 2]
 }
 
 #[derive(Default)]
@@ -31,7 +37,8 @@ struct Storage {
     tick: u64,
     weight: usize,
     pixel_ratio: f32,
-    magnified: bool,
+    zooming: bool,
+    oversized: bool,
     stamps: HashMap<String, Stamp>,
     layers: Vec<(Pixmap, u64)>,
     literals: Literals,
@@ -45,14 +52,22 @@ impl Storage {
         };
         let ratio = size as f32 / side as f32;
         // Integer window sizes can differ by a fraction of a DIP when entering the window.
-        if (self.pixel_ratio - ratio).abs() > 0.025 || self.magnified && frame.zoom == [1.; 2] {
-            self.magnified = false;
+        let zooming = zoom_pass(frame);
+        if (self.pixel_ratio - ratio).abs() > 0.025 {
             self.stamps.clear();
             self.weight = 0;
             self.pixel_ratio = ratio;
+        } else if self.zooming && !zooming {
+            // 回归跟随时只丢弃大画布临时生成的笔触，保留普通眼睛、毛发和配饰的采样。
+            self.stamps.retain(|_, mark| {
+                if mark.oversized {
+                    self.weight -= mark.pix.weight();
+                }
+                !mark.oversized
+            });
         }
-        // 只在显著放大时标记。恢复常规尺寸后释放高分辨率的水彩笔触。
-        self.magnified |= edge as f32 > 3. * size as f32 && frame.zoom != [1.; 2];
+        self.zooming = zooming;
+        self.oversized = zooming && edge > 3 * size;
         // A prop or an isolated fade can temporarily need more layers than
         // the following pose, even when the window dimensions stay identical.
         self.layers
@@ -148,7 +163,7 @@ impl<'a> Renderer<'a> {
     ) -> Result<Vec<u8>, String> {
         let external = Document::parse(&art.xml).map_err(|e| format!("无效动作图层 {e}"))?;
         let side = frame.surface_side(size);
-        let zooming = frame.zoom != [1.; 2];
+        let zooming = zoom_pass(frame);
         // 大尺寸直接按实际像素栅格化矢量原稿，避免为放大时的每一帧申请四倍画布。
         let sampling = if zooming && side > 256 { 1 } else { 2 };
         let edge = side * sampling;
@@ -484,6 +499,7 @@ impl<'a> Drawing<'a, '_> {
                 local,
                 scale: scale.max(need),
                 last: self.cache.tick,
+                oversized: self.cache.oversized,
             },
         );
     }
@@ -501,8 +517,31 @@ mod tests {
                 local: Transform::identity(),
                 scale: 1.,
                 last: cache.tick,
+                oversized: cache.oversized,
             },
         );
+    }
+
+    #[test]
+    fn hold_lands_warm_and_only_releases_oversized_brushes() {
+        let mut cache = Storage::default();
+        let stand = Frame::new(0, 0, 0, "stand");
+        cache.start(&stand, 162, 324);
+        touch(&mut cache, "eye");
+        let before = cache.weight;
+        let mut puff = Frame::new(5, 0, 0, "puffUp");
+        puff.zoom = [3.8; 2];
+        cache.start(&puff, 162, puff.surface_side(162));
+        touch(&mut cache, "large");
+        puff.zoom = [1.; 2];
+        cache.start(&puff, 162, 324);
+        assert_eq!(cache.weight, 2 * before);
+        assert!(cache.stamps.contains_key("eye"));
+        assert!(cache.stamps.contains_key("large"));
+        cache.start(&stand, 162, 324);
+        assert_eq!(cache.weight, before);
+        assert!(cache.stamps.contains_key("eye"));
+        assert!(!cache.stamps.contains_key("large"));
     }
 
     #[test]

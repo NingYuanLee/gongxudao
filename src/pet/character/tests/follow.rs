@@ -203,3 +203,80 @@ fn follow_sheets() {
     }
     eprintln!("checked {count} follow expression samples");
 }
+
+#[test]
+#[ignore = "逐格比较站稳后保留的画面和未合帧的真实像素"]
+fn resting_follow_pixels() {
+    use crate::config::follow::Motion;
+    use crate::pet::{behavior::Controller, performance::RestPaint};
+    let data = engine::sections().unwrap();
+    let e = engine::Engine::new(data[0]).unwrap();
+    let bank = engine::decode(data[1]).unwrap();
+    let doc = roxmltree::Document::parse(&bank).unwrap();
+    let mut render = Renderer::new(&doc, &data[2..]);
+    let mut prefs = Follow::default();
+    prefs.motions.toggle(Motion::Peek);
+    for (tucked, core) in [(true, 110), (false, 180)] {
+        let mut errors = Vec::new();
+        for pose in 0..33 {
+            let angle = (pose - 1) as f32 * std::f32::consts::TAU / 16.;
+            let r = if pose == 0 {
+                0.
+            } else if pose <= 16 {
+                1.8
+            } else {
+                4.
+            };
+            let mut input = Controller::default();
+            input.set_motions(prefs.motions);
+            let mut policy = RestPaint::default();
+            let mut shown = Vec::new();
+            // 固定每个方向的指针，错开采样时间，覆盖不同的耳尖、眼睑和呼吸相位。
+            let start = 108 + pose * 11;
+            for i in 0..start + 30 {
+                let p = input.update(angle.cos() * r, angle.sin() * r, 1. / 60., 0);
+                if i < start {
+                    continue;
+                }
+                assert_eq!(input.region(), pose);
+                let mut f = Frame::new(0, pose, pose, "stand");
+                f.attention(p, None, tucked, 1.);
+                f.motions = prefs.motions;
+                let raw = render.paint(&f, &e.frame(&f).unwrap(), core).unwrap();
+                if policy.required(f, core, i as f64 / 60., true) {
+                    shown = raw;
+                    continue;
+                }
+                assert_eq!(shown.len(), raw.len());
+                // 只统计两帧中至少有一次着墨的像素，不拿透明边距稀释误差。
+                let (mut delta, mut count) = (0usize, 0usize);
+                for (a, b) in raw.as_chunks::<4>().0.iter().zip(shown.as_chunks::<4>().0) {
+                    if a[3] != 0 || b[3] != 0 {
+                        delta += a
+                            .iter()
+                            .zip(b)
+                            .map(|(u, v)| u.abs_diff(*v) as usize)
+                            .sum::<usize>();
+                        count += 4;
+                    }
+                }
+                assert!(count > 0);
+                let mean = delta as f32 / count as f32;
+                assert!(
+                    mean < 7.,
+                    "pose={pose}, tucked={tucked}, i={i}, error={mean}"
+                );
+                errors.push(mean);
+            }
+        }
+        assert!(!errors.is_empty());
+        errors.sort_by(f32::total_cmp);
+        let p95 = errors[errors.len() * 95 / 100];
+        eprintln!(
+            "tucked={tucked}, merged {}/990, visible RGBA MAE p95={p95:.3} max={:.3}",
+            errors.len(),
+            errors.last().unwrap()
+        );
+        assert!(p95 < 3.);
+    }
+}
