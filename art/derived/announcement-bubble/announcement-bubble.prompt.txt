@@ -1,0 +1,3 @@
+原画及完整提示词见 art/original/reference/bubble/announcement-bubble.prompt.txt。
+透明抠图 announcement-bubble-cutout.png 由原画去背生成。tools/bake_bubble.py 以此图为输入，生成 assets/announcement-bubble/ 下的九宫格切片及布局文件。
+同目录 announcement-bubble-preview.png 仅供检查。

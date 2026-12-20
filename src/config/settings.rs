@@ -14,17 +14,61 @@ use windows_sys::Win32::{
 pub const SPEEDS: &[f32] = &[0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
 /// 动画播放速度的默认值，同时是动画通道在未设置时的兜底速度。
 pub const PLAYBACK_SPEED: f32 = 1.25;
+/// 专注、短休息、长休息，单位为分钟。
+pub const POMODORO_MINUTES: [u8; 3] = [25, 5, 15];
+/// 自由态松手惯性的默认值与可调范围：拖拽力度为倍率档位（0 表示松手即停），
+/// 阻尼为反向加速度（DIP/s²，非负整数，0 表示不减速），
+/// 恢复系数为碰撞后保留的速度百分比（0–100 的整数，100 为完全弹性碰撞）。
+pub const DRAG_STRENGTHS: &[f32] = &[0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+pub const DEFAULT_DRAG_STRENGTH: f32 = 1.0;
+pub const DEFAULT_DRAG_DAMPING: u32 = 2000;
+pub const DEFAULT_WIND: u32 = 720;
+pub const MAX_WIND: u32 = 4000;
+pub const DEFAULT_DRAG_RESTITUTION: u8 = 75;
 const BEIJING: &str = "China Standard Time";
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Difficulty {
+    Assist,
+    #[default]
+    Standard,
+    Challenge,
+}
+impl Difficulty {
+    pub const ALL: [Self; 3] = [Self::Assist, Self::Standard, Self::Challenge];
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Assist => "assist",
+            Self::Standard => "standard",
+            Self::Challenge => "challenge",
+        }
+    }
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Assist => "开挂",
+            Self::Standard => "标准",
+            Self::Challenge => "挑战",
+        }
+    }
+}
 #[derive(Clone, Debug, PartialEq)]
 pub struct Settings {
     pub animation_speed: f32,
+    pub follow: super::follow::Follow,
+    pub pomodoro_minutes: [u8; 3],
+    pub cuju_auto: bool,
+    pub cuju_difficulty: Difficulty,
+    pub drag_strength: f32,
+    pub drag_damping: u32,
+    pub cuju_wind: u32,
+    pub drag_restitution: u8,
     pub time_zone: String,
     pub weather_enabled: bool,
     pub system_notifications_enabled: bool,
+    pub clipboard_enabled: bool,
     pub dock: Option<crate::config::dock::Position>,
     pub pet_free: bool,
-    pub pet_slot: crate::config::dock::PetSlot,
+    pub island_collapsed: bool,
     pub pet_position: Option<crate::config::dock::PetPosition>,
     pub theme: crate::config::theme::Choice,
 }
@@ -33,12 +77,21 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             animation_speed: PLAYBACK_SPEED,
+            follow: Default::default(),
+            pomodoro_minutes: POMODORO_MINUTES,
+            cuju_auto: true,
+            cuju_difficulty: Difficulty::default(),
+            drag_strength: DEFAULT_DRAG_STRENGTH,
+            drag_damping: DEFAULT_DRAG_DAMPING,
+            cuju_wind: DEFAULT_WIND,
+            drag_restitution: DEFAULT_DRAG_RESTITUTION,
             time_zone: BEIJING.into(),
             weather_enabled: false,
             system_notifications_enabled: true,
+            clipboard_enabled: true,
             dock: None,
             pet_free: false,
-            pet_slot: crate::config::dock::PetSlot::Left,
+            island_collapsed: false,
             pet_position: None,
             theme: crate::config::theme::Choice::Dark,
         }
@@ -95,6 +148,29 @@ pub fn time_zones() -> &'static [TimeZone] {
     })
 }
 
+fn parse_choice(raw: &str, choices: &[f32]) -> Option<f32> {
+    let value = raw.trim().parse::<f32>().ok()?;
+    choices.contains(&value).then_some(value)
+}
+
+/// 阻尼系数只接受不小于 0 的整数（DIP/s²，0 表示不减速）。
+pub fn parse_drag_damping(raw: &str) -> Option<u32> {
+    raw.trim().parse::<u32>().ok()
+}
+
+pub fn parse_wind(raw: &str) -> Option<u32> {
+    parse_drag_damping(raw).filter(|v| *v <= MAX_WIND)
+}
+
+/// 恢复系数只接受 0–100 的整数（百分比）。
+pub fn parse_drag_restitution(raw: &str) -> Option<u8> {
+    raw.trim()
+        .parse::<u32>()
+        .ok()
+        .filter(|value| *value <= 100)
+        .map(|value| value as u8)
+}
+
 fn parse(text: &str) -> Settings {
     let mut result = Settings::default();
     let (mut edge, mut fraction, mut monitor_x, mut monitor_y) = (None, None, None, None);
@@ -104,11 +180,63 @@ fn parse(text: &str) -> Settings {
             continue;
         };
         match key.trim().trim_start_matches('\u{feff}') {
+            "follow_face" => result.follow.face = value.trim().parse().ok().filter(|&n| n < 8),
+            "follow_micro_off" => result.follow.motions = super::follow::Motions::parse(value),
+            "cuju_difficulty" => {
+                let value = if value.trim() == "easy" {
+                    "assist"
+                } else {
+                    value.trim()
+                };
+                if let Some(level) = Difficulty::ALL
+                    .into_iter()
+                    .find(|s| s.key() == value.trim())
+                {
+                    result.cuju_difficulty = level;
+                }
+            }
+            "cuju_auto" => {
+                if let Ok(v) = value.trim().parse::<bool>() {
+                    result.cuju_auto = v;
+                }
+            }
+            "pomodoro_minutes" => {
+                let mut parts = value.split(',');
+                for minutes in &mut result.pomodoro_minutes {
+                    if let Some(v) = parts
+                        .next()
+                        .and_then(|v| v.trim().parse::<u8>().ok())
+                        .filter(|v| (1..=99).contains(v))
+                    {
+                        *minutes = v;
+                    }
+                }
+            }
             "animation_speed" => {
                 if let Ok(speed) = value.trim().parse::<f32>() {
                     if SPEEDS.contains(&speed) {
                         result.animation_speed = speed;
                     }
+                }
+            }
+            "drag_strength" => {
+                if let Some(value) = parse_choice(value, DRAG_STRENGTHS) {
+                    result.drag_strength = value;
+                }
+            }
+            "cuju_wind" => {
+                if let Some(value) = parse_wind(value) {
+                    result.cuju_wind = value;
+                }
+            }
+            "drag_damping" => {
+                if let Some(value) = parse_drag_damping(value) {
+                    result.drag_damping = value;
+                }
+            }
+            "drag_restitution" => {
+                if let Some(value) = parse_drag_restitution(value) {
+                    result.drag_restitution = value;
                 }
             }
             "time_zone" if time_zones().iter().any(|z| z.key == value.trim()) => {
@@ -118,6 +246,7 @@ fn parse(text: &str) -> Settings {
             "system_notifications_enabled" => {
                 result.system_notifications_enabled = value.trim() == "true"
             }
+            "clipboard_enabled" => result.clipboard_enabled = value.trim() == "true",
             "theme" => {
                 if let Some(choice) = crate::config::theme::Choice::parse(value.trim()) {
                     result.theme = choice;
@@ -146,11 +275,7 @@ fn parse(text: &str) -> Settings {
                     .filter(|v| (-1_000_000..=1_000_000).contains(v))
             }
             "pet_free" => result.pet_free = value.trim() == "true",
-            "pet_slot" => {
-                if let Some(slot) = crate::config::dock::PetSlot::parse(value.trim()) {
-                    result.pet_slot = slot;
-                }
-            }
+            "island_collapsed" => result.island_collapsed = value.trim() == "true",
             "pet_x" => {
                 pet_x = value
                     .trim()
@@ -219,14 +344,35 @@ fn save_to(settings: &Settings, path: &Path) -> io::Result<()> {
         "animation_speed={}\ntime_zone={}\nweather_enabled={}\n",
         settings.animation_speed, settings.time_zone, settings.weather_enabled
     )?;
+    writeln!(
+        file,
+        "drag_strength={}\ndrag_damping={}\ndrag_restitution={}",
+        settings.drag_strength, settings.drag_damping, settings.drag_restitution
+    )?;
+    writeln!(file, "cuju_auto={}", settings.cuju_auto)?;
+    writeln!(file, "cuju_difficulty={}", settings.cuju_difficulty.key())?;
+    writeln!(file, "cuju_wind={}", settings.cuju_wind)?;
+    let [focus, short, long] = settings.pomodoro_minutes;
+    writeln!(file, "pomodoro_minutes={focus},{short},{long}")?;
+    if let Some(face) = settings.follow.face {
+        writeln!(file, "follow_face={face}")?;
+    }
+    if settings.follow.motions != Default::default() {
+        writeln!(
+            file,
+            "follow_micro_off={}",
+            settings.follow.motions.disabled()
+        )?;
+    }
     writeln!(file, "theme={}", settings.theme.name())?;
     writeln!(
         file,
         "system_notifications_enabled={}",
         settings.system_notifications_enabled
     )?;
+    writeln!(file, "clipboard_enabled={}", settings.clipboard_enabled)?;
     writeln!(file, "pet_free={}", settings.pet_free)?;
-    writeln!(file, "pet_slot={}", settings.pet_slot.name())?;
+    writeln!(file, "island_collapsed={}", settings.island_collapsed)?;
     if let Some(position) = settings.pet_position {
         writeln!(file, "pet_x={}\npet_y={}", position.x, position.y)?;
     }
@@ -300,6 +446,77 @@ mod tests {
     }
 
     #[test]
+    fn clipboard_listening_defaults_on_and_parses_off() {
+        assert!(Settings::default().clipboard_enabled);
+        assert!(!parse("clipboard_enabled=false").clipboard_enabled);
+        assert!(parse("clipboard_enabled=true").clipboard_enabled);
+        assert!(!parse("clipboard_enabled=yes").clipboard_enabled);
+    }
+
+    #[test]
+    fn drag_inertia_settings_fall_back_independently() {
+        let valid = parse("drag_strength=1.5\ndrag_damping=500\ndrag_restitution=95");
+        assert_eq!(valid.drag_strength, 1.5);
+        assert_eq!(
+            parse("cuju_difficulty=easy").cuju_difficulty,
+            Difficulty::Assist
+        );
+        assert_eq!(parse("cuju_wind=0").cuju_wind, 0);
+        assert_eq!(parse("cuju_wind=4001").cuju_wind, DEFAULT_WIND);
+        assert_eq!(parse("cuju_wind=-1").cuju_wind, DEFAULT_WIND);
+        assert_eq!(valid.drag_damping, 500);
+        assert_eq!(valid.drag_restitution, 95);
+        let extremes = parse("drag_strength=0\ndrag_damping=0\ndrag_restitution=100");
+        assert_eq!(extremes.drag_strength, 0.0);
+        assert_eq!(extremes.drag_damping, 0);
+        assert_eq!(extremes.drag_restitution, 100);
+        for bad in [
+            "drag_strength=NaN",
+            "drag_strength=9",
+            "drag_damping=-5",
+            "drag_damping=0.25",
+            "drag_damping=inf",
+            "drag_restitution=101",
+            "drag_restitution=-1",
+            "drag_restitution=0.95",
+        ] {
+            let parsed = parse(&format!("animation_speed=2.5\n{bad}"));
+            assert_eq!(
+                parsed,
+                Settings {
+                    animation_speed: 2.5,
+                    ..Settings::default()
+                },
+                "{bad}"
+            );
+        }
+        let mixed = parse("drag_strength=0.5\ndrag_damping=bad\ndrag_restitution=100");
+        assert_eq!(mixed.drag_strength, 0.5);
+        assert_eq!(mixed.drag_damping, DEFAULT_DRAG_DAMPING);
+        assert_eq!(mixed.drag_restitution, 100);
+        assert_eq!(parse("drag_restitution=0").drag_restitution, 0);
+    }
+
+    #[test]
+    fn drag_input_parsers_accept_only_integer_ranges() {
+        assert_eq!(parse_drag_damping("500"), Some(500));
+        assert_eq!(parse_drag_damping(" 1 "), Some(1));
+        assert_eq!(parse_drag_damping("0"), Some(0));
+        assert_eq!(parse_drag_damping(" 0 "), Some(0));
+        assert_eq!(parse_drag_damping("-5"), None);
+        assert_eq!(parse_drag_damping("0.25"), None);
+        assert_eq!(parse_drag_damping(""), None);
+        assert_eq!(parse_drag_damping("99999999999999999999"), None);
+        assert_eq!(parse_drag_restitution("0"), Some(0));
+        assert_eq!(parse_drag_restitution("75"), Some(75));
+        assert_eq!(parse_drag_restitution(" 100 "), Some(100));
+        assert_eq!(parse_drag_restitution("101"), None);
+        assert_eq!(parse_drag_restitution("-1"), None);
+        assert_eq!(parse_drag_restitution("0.95"), None);
+        assert_eq!(parse_drag_restitution(""), None);
+    }
+
+    #[test]
     fn incomplete_or_invalid_docking_does_not_override_other_preferences() {
         let prefix =
             "animation_speed=1.75\ndock_edge=left\ndock_monitor_x=-1000\ndock_monitor_y=500\n";
@@ -314,6 +531,11 @@ mod tests {
             assert_eq!(current.animation_speed, 1.75);
         }
         assert!(parse(&format!("{prefix}dock_fraction=0.25")).dock.is_some());
+    }
+
+    #[test]
+    fn previous_idle_preference_does_not_start_an_agent() {
+        assert_eq!(parse("wander_delay=30"), Settings::default());
     }
 
     #[test]
@@ -339,23 +561,31 @@ mod tests {
     }
 
     #[test]
-    fn pet_slot_round_trips_and_falls_back_independently() {
-        use crate::config::dock::PetSlot;
-        for slot in [
-            PetSlot::Left,
-            PetSlot::AfterGregorian,
-            PetSlot::AfterCalendar,
-            PetSlot::AfterClock,
-            PetSlot::AfterWeather,
-            PetSlot::Right,
-        ] {
-            assert_eq!(PetSlot::parse(slot.name()), Some(slot));
-            assert_eq!(parse(&format!("pet_slot={}", slot.name())).pet_slot, slot);
+    fn collapsed_island_is_independent_of_pet_position_and_legacy_slots() {
+        for legacy in ["right", "after_clock", "after_weather", "invalid"] {
+            let p = parse(&format!(
+                "pet_slot={legacy}\npet_free=true\npet_x=71\npet_y=32\nanimation_speed=2.5"
+            ));
+            assert!(!p.island_collapsed);
+            assert!(p.pet_free);
+            assert_eq!(p.pet_position.unwrap().x, 71);
+            assert_eq!(p.animation_speed, 2.5);
         }
-        let invalid = parse("pet_slot=inside\npet_free=true\nanimation_speed=2.5");
-        assert_eq!(invalid.pet_slot, PetSlot::Left);
-        assert!(invalid.pet_free);
-        assert_eq!(invalid.animation_speed, 2.5);
+        assert!(parse("island_collapsed=true").island_collapsed);
+        assert!(!parse("island_collapsed=error").island_collapsed);
+    }
+
+    #[test]
+    fn pomodoro_lengths_fall_back_independently() {
+        assert_eq!(parse("").pomodoro_minutes, [25, 5, 15]);
+        assert_eq!(
+            parse("pomodoro_minutes=0, 3,100").pomodoro_minutes,
+            [25, 3, 15]
+        );
+        assert_eq!(
+            parse("pomodoro_minutes=55,,bad").pomodoro_minutes,
+            [55, 5, 15]
+        );
     }
 
     #[test]
@@ -371,10 +601,19 @@ mod tests {
         let path = dir.path().join("nested/settings.ini");
         save_to(&Settings::default(), &path).unwrap();
         let settings = Settings {
+            follow: parse("follow_face=7\nfollow_micro_off=earR,peek,nose").follow,
             animation_speed: 2.0,
+            pomodoro_minutes: [40, 8, 20],
+            cuju_auto: false,
+            cuju_difficulty: Difficulty::Challenge,
+            drag_strength: 1.5,
+            drag_damping: 500,
+            cuju_wind: 1250,
+            drag_restitution: 95,
             time_zone: "Pacific Standard Time".into(),
             weather_enabled: true,
             system_notifications_enabled: false,
+            clipboard_enabled: false,
             dock: Some(crate::config::dock::Position {
                 edge: crate::config::dock::Edge::Right,
                 fraction: 0.4,
@@ -382,12 +621,30 @@ mod tests {
                 monitor_y: 500,
             }),
             pet_free: true,
-            pet_slot: crate::config::dock::PetSlot::AfterWeather,
+            island_collapsed: true,
             pet_position: Some(crate::config::dock::PetPosition { x: -240, y: 180 }),
             theme: crate::config::theme::Choice::System,
         };
         save_to(&settings, &path).unwrap();
         assert_eq!(parse(&fs::read_to_string(path).unwrap()), settings);
+    }
+
+    #[test]
+    fn follow_defaults_and_switches_persist_independently() {
+        use crate::config::follow::{Follow, Motion};
+        assert_eq!(parse("animation_speed=1.25").follow, Follow::default());
+        let a = parse("follow_face=99\nfollow_micro_off=foo,earR, blink,blink").follow;
+        assert_eq!(a.face, None);
+        assert_eq!(a.motions.disabled(), "earR,blink");
+        assert!(a.motions.enabled(Motion::LeftEar));
+        assert_eq!(parse("follow_face=0").follow.face, Some(0));
+        for (m, key) in Motion::ITEMS {
+            let mut follow = parse(&format!("follow_face=4\nfollow_micro_off={key}")).follow;
+            assert_eq!(follow.face, Some(4));
+            assert_eq!(follow.motions.disabled(), key);
+            follow.motions.toggle(m);
+            assert_eq!(follow.motions, Default::default());
+        }
     }
 
     #[test]

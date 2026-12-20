@@ -40,33 +40,30 @@ impl Choice {
 #[derive(Clone, Copy)]
 pub struct Palette {
     pub bg: u32,
-    pub field: u32,
+
     pub ink: u32,
     pub muted: u32,
     pub jade: u32,
     pub rule: u32,
-    pub pressed: u32,
 }
 const fn rgb(r: u32, g: u32, b: u32) -> u32 {
     r | (g << 8) | (b << 16)
 }
 pub const DARK: Palette = Palette {
     bg: rgb(19, 24, 26),
-    field: rgb(34, 41, 43),
+
     ink: rgb(237, 242, 236),
     muted: rgb(167, 180, 176),
     jade: rgb(161, 231, 196),
     rule: rgb(53, 63, 62),
-    pressed: rgb(74, 104, 91),
 };
 pub const LIGHT: Palette = Palette {
     bg: rgb(250, 246, 235),
-    field: rgb(241, 234, 218),
+
     ink: rgb(54, 62, 58),
     muted: rgb(106, 112, 101),
     jade: rgb(44, 110, 83),
     rule: rgb(215, 207, 187),
-    pressed: rgb(217, 229, 215),
 };
 static LIGHT_ACTIVE: AtomicBool = AtomicBool::new(false);
 pub fn is_light() -> bool {
@@ -89,23 +86,11 @@ pub fn channels(color: u32) -> [u8; 3] {
 pub fn bg() -> u32 {
     palette().bg
 }
-pub fn field() -> u32 {
-    palette().field
-}
 pub fn ink() -> u32 {
     palette().ink
 }
 pub fn muted() -> u32 {
     palette().muted
-}
-pub fn jade() -> u32 {
-    palette().jade
-}
-pub fn rule() -> u32 {
-    palette().rule
-}
-pub fn pressed() -> u32 {
-    palette().pressed
 }
 fn resolve(choice: Choice, system_light: bool) -> bool {
     match choice {

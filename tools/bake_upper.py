@@ -480,6 +480,36 @@ DOWN_ENDPOINT_BASE = (DOWN_HORIZONTAL_EDGES + DOWN_HEADINGS * (DOWN_STATES - 1))
 DOWN_HEAD_DIRECTIONS = tuple(range(8, -1, -1))
 
 
+def side_shape(coords,x,y,turn):
+    """Shape the waist in the standing painting's 192-unit local frame.
+    Leave the folded arms, collar and the last rows of the feet in place."""
+    rump=ease((y-28)/40)*(1-ease((y-105)/40))*(1-ease((x-24)/50))
+    belly=ease((y-72)/43)*(1-ease((y-119)/37))*ease((x-110)/42)
+    coords[:,:,0]-=rump*7.
+    coords[:,:,0]+=belly*(9.+5.*turn)
+    coords[:,:,1]+=belly*(5.+3.*turn)*(1-ease((y-138)/20))
+    # Tuck the lower apron above the planted feet, below the folded paws.
+    apron=ease((y-104)/34)*(1-ease((y-147)/19))*(1-turn)
+    coords[:,:,0]+=apron*ease((x-114)/51)*9.
+    coords[:,:,1]+=apron*ease((x-57)/40)*6.
+    return coords
+
+
+def slim_profile_hind_leg(image):
+    """Keep the toe calibration while filling out the calf below the hip."""
+    scale=.76
+    pivot=104.
+    x,y=grid[:,:,0],grid[:,:,1]
+    weight=ease((y-78)/48)*np.clip((112-x)/8,0,1)
+    sample=pivot+(x-pivot)/scale
+    coords=grid.copy()
+    calf=ease((y-108)/28)*(1-ease((y-151)/23))
+    coords[:,:,0]+=weight*(sample-x)*(1-.50*calf)
+    side_shape(coords,x,y,1.)
+    return cv2.remap(image,coords.astype(np.float32),None,cv2.INTER_LINEAR,
+                    borderValue=(0,0,0,0))
+
+
 def direct_down_body():
     standing=load("aligned-rig-parts")
     original=load("rig-parts")
@@ -492,6 +522,10 @@ def direct_down_body():
         upright=normalized(standing,None,direction,True,mirror)[0].astype(np.float32)
         if direction in (0, 8):
             upright=profile_standing_fur(upright)
+            facing=upright[:,::-1].copy() if direction==8 else upright
+            upright=slim_profile_hind_leg(facing)
+            if direction==8:
+                upright=upright[:,::-1].copy()
         # The profile endpoint uses the established forward-facing four-paw
         # crouch; the adjacent down-facing endpoint remains its own direction.
         if direction in (0, 8):

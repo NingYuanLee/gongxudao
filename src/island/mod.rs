@@ -1,27 +1,26 @@
 //! 主岛窗口：窗口过程、动作分发、消息循环与生命周期。
 //! 绘制辅助在 paint，停靠交互在 dock，各面板是同级子模块。
 use crate::commands::{
-    ACTION, APP_ASSISTANT, APP_PET_FREE, APP_SETTINGS, CLOSE_WEATHER, EXIT, FIRST_THEME,
-    FOLLOW_WEATHER, LAST_THEME, MENU, OPEN_NOTIFICATIONS, OPEN_WEATHER, PAT, PET_POINTER_DOWN,
-    PET_POINTER_MOVE, PET_POINTER_UP, RELAYOUT,
+    ACTION, APP_ASSISTANT, APP_PET_FREE, APP_SETTINGS, CLIPBOARD_CHANGED, CLOSE_CARDS, CUJU_AUTO,
+    CUJU_SCORES, EXIT, FIRST_THEME, FOLLOW_PANELS, HOME_TAP, LAST_THEME, MENU, OPEN_ALMANAC,
+    OPEN_CLIPBOARD, OPEN_NOTIFICATIONS, OPEN_POMODORO, OPEN_WEATHER, PET_ACTIONS, PET_CALL,
+    PET_CLIP_FIRST, PET_CLIP_LAST, PET_CUJU, PET_FACE_AUTO, PET_FACE_CALM, PET_FOLLOW,
+    PET_POINTER_DOWN, PET_POINTER_MOVE, PET_POINTER_UP, RELAYOUT, TOGGLE_ISLAND,
 };
-use crate::config::dock::PetSlot;
-use crate::config::theme::{bg, field, ink, jade, muted, rule};
+use crate::config::theme::{ink, muted};
 use crate::{
     config::settings,
     notify::sources,
     pet,
-    services::{battery_badge, bluetooth, calendar, codex, screen, weather},
+    services::{battery_badge, bluetooth, calendar, weather},
     wide,
 };
 use std::{
     ptr::{null, null_mut},
     sync::{
         atomic::{AtomicBool, Ordering},
-        mpsc::{self, Receiver},
         Arc,
     },
-    thread::JoinHandle,
 };
 use windows_sys::Win32::{
     Foundation::*,
@@ -30,27 +29,60 @@ use windows_sys::Win32::{
     UI::{Controls::*, HiDpi::*, Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
 
+mod alarm;
+mod assistant;
+use assistant::{ADD_TASK, EDIT_SAVE, PROBE, PROVIDERS, TASK_LIST, TASK_STATUS};
+mod bubble;
+mod clipboard_window;
+mod curtain;
 mod device_shelf;
 mod dock;
+mod home;
 mod information;
 mod notification_window;
 mod paint;
+mod panel;
+#[cfg(test)]
+mod panel_review;
+mod pet_input;
 mod scrollbar;
 mod settings_window;
 #[cfg(test)]
 mod tests;
+mod time_cards;
 mod weather_window;
 
 use paint::*;
+use panel::paint_button;
+
+fn clipboard_size(bytes: usize) -> String {
+    if bytes >= 1024 * 1024 {
+        format!("{:.1} MB", bytes as f64 / (1024.0 * 1024.0))
+    } else if bytes >= 1024 {
+        format!("{:.1} KB", bytes as f64 / 1024.0)
+    } else {
+        format!("{bytes} B")
+    }
+}
+
+fn clipboard_status() -> String {
+    let snapshot = crate::services::clipboard::snapshot();
+    if let Some(message) = snapshot.warning {
+        return message.to_owned();
+    }
+    if snapshot.entries.is_empty() {
+        "还没有记录".to_string()
+    } else {
+        format!(
+            "已保存 {} 条 · 本地占用 {}",
+            snapshot.entries.len(),
+            clipboard_size(snapshot.bytes)
+        )
+    }
+}
 
 const RESET_HOME: usize = 202;
 const NAV_FIRST: usize = 1000;
-const DEFAULT_OUTPUT: &str =
-    "输入问题后按 Enter 或点击「Codex 联网问答」，将本次主屏幕截图发送给 Codex。";
-const QUESTION: usize = 14;
-const OUTPUT: usize = 16;
-const STATUS: usize = 17;
-const CODEX: usize = 18;
 const SPEED: usize = 19;
 const TIME_ZONE: usize = 20;
 const SETTINGS_STATUS: usize = 21;
@@ -63,40 +95,40 @@ const BT_SETTINGS: usize = 27;
 const BT_LIST: usize = 28;
 const BT_STATUS: usize = 29;
 const BT_DETAILS: usize = 30;
+const CLIPBOARD_TOGGLE: usize = 60;
+const CLIPBOARD_CLEAR: usize = 61;
+const CLIPBOARD_STATUS: usize = 62;
+const CUJU_MODE: usize = 66;
+const SCORE_LIST: usize = 67;
+const SCORE_CLEAR: usize = 68;
+const LEVEL_FIRST: usize = 69;
+const LEVEL_LAST: usize = 71;
 const THEME: usize = 31;
 const NOTIFICATION_MODE: usize = 32;
 const FOLLOW_MODE: usize = 33;
 const MODE_STATUS: usize = 34;
 const TEST_NOTIFICATION: usize = 35;
+const DRAG_STRENGTH: usize = 36;
+const DRAG_DAMPING: usize = 37;
+const DRAG_RESTITUTION: usize = 38;
+const CUJU_WIND: usize = 260;
 const SYSTEM_NOTICE_SETTINGS: usize = 39;
 /// 每个消息来源占用两个控件 ID：先是授权开关，再是该来源的状态行。
 const SOURCE_CONTROL_BASE: usize = 40;
 /// 授权开关在来源行里的纵向位置与行距。
-const SOURCE_ROW_TOP: i32 = 118;
+const SOURCE_ROW_TOP: i32 = 102;
 const SOURCE_ROW_STEP: i32 = 64;
 const NOTICES_CHANGED: u32 = WM_APP + 11;
-const DEFAULT_QUESTION: &str = "请概括我当前屏幕上显示的内容。";
 const THEME_CHANGED: u32 = WM_APP + 9;
 /// 主岛主体高度（逻辑像素）。
 pub(super) const BODY_HEIGHT: i32 = 32;
 
-thread_local! {
-    /// UI 线程上的序仔状态：true 为自由活动，false 为钻入主岛。
-    static PET_FREE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-    /// UI 线程上钻入头部当前所在的插槽。
-    static PET_SLOT: std::cell::Cell<PetSlot> = const { std::cell::Cell::new(PetSlot::Left) };
-}
-pub(super) fn pet_free() -> bool {
-    PET_FREE.with(|flag| flag.get())
-}
-fn set_pet_free(free: bool) {
-    PET_FREE.with(|flag| flag.set(free));
-}
-pub(super) fn pet_slot() -> PetSlot {
-    PET_SLOT.with(|slot| slot.get())
-}
-fn set_pet_slot(slot: PetSlot) {
-    PET_SLOT.with(|current| current.set(slot));
+fn option_index(values: &[f32], value: f32, fallback: f32) -> usize {
+    values
+        .iter()
+        .position(|&v| v == value)
+        .or_else(|| values.iter().position(|&v| v == fallback))
+        .unwrap_or(0)
 }
 fn pointer_point(lp: LPARAM) -> POINT {
     POINT {
@@ -145,72 +177,6 @@ unsafe fn window_text(hwnd: HWND) -> String {
     let len = GetWindowTextW(hwnd, buffer.as_mut_ptr(), buffer.len() as i32);
     String::from_utf16_lossy(&buffer[..len as usize])
 }
-unsafe fn paint_button(item: &DRAWITEMSTRUCT) {
-    let d = dpi(item.hwndItem);
-    let disabled = item.itemState & ODS_DISABLED != 0;
-    let pressed = item.itemState & ODS_SELECTED != 0;
-    let id = item.CtlID as usize;
-    let navigation = (NAV_FIRST..NAV_FIRST + settings_window::PAGE_COUNT).contains(&id);
-    let selected =
-        navigation && settings_window::page(GetParent(item.hwndItem)) as usize == id - NAV_FIRST;
-    let primary = id == CODEX || selected;
-    let fill = if disabled {
-        field()
-    } else if pressed {
-        crate::config::theme::pressed()
-    } else if primary {
-        jade()
-    } else {
-        field()
-    };
-    let color = if disabled {
-        muted()
-    } else if primary && !pressed {
-        bg()
-    } else {
-        ink()
-    };
-    let dc = item.hDC;
-    // Owner-drawn controls own their corners as well.
-    let bg = CreateSolidBrush(bg());
-    FillRect(dc, &item.rcItem, bg);
-    DeleteObject(bg);
-    rounded(
-        dc,
-        item.rcItem,
-        scale(16, d),
-        fill,
-        if item.itemState & ODS_FOCUS != 0 {
-            ink()
-        } else {
-            fill
-        },
-    );
-    let f = font(
-        d,
-        if item.CtlID as usize == WEATHER_SOURCE {
-            11
-        } else {
-            14
-        },
-        600,
-        "Microsoft YaHei UI",
-    );
-    let old = SelectObject(dc, f);
-    SetBkMode(dc, TRANSPARENT as i32);
-    SetTextColor(dc, color);
-    let mut label_bounds = item.rcItem;
-    DrawTextW(
-        dc,
-        wide(&window_text(item.hwndItem)).as_ptr(),
-        -1,
-        &mut label_bounds,
-        DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP,
-    );
-    SelectObject(dc, old);
-    DeleteObject(f);
-}
-
 unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     if msg == crate::shell::tray::CALLBACK {
         crate::shell::tray::on_callback(hwnd, wp, lp);
@@ -243,8 +209,8 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
         }
         WM_WINDOWPOSCHANGED => {
             crate::shell::silhouette::sync(hwnd);
-            // 天气卡片锚定在主岛天气区域上，主岛一动就要跟着重新定位。
-            PostMessageW(hwnd, FOLLOW_WEATHER, 0, 0);
+            // 主岛与浮窗在同一轮移动时重新定位。
+            PostMessageW(hwnd, FOLLOW_PANELS, 0, 0);
             DefWindowProcW(hwnd, msg, wp, lp)
         }
         WM_SHOWWINDOW => {
@@ -275,6 +241,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
             0
         }
         WM_DESTROY => {
+            release_board();
             crate::shell::silhouette::uninstall(hwnd);
             PostQuitMessage(0);
             0
@@ -285,34 +252,41 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
 
 /// 序仔指针拖拽在主岛一侧保存的起点状态，用于阈值切换、吸附与外扩判定。
 struct PetDrag {
+    down_ms: u32,
+    held: std::time::Instant,
     pointer: POINT,
     rect: RECT,
     free_pos: Option<POINT>,
     grab: POINT,
     free_at_start: bool,
     moved: bool,
+    growing: bool,
 }
 struct Island {
     hwnd: HWND,
     panel: Option<settings_window::Window>,
-    pending: Option<Receiver<Result<String, String>>>,
+    assistant: assistant::Assistant,
     closing: Arc<AtomicBool>,
-    codex_worker: Option<JoinHandle<()>>,
     weather: weather::Controller,
     bluetooth: bluetooth::Controller,
     bluetooth_devices: Vec<bluetooth::Device>,
     bluetooth_status: String,
     bluetooth_error: Option<String>,
     notices: Option<notification_window::Window>,
+    clipboard_panel: Option<clipboard_window::Window>,
     weather_card: Option<weather_window::Window>,
-    bubble: notification_window::Bubble,
+    alarm: alarm::Controls,
+    time_card: Option<time_cards::Window>,
+    bubble: bubble::Bubble,
     shelf: device_shelf::Window,
     last_announcement_revision: u64,
     system_notices: crate::notify::system_notifications::Controller,
     source_active: u32,
     pet_free: bool,
-    pet_slot: PetSlot,
+    home: home::Motion,
     pet_drag: Option<PetDrag>,
+    last_tap: Option<pet_input::Tap>,
+    icon_frame: u64,
 }
 impl Island {
     unsafe fn new(hwnd: HWND) -> Result<Self, String> {
@@ -320,30 +294,33 @@ impl Island {
         let shelf = device_shelf::Window::new(hwnd)?;
         let preferences = settings::snapshot();
         let initial_free = preferences.pet_free;
-        let initial_slot = preferences.pet_slot;
-        set_pet_free(initial_free);
-        set_pet_slot(initial_slot);
+        let home = home::Motion::new(initial_free, preferences.island_collapsed);
+        crate::services::clipboard::init(hwnd, preferences.clipboard_enabled);
         let mut island = Self {
             hwnd,
             panel: None,
-            pending: None,
+            assistant: assistant::Assistant::new(),
             closing: Arc::new(AtomicBool::new(false)),
-            codex_worker: None,
             weather: weather::Controller::new(),
             bluetooth: bluetooth::Controller::new(),
             bluetooth_devices: Vec::new(),
             bluetooth_status: "正在读取…".into(),
             bluetooth_error: None,
             notices: None,
+            clipboard_panel: None,
             weather_card: None,
-            bubble: notification_window::Bubble::new(hwnd)?,
+            alarm: alarm::Controls::default(),
+            time_card: None,
+            bubble: bubble::Bubble::new(hwnd)?,
             shelf,
             last_announcement_revision: 0,
-            system_notices: crate::notify::system_notifications::Controller::new(),
+            system_notices: crate::notify::system_notifications::Controller::new(hwnd),
             source_active: sources::active_mask(),
             pet_free: initial_free,
-            pet_slot: initial_slot,
+            home,
             pet_drag: None,
+            last_tap: None,
+            icon_frame: u64::MAX,
         };
         island.layout();
         Ok(island)
@@ -368,7 +345,9 @@ impl Island {
                 Ok(panel) => {
                     self.panel = Some(panel);
                     self.sync_settings();
+                    self.set(BT_STATUS, &self.bluetooth_status);
                     self.populate_bluetooth(None, 0);
+                    self.probe_providers();
                 }
                 Err(error) => {
                     MessageBoxW(
@@ -384,6 +363,7 @@ impl Island {
         self.panel.as_ref().unwrap().show(target);
     }
     unsafe fn toggle_notifications(&mut self) {
+        self.close_cards();
         if let Some(window) = self.notices.as_ref().filter(|window| window.visible()) {
             window.hide();
             return;
@@ -405,9 +385,75 @@ impl Island {
         if let Some(window) = &mut self.notices {
             window.show(true);
         }
+        if let Some(panel) = &self.clipboard_panel {
+            panel.hide();
+        }
         self.bubble.hide();
     }
+    unsafe fn toggle_clipboard(&mut self) {
+        if let Some(card) = &self.time_card {
+            card.hide();
+        }
+        if let Some(window) = self.clipboard_panel.as_ref().filter(|w| w.visible()) {
+            window.hide();
+            return;
+        }
+        if self.clipboard_panel.is_none() {
+            match clipboard_window::Window::new(self.hwnd) {
+                Ok(window) => self.clipboard_panel = Some(window),
+                Err(error) => {
+                    MessageBoxW(
+                        self.hwnd,
+                        wide(&error).as_ptr(),
+                        wide("剪贴板面板无法打开").as_ptr(),
+                        MB_OK | MB_ICONERROR,
+                    );
+                    return;
+                }
+            }
+        }
+        if let Some(window) = &mut self.clipboard_panel {
+            window.show();
+        }
+        if let Some(window) = &self.notices {
+            window.hide();
+        }
+        if let Some(card) = &self.weather_card {
+            card.hide();
+        }
+        self.bubble.hide();
+    }
+    unsafe fn toggle_clipboard_enabled(&mut self) {
+        let mut current = settings::snapshot();
+        let enabled = !current.clipboard_enabled;
+        current.clipboard_enabled = enabled;
+        match settings::save(current) {
+            Ok(()) => {
+                crate::services::clipboard::set_enabled(enabled);
+                if let Some(w) = self.clipboard_panel.as_ref().filter(|w| w.visible()) {
+                    InvalidateRect(w.hwnd, null(), 0);
+                }
+                let toggle = self.child(CLIPBOARD_TOGGLE);
+                if !toggle.is_null() {
+                    InvalidateRect(toggle, null(), 0);
+                }
+                self.sync_clipboard();
+            }
+            Err(error) => {
+                self.set(SETTINGS_STATUS, "保存失败，已恢复原设置");
+                MessageBoxW(
+                    self.panel_hwnd(),
+                    wide(&error.to_string()).as_ptr(),
+                    wide("共序岛设置").as_ptr(),
+                    MB_OK | MB_ICONERROR,
+                );
+            }
+        }
+    }
     unsafe fn toggle_weather(&mut self) {
+        if let Some(card) = &self.time_card {
+            card.hide();
+        }
         if let Some(card) = self.weather_card.as_ref().filter(|card| card.visible()) {
             card.hide();
             return;
@@ -433,27 +479,94 @@ impl Island {
         if let Some(window) = &self.notices {
             window.hide();
         }
+        if let Some(panel) = &self.clipboard_panel {
+            panel.hide();
+        }
         if let Some(card) = &mut self.weather_card {
             card.show();
         }
     }
-    unsafe fn close_weather(&mut self) {
+    unsafe fn close_cards(&self) {
+        if let Some(card) = &self.time_card {
+            card.hide();
+        }
         if let Some(card) = self.weather_card.as_ref().filter(|card| card.visible()) {
             card.hide();
         }
     }
-    unsafe fn follow_weather(&mut self) {
+    unsafe fn follow_panels(&mut self) {
+        if let Some(card) = &self.time_card {
+            card.sync();
+        }
+        if let Some(window) = &mut self.notices {
+            window.sync();
+        }
         self.shelf.sync();
         if let Some(card) = &mut self.weather_card {
             card.sync();
         }
+        if let Some(panel) = &mut self.clipboard_panel {
+            panel.sync();
+        }
     }
-    unsafe fn notification_frame(&mut self, pet: &pet::Pet) {
+    unsafe fn notification_frame(&mut self, pet: &mut pet::Pet) {
+        self.animate_icons();
+        self.sync_alarm(pet);
+        self.hold_frame(pet);
+        self.assistant_frame(pet);
+        if pet.take_goal() {
+            self.dock_goal(pet);
+        }
+        self.sync_home(pet);
+        if let Some(position) = pet.take_landed() {
+            if self.pet_free && pet.is_free() {
+                self.persist_pet(true, Some(position));
+            }
+        }
+        if !pet.shouting() {
+            self.bubble.hide();
+            return;
+        }
+        let caption = if let Some(line) = pet.letter_caption() {
+            line
+        } else if pet.showing_alarm() {
+            match time_cards::countdown().map(|c| c.phase) {
+                Some(crate::services::pomodoro::Phase::Focus) => "专注完成，休息一下吧！",
+                _ => "休息结束，准备好了吗？",
+            }
+        } else {
+            crate::notify::notifications::ANNOUNCEMENT
+        };
+        self.bubble.caption(caption);
+        let pet_rect = pet.contact_rect();
+        let work = monitor_work_for(pet_rect);
         self.bubble.update(
-            pet.shouting()
-                && IsWindowVisible(self.hwnd) != 0
-                && !self.notices.as_ref().is_some_and(|w| w.visible()),
+            IsWindowVisible(self.hwnd) != 0
+                && !self.notices.as_ref().is_some_and(|w| w.visible())
+                && !self.clipboard_panel.as_ref().is_some_and(|w| w.visible()),
+            pet_rect,
+            work,
         );
+    }
+    /// 图标微动画按独立的 15 帧／秒节拍推进，只在节拍变化时让可见的图标区域失效。
+    unsafe fn animate_icons(&mut self) {
+        let frame = crate::icons::frame_index();
+        if frame == self.icon_frame {
+            return;
+        }
+        self.icon_frame = frame;
+        if let Some(card) = &self.time_card {
+            card.tick(std::time::Instant::now());
+        }
+        if home::view().needs_animation() && IsWindowVisible(self.hwnd) != 0 {
+            InvalidateRect(self.hwnd, null(), 0);
+        }
+        if let Some(card) = self.weather_card.as_ref() {
+            card.animate();
+        }
+        if let Some(panel) = self.panel.as_ref() {
+            panel.animate();
+        }
     }
     unsafe fn notices_changed(&mut self) {
         if let Some(window) = &mut self.notices {
@@ -461,11 +574,24 @@ impl Island {
         }
         InvalidateRect(self.hwnd, null(), 0);
     }
+    unsafe fn clipboard_changed(&mut self) {
+        if let Some(window) = &mut self.clipboard_panel {
+            window.sync();
+        }
+        self.sync_clipboard();
+        InvalidateRect(self.hwnd, null(), 0);
+    }
     unsafe fn poll_notifications(&mut self, pet: &mut pet::Pet) {
-        let latest = crate::notify::notifications::snapshot().alert_revision;
-        if latest > self.last_announcement_revision {
-            self.last_announcement_revision = latest;
-            pet.announce();
+        self.sync_alarm(pet);
+        let snapshot = crate::notify::notifications::snapshot();
+        if snapshot.alert_revision > self.last_announcement_revision {
+            let system = snapshot.last_system_alert > self.last_announcement_revision;
+            self.last_announcement_revision = snapshot.alert_revision;
+            if system {
+                pet.system_message();
+            } else if !pet.ringing() {
+                pet.announce();
+            }
             self.notices_changed();
             self.sync_mode(pet);
         }
@@ -509,12 +635,39 @@ impl Island {
             .position(|z| z.key == current.time_zone)
             .unwrap_or(0);
         SendMessageW(self.child(SPEED), CB_SETCURSEL, speed, 0);
+        let strength = option_index(
+            settings::DRAG_STRENGTHS,
+            current.drag_strength,
+            settings::DEFAULT_DRAG_STRENGTH,
+        );
+        SendMessageW(self.child(DRAG_STRENGTH), CB_SETCURSEL, strength, 0);
+        self.set(DRAG_DAMPING, &current.drag_damping.to_string());
+        self.set(CUJU_WIND, &current.cuju_wind.to_string());
+        self.set(DRAG_RESTITUTION, &current.drag_restitution.to_string());
         SendMessageW(self.child(TIME_ZONE), CB_SETCURSEL, zone, 0);
         let theme = crate::config::theme::CHOICES
             .iter()
             .position(|&choice| choice == current.theme)
             .unwrap_or(1);
         SendMessageW(self.child(THEME), CB_SETCURSEL, theme, 0);
+        self.sync_clipboard();
+    }
+    /// 把剪贴板历史条数与本地占用同步到设置页状态行。
+    unsafe fn sync_clipboard(&self) {
+        let status = self.child(CLIPBOARD_STATUS);
+        if status.is_null() {
+            return;
+        }
+        let clear = self.child(CLIPBOARD_CLEAR);
+        let data = crate::services::clipboard::snapshot();
+        let can_clear = !data.entries.is_empty() || data.warning.is_some();
+        if !clear.is_null() && (IsWindowEnabled(clear) != 0) != can_clear {
+            EnableWindow(clear, i32::from(can_clear));
+        }
+        let label = clipboard_status();
+        if window_text(status) != label {
+            self.set(CLIPBOARD_STATUS, &label);
+        }
     }
     unsafe fn sync_mode(&self, pet: &pet::Pet) {
         let child = self.child(MODE_STATUS);
@@ -522,30 +675,27 @@ impl Island {
             return;
         }
         let mode = pet.mode();
-        let label = format!(
-            "当前模式：{}{}",
-            mode.label(),
-            if mode == crate::pet::behavior::Mode::Notification {
-                "（鼠标跟随已暂停）"
-            } else {
-                ""
-            }
-        );
+        let label = pet.mode_status();
         if window_text(child) != label {
             self.set(MODE_STATUS, &label);
         }
-        EnableWindow(
-            self.child(NOTIFICATION_MODE),
-            (mode == crate::pet::behavior::Mode::Follow) as i32,
-        );
-        EnableWindow(
-            self.child(FOLLOW_MODE),
-            (mode == crate::pet::behavior::Mode::Notification) as i32,
-        );
+        use crate::pet::behavior::Mode;
+        for (id, target) in [
+            (FOLLOW_MODE, Mode::Follow),
+            (NOTIFICATION_MODE, Mode::Notification),
+            (PET_ACTIONS, Mode::Scene),
+            (CUJU_MODE, Mode::Cuju),
+        ] {
+            let button = self.child(id);
+            panel::mark_mode(button, mode == target);
+            let enabled = !pet.announcing() || target == Mode::Follow;
+            if (IsWindowEnabled(button) != 0) != enabled {
+                EnableWindow(button, enabled as i32);
+            }
+        }
     }
     unsafe fn repaint_theme(&mut self, pet: &mut pet::Pet) {
         self.layout();
-        pet.layout(false);
         pet.tick();
         UpdateWindow(pet.hwnd);
         InvalidateRect(self.hwnd, null(), 0);
@@ -554,8 +704,15 @@ impl Island {
             settings_window::apply_theme(panel.hwnd);
         }
         self.bubble.theme();
+        self.assistant_theme();
         if let Some(window) = &self.notices {
             window.theme();
+        }
+        if let Some(window) = &self.clipboard_panel {
+            window.theme();
+        }
+        if let Some(card) = &self.time_card {
+            card.theme();
         }
         if let Some(card) = &self.weather_card {
             card.theme();
@@ -600,19 +757,58 @@ impl Island {
     unsafe fn change_settings(&self, pet: &mut pet::Pet) {
         let speed = SendMessageW(self.child(SPEED), CB_GETCURSEL, 0, 0);
         let zone = SendMessageW(self.child(TIME_ZONE), CB_GETCURSEL, 0, 0);
-        let (Some(&speed), Some(zone)) = (
+        let strength = SendMessageW(self.child(DRAG_STRENGTH), CB_GETCURSEL, 0, 0);
+        let (Some(&speed), Some(zone), Some(&strength)) = (
             settings::SPEEDS.get(speed as usize),
             settings::time_zones().get(zone as usize),
+            settings::DRAG_STRENGTHS.get(strength as usize),
         ) else {
             return;
         };
+        let Some(damping) = settings::parse_drag_damping(&window_text(self.child(DRAG_DAMPING)))
+        else {
+            self.sync_settings();
+            self.set(SETTINGS_STATUS, "阻尼系数请输入大于等于 0 的整数");
+            InvalidateRect(self.panel_hwnd(), null(), 0);
+            return;
+        };
+        let Some(wind) = settings::parse_wind(&window_text(self.child(CUJU_WIND))) else {
+            self.sync_settings();
+            self.set(SETTINGS_STATUS, "挑战风力请输入 0–4000 的整数");
+            InvalidateRect(self.panel_hwnd(), null(), 0);
+            return;
+        };
+        let Some(restitution) =
+            settings::parse_drag_restitution(&window_text(self.child(DRAG_RESTITUTION)))
+        else {
+            self.sync_settings();
+            self.set(SETTINGS_STATUS, "恢复系数请输入 0–100 的整数");
+            InvalidateRect(self.panel_hwnd(), null(), 0);
+            return;
+        };
+        let current = settings::snapshot();
+        if current.animation_speed == speed
+            && current.time_zone == zone.key
+            && current.drag_strength == strength
+            && current.drag_damping == damping
+            && current.cuju_wind == wind
+            && current.drag_restitution == restitution
+        {
+            self.sync_settings();
+            return;
+        }
         match settings::save(settings::Settings {
             animation_speed: speed,
+            drag_strength: strength,
+            drag_damping: damping,
+            cuju_wind: wind,
+            drag_restitution: restitution,
             time_zone: zone.key.clone(),
-            ..settings::snapshot()
+            ..current
         }) {
             Ok(()) => {
                 pet.set_playback_speed(speed);
+                self.sync_settings();
                 self.set(SETTINGS_STATUS, "设置已保存");
                 PostMessageW(self.hwnd, RELAYOUT, 0, 0);
                 InvalidateRect(self.hwnd, null(), 0);
@@ -630,209 +826,13 @@ impl Island {
             }
         }
     }
-    unsafe fn persist_pet(&self, free: bool, position: Option<POINT>, slot: PetSlot) {
-        let mut current = settings::snapshot();
-        current.pet_free = free;
-        current.pet_slot = slot;
-        if let Some(position) = position {
-            current.pet_position = Some(crate::config::dock::PetPosition {
-                x: position.x,
-                y: position.y,
-            });
-        }
-        if let Err(error) = settings::save(current) {
-            MessageBoxW(
-                self.hwnd,
-                wide(&format!("序仔状态无法保存：{error}")).as_ptr(),
-                wide("共序岛").as_ptr(),
-                MB_OK | MB_ICONERROR,
-            );
-        }
-    }
-    unsafe fn apply_pet_free(&mut self, pet: &mut pet::Pet, free: bool) {
-        self.pet_free = free;
-        set_pet_free(free);
-        pet.set_free(free);
-    }
-    unsafe fn apply_pet_slot(&mut self, slot: PetSlot) {
-        self.pet_slot = slot;
-        set_pet_slot(slot);
-    }
-    unsafe fn reset_pet_layout(&mut self, pet: &mut pet::Pet) {
-        self.layout();
-        pet.layout(false);
-        pet.tick();
-    }
-    unsafe fn toggle_pet_free(&mut self, pet: &mut pet::Pet) {
-        if self.pet_free {
-            self.apply_pet_free(pet, false);
-            self.reset_pet_layout(pet);
-            self.persist_pet(false, None, self.pet_slot);
-            return;
-        }
-        let d = dpi(self.hwnd);
-        let side = scale(pet::FREE_SIDE, d);
-        let mut owner_rect = RECT::default();
-        GetWindowRect(self.hwnd, &mut owner_rect);
-        let body = crate::shell::silhouette::body_rect(owner_rect, d);
-        let work = crate::island::dock::work_area(self.hwnd);
-        let position = match pet.free_position() {
-            Some(saved) => {
-                let near = monitor_work_for(pet::rect_of(saved, side));
-                pet::clamp_free_position(saved, side, near)
-            }
-            None => pet::default_free_position(body, side, work),
-        };
-        pet.set_free_position(Some(position));
-        self.apply_pet_free(pet, true);
-        self.reset_pet_layout(pet);
-        self.persist_pet(true, Some(position), self.pet_slot);
-    }
-    unsafe fn pet_pointer_down(&mut self, pet: &mut pet::Pet, lp: LPARAM) {
-        let pointer = pointer_point(lp);
-        let mut rect = RECT::default();
-        GetWindowRect(pet.hwnd, &mut rect);
-        self.pet_drag = Some(PetDrag {
-            pointer,
-            rect,
-            free_pos: pet.free_position(),
-            grab: POINT {
-                x: pointer.x - rect.left,
-                y: pointer.y - rect.top,
-            },
-            free_at_start: pet.is_free(),
-            moved: false,
-        });
-    }
-    unsafe fn pet_pointer_move(&mut self, pet: &mut pet::Pet, lp: LPARAM) {
-        let pointer = pointer_point(lp);
-        let Some(drag) = self.pet_drag.as_ref() else {
-            return;
-        };
-        if !drag.moved {
-            let d = dpi(self.hwnd);
-            let threshold = scale(4, d).max(4);
-            if (pointer.x - drag.pointer.x).abs() < threshold
-                && (pointer.y - drag.pointer.y).abs() < threshold
-            {
-                return;
-            }
-            let free_at_start = drag.free_at_start;
-            let rect = drag.rect;
-            let grab = if free_at_start {
-                drag.grab
-            } else {
-                let side = scale(pet::FREE_SIDE, d);
-                let cx = (rect.left + rect.right) / 2;
-                let cy = (rect.top + rect.bottom) / 2;
-                let initial = POINT {
-                    x: cx - (side as f32 * 0.46).round() as i32,
-                    y: cy - (side as f32 * 0.44).round() as i32,
-                };
-                let grab = POINT {
-                    x: pointer.x - initial.x,
-                    y: pointer.y - initial.y,
-                };
-                pet.set_free_position(Some(initial));
-                grab
-            };
-            if let Some(drag) = self.pet_drag.as_mut() {
-                drag.moved = true;
-                drag.grab = grab;
-            }
-            pet.set_dragging(true);
-            if !free_at_start {
-                self.apply_pet_free(pet, true);
-                self.reset_pet_layout(pet);
-            }
-        }
-        let Some(drag) = self.pet_drag.as_ref() else {
-            return;
-        };
-        let position = POINT {
-            x: pointer.x - drag.grab.x,
-            y: pointer.y - drag.grab.y,
-        };
-        pet.set_free_position(Some(position));
-        pet.tick();
-    }
-    unsafe fn pet_pointer_up(&mut self, pet: &mut pet::Pet, cancel: bool) {
-        let Some(drag) = self.pet_drag.take() else {
-            return;
-        };
-        pet.set_dragging(false);
-        if cancel {
-            let changed = self.pet_free != drag.free_at_start;
-            self.apply_pet_free(pet, drag.free_at_start);
-            pet.set_free_position(drag.free_pos);
-            if changed {
-                self.layout();
-            }
-            pet.layout(false);
-            pet.tick();
-            return;
-        }
-        if !drag.moved {
-            pet.pat();
-            return;
-        }
-        let d = dpi(self.hwnd);
-        let side = scale(pet::FREE_SIDE, d);
-        let position = pet.free_position().unwrap_or(POINT {
-            x: drag.rect.left,
-            y: drag.rect.top,
-        });
-        let pet_rect = pet::rect_of(position, side);
-        let mut owner_rect = RECT::default();
-        GetWindowRect(self.hwnd, &mut owner_rect);
-        let body = crate::shell::silhouette::body_rect(owner_rect, d);
-        let margin = scale(pet::TUCK_BACK_MARGIN, d);
-        if pet::tuck_back(pet_rect, body, margin) {
-            let center = position.x + (side as f32 * 0.46).round() as i32;
-            let slot = self.slot_for_drop(d, center, body.left);
-            self.apply_pet_free(pet, false);
-            self.apply_pet_slot(slot);
-            pet.set_free_position(drag.free_pos);
-            self.reset_pet_layout(pet);
-            self.persist_pet(false, None, slot);
-        } else {
-            if !self.pet_free {
-                self.apply_pet_free(pet, true);
-                self.layout();
-            }
-            let near = monitor_work_for(pet_rect);
-            let clamped = pet::clamp_free_position(position, side, near);
-            pet.set_free_position(Some(clamped));
-            pet.layout(false);
-            pet.tick();
-            self.persist_pet(true, Some(clamped), self.pet_slot);
-        }
-    }
-    unsafe fn slot_for_drop(&self, d: u32, screen_x: i32, body_left: i32) -> PetSlot {
-        let t = settings::clock();
-        let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
-        let unread = crate::notify::notifications::snapshot().unread;
-        let logical = ((screen_x - body_left) as f32 * 96.0 / d as f32).round() as i32;
-        information::nearest_slot(d, &calendar, &weather::view(), unread, logical)
-    }
     unsafe fn columns(&self, d: u32) -> information::Layout {
-        let t = settings::clock();
-        let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
-        let unread = crate::notify::notifications::snapshot().unread;
-        let columns = information::layout(
-            d,
-            &calendar,
-            &weather::view(),
-            unread,
-            self.pet_free,
-            self.pet_slot,
-        );
-        pet::set_tuck_x(columns.pet_x);
-        columns
+        information::current(d)
     }
     unsafe fn layout(&mut self) {
         let d = dpi(self.hwnd);
-        let w = scale(self.columns(d).base_width, d);
+        let columns = self.columns(d);
+        let w = columns.visible_width(d);
         let h = scale(BODY_HEIGHT, d);
         if let Err(error) = crate::shell::silhouette::configure(
             self.hwnd,
@@ -849,23 +849,19 @@ impl Island {
             );
             return;
         }
-        crate::island::dock::place(self.hwnd, w, h);
-        self.shelf.sync();
+        crate::island::dock::place(self.hwnd, w, h, scale(columns.base_width, d));
+        self.follow_panels();
         InvalidateRect(self.hwnd, null(), 0);
-        if let Some(window) = &mut self.notices {
-            window.sync();
-        }
-        if let Some(card) = &mut self.weather_card {
-            card.sync();
-        }
     }
     unsafe fn populate_bluetooth(&self, identity: Option<String>, top: usize) {
         let list = self.child(BT_LIST);
         if list.is_null() {
             return;
         }
-        self.set(BT_STATUS, &self.bluetooth_status);
-        SendMessageW(list, WM_SETREDRAW, 0, 0);
+        let active = IsWindowVisible(list) != 0;
+        if active {
+            SendMessageW(list, WM_SETREDRAW, 0, 0);
+        }
         SendMessageW(list, LB_RESETCONTENT, 0, 0);
         if self.bluetooth_devices.is_empty() {
             let empty = self
@@ -875,7 +871,7 @@ impl Island {
             SendMessageW(list, LB_ADDSTRING, 0, wide(empty).as_ptr() as isize);
         } else {
             for device in &self.bluetooth_devices {
-                SendMessageW(list, LB_ADDSTRING, 0, wide(&device.row()).as_ptr() as isize);
+                settings_window::add_device(list, device, self.bluetooth_error.is_some());
             }
         }
         if let Some(index) = identity.and_then(|key| {
@@ -891,70 +887,16 @@ impl Island {
             top.min(self.bluetooth_devices.len().saturating_sub(1)),
             0,
         );
-        SendMessageW(list, WM_SETREDRAW, 1, 0);
+        if active {
+            SendMessageW(list, WM_SETREDRAW, 1, 0);
+        }
+        scrollbar::sync(list);
         InvalidateRect(list, null(), 0);
     }
-    unsafe fn start(&mut self, pet: &mut pet::Pet) {
-        if self.pending.is_some() || self.panel.is_none() {
-            return;
-        }
-        let mut question = window_text(self.child(QUESTION)).trim().to_string();
-        if question.is_empty() {
-            question = DEFAULT_QUESTION.into();
-        }
-        let panel = self.panel.as_ref().unwrap();
-        let visible = panel.visible();
-        let notices_visible = self.notices.as_ref().is_some_and(|w| w.visible());
-        let card_visible = self
-            .weather_card
-            .as_ref()
-            .is_some_and(|card| card.visible());
-        if let Some(window) = &self.notices {
-            window.hide();
-        }
-        if let Some(card) = &self.weather_card {
-            card.hide();
-        }
-        self.bubble.hide();
-        panel.hide();
-        ShowWindow(self.hwnd, SW_HIDE);
-        DwmFlush();
-        let captured = screen::capture(1600);
-        ShowWindow(self.hwnd, SW_SHOWNA);
-        if visible {
-            panel.show(None);
-        }
-        if notices_visible {
-            if let Some(window) = &mut self.notices {
-                window.show(false);
-            }
-        }
-        if card_visible {
-            if let Some(card) = &mut self.weather_card {
-                card.show();
-            }
-        }
-        self.notification_frame(pet);
-        let frame = match captured {
-            Ok(f) => f,
-            Err(e) => {
-                pet.react(6, 3.0);
-                self.set(STATUS, "截屏失败");
-                self.set(OUTPUT, &e);
-                return;
-            }
-        };
-        self.set(STATUS, "正在等待 Codex…");
-        self.set(OUTPUT, "");
-        EnableWindow(self.child(CODEX), 0);
-        let (tx, rx) = mpsc::channel();
-        self.pending = Some(rx);
-        let closing = Arc::clone(&self.closing);
-        self.codex_worker = Some(std::thread::spawn(move || {
-            let _ = tx.send(codex::ask(frame, &question, &closing));
-        }));
-    }
     unsafe fn tick(&mut self, pet: &mut pet::Pet) {
+        if let Some(w) = &self.time_card {
+            w.sync();
+        }
         self.system_notices.tick();
         self.sync_sources();
         self.sync_mode(pet);
@@ -962,6 +904,10 @@ impl Island {
         if let Some(window) = &mut self.notices {
             window.sync();
         }
+        if let Some(window) = &mut self.clipboard_panel {
+            window.sync();
+        }
+        self.sync_clipboard();
         self.weather.tick();
         if let Some(card) = &mut self.weather_card {
             card.sync();
@@ -970,17 +916,29 @@ impl Island {
             if !update.pending {
                 battery_badge::update(&update.devices, update.error.is_some());
             }
+            let changed =
+                self.bluetooth_devices != update.devices || self.bluetooth_error != update.error;
             let list = self.child(BT_LIST);
-            let selected = SendMessageW(list, LB_GETCURSEL, 0, 0);
-            let identity = self
-                .bluetooth_devices
-                .get(selected as usize)
-                .map(|d| d.key.clone());
-            let top = SendMessageW(list, LB_GETTOPINDEX, 0, 0).max(0) as usize;
-            self.bluetooth_devices = update.devices;
+            if !list.is_null() && self.bluetooth_status != update.status {
+                self.set(BT_STATUS, &update.status);
+            }
             self.bluetooth_status = update.status;
-            self.bluetooth_error = update.error;
-            self.populate_bluetooth(identity, top);
+            if changed {
+                let (identity, top) = if list.is_null() {
+                    (None, 0)
+                } else {
+                    let selected = SendMessageW(list, LB_GETCURSEL, 0, 0);
+                    (
+                        self.bluetooth_devices
+                            .get(selected as usize)
+                            .map(|d| d.key.clone()),
+                        SendMessageW(list, LB_GETTOPINDEX, 0, 0).max(0) as usize,
+                    )
+                };
+                self.bluetooth_devices = update.devices;
+                self.bluetooth_error = update.error;
+                self.populate_bluetooth(identity, top);
+            }
             self.shelf.sync();
             if let Some(window) = self.notices.as_mut().filter(|window| window.visible()) {
                 window.sync();
@@ -1003,64 +961,67 @@ impl Island {
         let mut bounds = RECT::default();
         GetClientRect(self.hwnd, &mut bounds);
         let columns = self.columns(d);
-        if bounds.right - 2 * padding != scale(columns.base_width, d) {
+        if bounds.right - 2 * padding != columns.visible_width(d) {
             self.layout();
-            pet.layout(false);
             pet.tick();
             GetClientRect(self.hwnd, &mut bounds);
         }
-        bounds.left = scale(columns.calendar_x - 8, d) + padding;
-        InvalidateRect(self.hwnd, &bounds, 0);
-        if let Some(panel) = &self.panel {
-            if panel.visible() && IsIconic(panel.hwnd) == 0 {
-                InvalidateRect(panel.hwnd, null(), 0);
-            }
+        // 仅有门洞时，时间与设备数据没有对应的可见区域。收放、帘子和到点通知独立触发刷新。
+        if !home::view().closed() {
+            bounds.left = scale(columns.calendar_x - 8, d) + padding;
+            InvalidateRect(self.hwnd, &bounds, 0);
         }
-        let Some(rx) = &self.pending else {
-            return;
-        };
-        let result = match rx.try_recv() {
-            Ok(r) => r,
-            Err(mpsc::TryRecvError::Empty) => return,
-            Err(_) => Err("处理已中断，请重试。".into()),
-        };
-        self.pending = None;
-        if let Some(worker) = self.codex_worker.take() {
-            let _ = worker.join();
+        if let Some(panel) = &mut self.panel {
+            panel.refresh();
         }
-        let (status, result) = match result {
-            Ok(s) => {
-                pet.react(4, 3.0);
-                ("已完成", s)
-            }
-            Err(s) => {
-                pet.react(7, 3.0);
-                ("未完成", s)
-            }
-        };
-        self.set(STATUS, status);
-        self.set(OUTPUT, &result.replace("\r\n", "\n").replace('\n', "\r\n"));
-        EnableWindow(self.child(CODEX), 1);
+        self.poll_tasks(pet);
     }
     unsafe fn action(&mut self, id: usize, pet: &mut pet::Pet) {
+        self.last_tap = None;
         match id {
             APP_SETTINGS => {
                 self.open_settings(None);
                 self.sync_mode(pet);
             }
-            APP_ASSISTANT => self.open_settings(Some(settings_window::Page::Assistant)),
+            APP_ASSISTANT => self.open_chat(pet),
+            PROVIDERS
+            | PROBE
+            | ADD_TASK
+            | TASK_STATUS
+            | assistant::CHAT_SEND
+            | assistant::CHAT_STOP
+            | assistant::CHAT_CLEAR
+            | assistant::CHAT_TASKS
+            | assistant::EDIT_SAVE
+            | assistant::EDIT_CANCEL
+            | assistant::EDIT_RUN => self.assistant_action(id, pet),
             APP_PET_FREE => self.toggle_pet_free(pet),
-            NOTIFICATION_MODE | FOLLOW_MODE => {
-                pet.set_mode(if id == NOTIFICATION_MODE {
-                    crate::pet::behavior::Mode::Notification
-                } else {
-                    crate::pet::behavior::Mode::Follow
-                });
-                pet.tick();
-                self.sync_mode(pet);
-            }
+            TOGGLE_ISLAND => self.toggle_home(),
+            PET_ACTIONS
+            | NOTIFICATION_MODE
+            | FOLLOW_MODE
+            | PET_CALL
+            | PET_FOLLOW
+            | PET_FACE_AUTO
+            | PET_FACE_CALM
+            | PET_CUJU
+            | CUJU_AUTO
+            | CUJU_SCORES
+            | CUJU_MODE
+            | PET_CLIP_FIRST..=PET_CLIP_LAST => self.pet_action(id, pet),
+            OPEN_ALMANAC | OPEN_POMODORO => self.toggle_time_card(id),
             OPEN_NOTIFICATIONS => self.toggle_notifications(),
+            OPEN_CLIPBOARD => self.toggle_clipboard(),
             OPEN_WEATHER => self.toggle_weather(),
+            CLIPBOARD_TOGGLE if self.panel.is_some() => self.toggle_clipboard_enabled(),
+            CLIPBOARD_CLEAR if self.panel.is_some() => {
+                crate::services::clipboard::clear();
+                if let Some(panel) = &mut self.clipboard_panel {
+                    panel.sync();
+                }
+                self.sync_clipboard();
+                InvalidateRect(self.hwnd, null(), 0);
+            }
             TEST_NOTIFICATION => {
                 let request = crate::notify::notifications::Request {
                     source: "共序岛测试".into(),
@@ -1086,6 +1047,7 @@ impl Island {
             }
             EXIT => {
                 self.closing.store(true, Ordering::Relaxed);
+                self.cancel_request();
                 if let Some(panel) = &self.panel {
                     panel.hide();
                 }
@@ -1097,7 +1059,6 @@ impl Island {
                 match settings::save(current) {
                     Ok(()) => {
                         self.layout();
-                        pet.layout(false);
                         self.set(SETTINGS_STATUS, "已恢复主屏顶部居中");
                     }
                     Err(e) => {
@@ -1110,8 +1071,11 @@ impl Island {
                     }
                 }
             }
-            CODEX => self.start(pet),
-            SPEED | TIME_ZONE if self.panel.is_some() => self.change_settings(pet),
+            SPEED | TIME_ZONE | DRAG_STRENGTH | DRAG_DAMPING | DRAG_RESTITUTION | CUJU_WIND
+                if self.panel.is_some() =>
+            {
+                self.change_settings(pet)
+            }
             THEME if self.panel.is_some() => self.change_theme(pet),
             FIRST_THEME..=LAST_THEME => {
                 self.select_theme(crate::config::theme::CHOICES[id - FIRST_THEME], pet)
@@ -1165,7 +1129,6 @@ impl Island {
                     );
                 }
             }
-            pet::AUTOMATIC | pet::FIRST_MOOD..=pet::LAST_MOOD => pet.command(id),
             _ => {}
         }
     }
@@ -1231,6 +1194,7 @@ pub fn run() -> Result<(), String> {
         }
         crate::island::dock::install(hwnd);
         let mut island = Island::new(hwnd)?;
+        island.assistant.listen(hwnd);
         let mut pet = pet::Pet::new(hwnd)?;
         let mut tray = crate::shell::tray::Tray::new(hwnd)?;
         SetTimer(hwnd, 1, 500, None);
@@ -1248,7 +1212,7 @@ pub fn run() -> Result<(), String> {
         loop {
             if frame_ready || frame_clock.due() {
                 pet.tick();
-                island.notification_frame(&pet);
+                island.notification_frame(&mut pet);
                 UpdateWindow(pet.hwnd);
                 frame_clock.advance()?;
                 frame_ready = false;
@@ -1261,21 +1225,54 @@ pub fn run() -> Result<(), String> {
                 break;
             }
             match msg.message {
+                crate::commands::TOOL_REQUEST if msg.hwnd == hwnd => island.assistant_ipc(&mut pet),
+                crate::commands::AGENT_READY if msg.hwnd == hwnd => {
+                    island.assistant_ready(&mut pet)
+                }
+                crate::commands::TASK_EVENT if msg.hwnd == hwnd => {
+                    island.task_event(msg.wParam, msg.lParam as u32, &mut pet)
+                }
                 ACTION => island.action(msg.wParam, &mut pet),
-                MENU => pet.menu(),
-                PAT => pet.pat(),
-                PET_POINTER_DOWN => island.pet_pointer_down(&mut pet, msg.lParam),
-                PET_POINTER_MOVE => island.pet_pointer_move(&mut pet, msg.lParam),
-                PET_POINTER_UP => island.pet_pointer_up(&mut pet, msg.wParam != 0),
+                MENU => {
+                    island.last_tap = None;
+                    pet.menu()
+                }
+                HOME_TAP if msg.hwnd == hwnd => island.home_tap(&mut pet, msg.wParam, msg.lParam),
+                PET_POINTER_DOWN => {
+                    island.pet_pointer_down(&mut pet, msg.lParam, (msg.wParam >> 1) as u32)
+                }
+                PET_POINTER_MOVE => {
+                    island.pet_pointer_move(&mut pet, msg.lParam, (msg.wParam >> 1) as u32)
+                }
+                PET_POINTER_UP => island.pet_pointer_up(
+                    &mut pet,
+                    msg.lParam,
+                    (msg.wParam >> 1) as u32,
+                    msg.wParam & 1 != 0,
+                ),
                 crate::shell::tray::MENU => tray.menu(msg.wParam, msg.lParam),
                 crate::shell::tray::RECREATE => tray.recreate(),
                 THEME_CHANGED => island.refresh_theme(&mut pet),
+                crate::commands::SYSTEM_NOTICES_READY if msg.hwnd == hwnd => {
+                    island.system_notices.tick();
+                    island.poll_notifications(&mut pet);
+                    island.sync_sources();
+                }
                 NOTICES_CHANGED => island.notices_changed(),
-                CLOSE_WEATHER => island.close_weather(),
-                FOLLOW_WEATHER => island.follow_weather(),
+                CLIPBOARD_CHANGED => island.clipboard_changed(),
+                crate::commands::TIMER_TAP if msg.hwnd == hwnd => island.alarm_tap(
+                    &mut pet,
+                    alarm::Target::Timer,
+                    pointer_point(msg.lParam),
+                    msg.wParam as u32,
+                ),
+                CLOSE_CARDS => {
+                    island.last_tap = None;
+                    island.close_cards()
+                }
+                FOLLOW_PANELS => island.follow_panels(),
                 RELAYOUT => {
                     island.layout();
-                    pet.layout(false);
                     pet.tick();
                 }
                 WM_TIMER if msg.hwnd == hwnd && msg.wParam == 1 => {
@@ -1287,11 +1284,27 @@ pub fn run() -> Result<(), String> {
                 }
                 WM_KEYDOWN
                     if msg.wParam == VK_ESCAPE as usize
+                        && msg.hwnd == hwnd
+                        && island.time_card.as_ref().is_some_and(|w| w.visible()) =>
+                {
+                    island.close_cards()
+                }
+                WM_KEYDOWN
+                    if msg.wParam == VK_ESCAPE as usize
                         && island.panel.as_ref().is_some_and(|p| {
                             msg.hwnd == p.hwnd || IsChild(p.hwnd, msg.hwnd) != 0
                         }) =>
                 {
+                    island.action(DRAG_DAMPING, &mut pet);
                     island.panel.as_ref().unwrap().hide();
+                }
+                WM_KEYDOWN
+                    if msg.wParam == VK_ESCAPE as usize
+                        && island.clipboard_panel.as_ref().is_some_and(|w| {
+                            msg.hwnd == w.hwnd || IsChild(w.hwnd, msg.hwnd) != 0
+                        }) =>
+                {
+                    island.clipboard_panel.as_ref().unwrap().hide();
                 }
                 WM_KEYDOWN
                     if msg.wParam == VK_ESCAPE as usize
@@ -1302,20 +1315,44 @@ pub fn run() -> Result<(), String> {
                     island.notices.as_ref().unwrap().hide();
                 }
                 WM_KEYDOWN
-                    if msg.wParam == VK_RETURN as usize && msg.hwnd == island.child(QUESTION) =>
+                    if msg.wParam == VK_RETURN as usize
+                        && [
+                            island.child(DRAG_DAMPING),
+                            island.child(CUJU_WIND),
+                            island.child(DRAG_RESTITUTION),
+                        ]
+                        .contains(&msg.hwnd) =>
                 {
-                    island.action(CODEX, &mut pet)
+                    let target = if msg.hwnd == island.child(CUJU_WIND) {
+                        CUJU_WIND
+                    } else if msg.hwnd == island.child(DRAG_DAMPING) {
+                        DRAG_DAMPING
+                    } else {
+                        DRAG_RESTITUTION
+                    };
+                    island.action(target, &mut pet)
                 }
                 _ => {
-                    let handled = island.panel.as_ref().is_some_and(|p| {
-                        p.visible()
-                            && (msg.hwnd == p.hwnd || IsChild(p.hwnd, msg.hwnd) != 0)
-                            && IsDialogMessageW(p.hwnd, &msg) != 0
-                    }) || island.notices.as_ref().is_some_and(|w| {
-                        w.visible()
-                            && (msg.hwnd == w.hwnd || IsChild(w.hwnd, msg.hwnd) != 0)
-                            && IsDialogMessageW(w.hwnd, &msg) != 0
-                    });
+                    let handled = island.assistant_key(&msg)
+                        || island
+                            .time_card
+                            .as_ref()
+                            .is_some_and(|w| w.handle_key(&msg))
+                        || island.panel.as_ref().is_some_and(|p| {
+                            p.visible()
+                                && (msg.hwnd == p.hwnd || IsChild(p.hwnd, msg.hwnd) != 0)
+                                && IsDialogMessageW(p.hwnd, &msg) != 0
+                        })
+                        || island.notices.as_ref().is_some_and(|w| {
+                            w.visible()
+                                && (msg.hwnd == w.hwnd || IsChild(w.hwnd, msg.hwnd) != 0)
+                                && IsDialogMessageW(w.hwnd, &msg) != 0
+                        })
+                        || island.clipboard_panel.as_ref().is_some_and(|w| {
+                            w.visible()
+                                && (msg.hwnd == w.hwnd || IsChild(w.hwnd, msg.hwnd) != 0)
+                                && IsDialogMessageW(w.hwnd, &msg) != 0
+                        });
                     if !handled {
                         TranslateMessage(&msg);
                         DispatchMessageW(&msg);
@@ -1323,13 +1360,16 @@ pub fn run() -> Result<(), String> {
                 }
             }
         }
+        if let Some(at) = pet.stop_glide().or_else(|| pet.take_landed()) {
+            if island.pet_free && pet.is_free() {
+                island.persist_pet(true, Some(at));
+            }
+        }
         crate::island::dock::uninstall();
         drop(tray);
         drop(island.panel.take());
         island.closing.store(true, Ordering::Relaxed);
-        if let Some(worker) = island.codex_worker.take() {
-            let _ = worker.join();
-        }
+        island.cancel_request();
         Ok(())
     }
 }

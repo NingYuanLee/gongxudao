@@ -28,9 +28,20 @@ pub struct Day {
     pub wind: f64,
 }
 
+/// 卡片根据数值独立排版各项指标，不从主岛或设置的摘要反解温度和风速。
+#[derive(Clone, Copy)]
+pub struct Current {
+    pub description: &'static str,
+    pub temperature: f64,
+    pub feels: f64,
+    pub humidity: f64,
+    pub wind: f64,
+}
+
 #[derive(Clone)]
 pub struct View {
     pub heading: String,
+    pub current: Option<Current>,
     /// 主岛状态板显示的天气文字与温度，不含城市名。
     pub compact: String,
     pub summary: String,
@@ -48,6 +59,7 @@ impl Default for View {
     fn default() -> Self {
         Self {
             heading: "当地天气".into(),
+            current: None,
             compact: String::new(),
             summary: "点击「定位天气」，获取设备所在地天气".into(),
             details: "需 Windows 定位授权 · 数据来源 Open-Meteo".into(),
@@ -59,15 +71,15 @@ impl Default for View {
         }
     }
 }
-fn view_store() -> &'static Mutex<View> {
-    static VIEW: OnceLock<Mutex<View>> = OnceLock::new();
-    VIEW.get_or_init(|| Mutex::new(View::default()))
+fn view_store() -> &'static Mutex<Arc<View>> {
+    static VIEW: OnceLock<Mutex<Arc<View>>> = OnceLock::new();
+    VIEW.get_or_init(|| Mutex::new(Arc::default()))
 }
-pub fn view() -> View {
+pub fn view() -> Arc<View> {
     view_store().lock().unwrap().clone()
 }
 fn show(view: View) {
-    *view_store().lock().unwrap() = view;
+    *view_store().lock().unwrap() = Arc::new(view);
 }
 
 /// 测试用：把合成视图放进全局天气状态，供界面预览使用。
@@ -292,6 +304,13 @@ fn parse(
     let label = place.clone().unwrap_or_else(|| "设备所在地".into());
     Ok(View {
         heading: format!("当地天气 · {:02}:{:02}更新", t.wHour, t.wMinute),
+        current: Some(Current {
+            description,
+            temperature,
+            feels,
+            humidity,
+            wind,
+        }),
         compact: format!("{description} {temperature:.0}℃"),
         summary: format!("{label} · {description} {temperature:.1}℃  体感{feels:.1}℃"),
         details: format!(

@@ -30,7 +30,7 @@ use windows::{
     Win32::{
         Graphics::{
             Direct2D::{Common::*, *},
-            Direct3D::D3D_DRIVER_TYPE_HARDWARE,
+            Direct3D::{D3D_DRIVER_TYPE, D3D_DRIVER_TYPE_HARDWARE, D3D_DRIVER_TYPE_WARP},
             Direct3D11::*,
             Dxgi::{Common::DXGI_FORMAT_B8G8R8A8_UNORM, IDXGIDevice},
         },
@@ -181,23 +181,10 @@ impl Backdrop {
         let target =
             interop.CreateDesktopWindowTarget(windows::Win32::Foundation::HWND(owner), true)?;
         let factory: ID2D1Factory1 = D2D1CreateFactory(D2D1_FACTORY_TYPE_MULTI_THREADED, None)?;
-        let mut device = None;
-        D3D11CreateDevice(
-            None,
-            D3D_DRIVER_TYPE_HARDWARE,
-            windows::Win32::Foundation::HMODULE::default(),
-            D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-            None,
-            D3D11_SDK_VERSION,
-            Some(&mut device),
-            None,
-            None,
-        )?;
-        let dxgi: IDXGIDevice = device.unwrap().cast()?;
-        let d2d = factory.CreateDevice(&dxgi)?;
-        let graphics: ICompositorInterop = compositor.cast()?;
-        let graphics = graphics.CreateGraphicsDevice(&d2d)?;
-        let ui = Raster::new(&compositor, &graphics)?;
+        // This small surface only uploads the clock and icons. The desktop compositor still
+        // draws the backdrop and clips it. Avoid a private GPU driver context for the upload.
+        let (graphics, ui) = Self::upload_surface(&compositor, &factory, D3D_DRIVER_TYPE_WARP)
+            .or_else(|_| Self::upload_surface(&compositor, &factory, D3D_DRIVER_TYPE_HARDWARE))?;
         let root = compositor.CreateContainerVisual()?;
         let visual = compositor.CreateSpriteVisual()?;
         visual.SetBrush(&compositor.CreateHostBackdropBrush()?)?;
@@ -221,6 +208,30 @@ impl Backdrop {
             _graphics: graphics,
             mask: None,
         })
+    }
+    unsafe fn upload_surface(
+        compositor: &Compositor,
+        factory: &ID2D1Factory1,
+        driver: D3D_DRIVER_TYPE,
+    ) -> WinResult<(CompositionGraphicsDevice, Raster)> {
+        let mut device = None;
+        D3D11CreateDevice(
+            None,
+            driver,
+            windows::Win32::Foundation::HMODULE::default(),
+            D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+            None,
+            D3D11_SDK_VERSION,
+            Some(&mut device),
+            None,
+            None,
+        )?;
+        let dxgi: IDXGIDevice = device.unwrap().cast()?;
+        let d2d = factory.CreateDevice(&dxgi)?;
+        let graphics: ICompositorInterop = compositor.cast()?;
+        let graphics = graphics.CreateGraphicsDevice(&d2d)?;
+        let ui = Raster::new(compositor, &graphics)?;
+        Ok((graphics, ui))
     }
     unsafe fn shape(
         &mut self,
@@ -294,6 +305,23 @@ pub unsafe fn configure(
     dpi: u32,
     edge: Option<crate::config::dock::Edge>,
 ) {
+    // 水平收放过程复用材质和设备，只重设裁剪几何。主题变化或设备失效走完整配置。
+    if active()
+        && BACKDROP.with(|slot| {
+            let mut current = slot.borrow_mut();
+            let Some(layer) = current.as_mut().filter(|layer| layer.owner == hwnd) else {
+                return false;
+            };
+            if !layer.key.is_some_and(|(_, _, d, _, light)| {
+                d == dpi && light == crate::config::theme::is_light()
+            }) {
+                return false;
+            }
+            layer.shape(w, h, dpi, edge).is_ok()
+        })
+    {
+        return;
+    }
     let set = |attribute: u32, value: i32| {
         DwmSetWindowAttribute(hwnd, attribute, (&value as *const i32).cast(), 4)
     };

@@ -154,7 +154,7 @@ fn read(
     }
     Ok(Some(frame))
 }
-fn worker(sender: SyncSender<Result<SystemSnapshot, Failure>>, stop: Receiver<()>) {
+fn worker(sender: SyncSender<Result<SystemSnapshot, Failure>>, stop: Receiver<()>, owner: usize) {
     let _apartment = match weather::Apartment::worker() {
         Ok(a) => a,
         Err(e) => {
@@ -180,8 +180,17 @@ fn worker(sender: SyncSender<Result<SystemSnapshot, Failure>>, stop: Receiver<()
             Err(error) => Err(error),
         };
         let denied = matches!(result, Err(Failure::Denied));
-        if let Err(mpsc::TrySendError::Disconnected(_)) = sender.try_send(result) {
-            break;
+        match sender.try_send(result) {
+            Ok(()) => unsafe {
+                windows_sys::Win32::UI::WindowsAndMessaging::PostMessageW(
+                    owner as _,
+                    crate::commands::SYSTEM_NOTICES_READY,
+                    0,
+                    0,
+                );
+            },
+            Err(mpsc::TrySendError::Disconnected(_)) => break,
+            Err(mpsc::TrySendError::Full(_)) => {}
         }
         if denied {
             break;
@@ -193,6 +202,7 @@ fn worker(sender: SyncSender<Result<SystemSnapshot, Failure>>, stop: Receiver<()
 }
 
 pub struct Controller {
+    owner: usize,
     permission: Option<IAsyncOperation<UserNotificationListenerAccessStatus>>,
     permission_started: Instant,
     receiver: Option<Receiver<Result<SystemSnapshot, Failure>>>,
@@ -203,9 +213,10 @@ pub struct Controller {
     pub enabled: bool,
 }
 impl Controller {
-    pub fn new() -> Self {
+    pub fn new(owner: windows_sys::Win32::Foundation::HWND) -> Self {
         let enabled = settings::snapshot().system_notifications_enabled;
         let mut this = Self {
+            owner: owner as usize,
             permission: None,
             permission_started: Instant::now(),
             receiver: None,
@@ -241,7 +252,8 @@ impl Controller {
         self.baseline = true;
         self.status = "已授权，正在同步现有系统通知".into();
         sources::set_active(sources::WINDOWS_INDEX, true);
-        self.worker = Some(std::thread::spawn(move || worker(tx, control)));
+        let owner = self.owner;
+        self.worker = Some(std::thread::spawn(move || worker(tx, control, owner)));
     }
     fn stop_worker(&mut self) {
         sources::set_active(sources::WINDOWS_INDEX, false);

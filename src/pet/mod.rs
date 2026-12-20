@@ -1,20 +1,32 @@
 //! 序仔分层窗口：独立顶层透明窗口的渲染循环、表达式菜单、拖拽状态与姿态合成。
-//! 钻入时只绘制头部缩进主岛胶囊的所选插槽；自由活动时按 72 DIP 完整绘制。
+//! 钻入时显示窗台前的序仔。自由活动时按 72 DIP 完整绘制。
+mod alarm;
 pub(crate) mod animation;
+#[cfg(test)]
 pub(crate) mod atlas;
 pub(crate) mod behavior;
+mod caption;
+pub(crate) mod character;
+mod cuju;
+pub(crate) mod glide;
+mod hold;
 pub(crate) mod overlay;
+mod passage;
 pub(crate) mod performance;
+#[cfg(test)]
 pub(crate) mod posture;
+mod reaction;
+mod scene_menu;
+mod wander;
 
 use crate::commands::{
-    APP_ASSISTANT, APP_PET_FREE, APP_SETTINGS, EXIT, FIRST_THEME, LAST_THEME, MENU,
-    PET_POINTER_DOWN, PET_POINTER_MOVE, PET_POINTER_UP,
+    APP_ASSISTANT, APP_PET_FREE, APP_SETTINGS, EXIT, FIRST_THEME, LAST_THEME, MENU, PET_CALL,
+    PET_CLIP_FIRST, PET_CLIP_LAST, PET_CUJU, PET_FOLLOW, PET_POINTER_DOWN, PET_POINTER_MOVE,
+    PET_POINTER_UP,
 };
-use crate::wide;
+use crate::{config::follow::Follow, wide};
 use std::{
     cell::Cell,
-    io::Cursor,
     ptr::{null, null_mut},
     time::Instant,
 };
@@ -25,21 +37,7 @@ use windows_sys::Win32::{
     UI::{HiDpi::GetDpiForWindow, Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
 
-pub const AUTOMATIC: usize = 102;
-pub const FIRST_MOOD: usize = 110;
-pub const LAST_MOOD: usize = FIRST_MOOD + LABELS.len() - 1;
-const LABELS: [&str; 8] = [
-    "平静",
-    "喜 · 欣喜",
-    "怒 · 生气",
-    "哀 · 低落",
-    "乐 · 欢跳",
-    "惊 · 吃惊",
-    "恐 · 害怕",
-    "悲 · 哭泣",
-];
-/// 钻入状态方形头部窗口的位置与边长（逻辑像素）；可见头部收在 32 DIP 胶囊内，
-/// 窗口上下各 6 DIP 为透明余量。
+/// 主岛小窗与序仔共用的方形绘图区。头部收在 32 DIP 胶囊内，爪尖可以垂出下沿。
 pub(crate) const TUCK_X: i32 = 1;
 pub(crate) const TUCK_Y: i32 = -6;
 pub(crate) const TUCK_SIDE: i32 = 44;
@@ -52,9 +50,9 @@ fn scale(n: i32, dpi: u32) -> i32 {
         -((-n * dpi as i32 + 48) / 96)
     }
 }
-/// 自由活动时完整身形的窗口边长与钻回主岛的外扩吸附范围（逻辑像素）。
+/// 自由活动时的核心边长和拖回时的小窗口命中半径，单位为 DIP。
 pub(crate) const FREE_SIDE: i32 = 72;
-pub(crate) const TUCK_BACK_MARGIN: i32 = 12;
+const DOOR_RADIUS: i32 = 28;
 
 #[derive(Clone, Copy)]
 struct PetLink {
@@ -65,16 +63,12 @@ struct PetLink {
 thread_local! {
     static PET_LINK: Cell<Option<PetLink>> = const { Cell::new(None) };
     static PET_PRESSED: Cell<bool> = const { Cell::new(false) };
-    static TUCK_OFFSET_X: Cell<i32> = const { Cell::new(TUCK_X) };
-}
-
-/// 主岛布局算出的钻入头部横向位置（逻辑像素，相对主岛主体左缘）。
-pub(crate) fn set_tuck_x(x: i32) {
-    TUCK_OFFSET_X.with(|offset| offset.set(x));
 }
 
 /// 主岛隐藏（截图或最小化）时同步隐藏序仔分层窗口。
 pub unsafe fn hide_for_owner(owner: HWND) {
+    scene_menu::hide_for_owner(owner);
+    cuju::hide_for_owner(owner);
     PET_LINK.with(|slot| {
         let Some(link) = slot.get() else {
             return;
@@ -222,8 +216,18 @@ pub fn announcement_position(body: RECT, side: i32, work: RECT) -> POINT {
     first.unwrap()
 }
 
-/// 自由活动窗口与主岛主体（外扩吸附范围）相交时钻回主岛。
-pub fn tuck_back(pet_rect: RECT, island_body: RECT, margin: i32) -> bool {
+/// 拖回只按两者中心的距离命中。角色的透明留白、尾巴和主岛信息区都不扩大入口。
+pub fn near_door(actor: RECT, body: RECT, dpi: u32) -> bool {
+    let half = scale(TUCK_SIDE, dpi) / 2;
+    let cx = body.left + scale(TUCK_X, dpi) + half;
+    let cy = body.top + scale(TUCK_Y, dpi) + half;
+    let dx = i64::from(actor.left + (actor.right - actor.left) / 2) - i64::from(cx);
+    let dy = i64::from(actor.top + (actor.bottom - actor.top) / 2) - i64::from(cy);
+    dx * dx + dy * dy <= i64::from(scale(DOOR_RADIUS, dpi)).pow(2)
+}
+
+/// 自动溜达和随机卖萌选点要避让完整主岛。
+fn near_island(pet_rect: RECT, island_body: RECT, margin: i32) -> bool {
     let expanded = RECT {
         left: island_body.left - margin,
         top: island_body.top - margin,
@@ -234,15 +238,14 @@ pub fn tuck_back(pet_rect: RECT, island_body: RECT, margin: i32) -> bool {
 }
 
 unsafe fn context_menu(
-    manual: Option<usize>,
+    state: character::menu::State,
     theme: crate::config::theme::Choice,
     free: bool,
 ) -> HMENU {
     let menu = CreatePopupMenu();
-    let moods = CreatePopupMenu();
     let themes = CreatePopupMenu();
-    if menu.is_null() || moods.is_null() || themes.is_null() {
-        for m in [menu, moods, themes] {
+    if menu.is_null() || themes.is_null() {
+        for m in [menu, themes] {
             if !m.is_null() {
                 DestroyMenu(m);
             }
@@ -250,7 +253,7 @@ unsafe fn context_menu(
         return null_mut();
     }
     AppendMenuW(menu, MF_STRING, APP_SETTINGS, wide("设置").as_ptr());
-    AppendMenuW(menu, MF_STRING, APP_ASSISTANT, wide("屏幕助手").as_ptr());
+    AppendMenuW(menu, MF_STRING, APP_ASSISTANT, wide("和序仔对话").as_ptr());
     AppendMenuW(
         menu,
         MF_STRING,
@@ -258,17 +261,6 @@ unsafe fn context_menu(
         wide(if free { "钻回主岛" } else { "自由活动" }).as_ptr(),
     );
     AppendMenuW(menu, MF_SEPARATOR, 0, null());
-    AppendMenuW(moods, MF_STRING, AUTOMATIC, wide("自动表情").as_ptr());
-    for (i, label) in LABELS.iter().enumerate() {
-        AppendMenuW(moods, MF_STRING, FIRST_MOOD + i, wide(label).as_ptr());
-    }
-    CheckMenuRadioItem(
-        moods,
-        AUTOMATIC as u32,
-        LAST_MOOD as u32,
-        manual.map_or(AUTOMATIC, |i| FIRST_MOOD + i) as u32,
-        MF_BYCOMMAND,
-    );
     for (i, choice) in crate::config::theme::CHOICES.iter().enumerate() {
         AppendMenuW(
             themes,
@@ -288,14 +280,15 @@ unsafe fn context_menu(
         (FIRST_THEME + selected) as u32,
         MF_BYCOMMAND,
     );
-    AppendMenuW(menu, MF_POPUP, moods as usize, wide("表情").as_ptr());
-    AppendMenuW(menu, MF_POPUP, themes as usize, wide("主题切换").as_ptr());
+    state.append(menu);
     AppendMenuW(menu, MF_SEPARATOR, 0, null());
+    AppendMenuW(menu, MF_POPUP, themes as usize, wide("主题切换").as_ptr());
     AppendMenuW(menu, MF_STRING, EXIT, wide("完全退出").as_ptr());
     menu
 }
+#[cfg(test)]
 pub(super) fn load_pixels(data: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
-    let mut reader = png::Decoder::new(Cursor::new(data))
+    let mut reader = png::Decoder::new(std::io::Cursor::new(data))
         .read_info()
         .map_err(|e| e.to_string())?;
     let info = reader.info();
@@ -318,145 +311,7 @@ pub(super) fn load_pixels(data: &[u8], width: u32, height: u32) -> Result<Vec<u8
 }
 
 #[cfg(test)]
-mod placement_tests {
-    use super::*;
-
-    fn rect(x: i32, y: i32, w: i32, h: i32) -> RECT {
-        RECT {
-            left: x,
-            top: y,
-            right: x + w,
-            bottom: y + h,
-        }
-    }
-
-    #[test]
-    fn free_position_is_clamped_to_work_area_including_negative_monitors() {
-        let work = rect(-1920, 0, 1920, 1040);
-        let pos = clamp_free_position(POINT { x: -2200, y: 980 }, 144, work);
-        assert_eq!((pos.x, pos.y), (-1920, 896));
-        let tiny = rect(0, 0, 40, 40);
-        let clamped = clamp_free_position(POINT { x: 20, y: -5 }, 144, tiny);
-        assert_eq!((clamped.x, clamped.y), (0, 0));
-    }
-
-    #[test]
-    fn default_free_position_prefers_the_right_side_and_falls_back_left() {
-        let work = rect(0, 0, 1920, 1040);
-        let body = rect(700, 12, 500, 32);
-        let right = default_free_position(body, 144, work);
-        assert_eq!(right.x, body.right + 12);
-        assert!(right.y >= work.top && right.y + 144 <= work.bottom);
-        let edge_body = rect(1500, 12, 400, 32);
-        let left = default_free_position(edge_body, 144, work);
-        assert!(left.x < edge_body.left);
-        assert!(left.x >= work.left);
-    }
-
-    #[test]
-    fn announcement_head_fits_beside_island_on_all_edges() {
-        let work = rect(0, 0, 1920, 1040);
-        let side = 144;
-        for body in [
-            rect(800, 0, 320, 32),
-            rect(800, 1008, 320, 32),
-            rect(0, 500, 320, 32),
-            rect(1600, 500, 320, 32),
-        ] {
-            let pos = announcement_position(body, side, work);
-            let pet = rect_of(pos, side);
-            assert!(
-                pet.left >= work.left
-                    && pet.top >= work.top
-                    && pet.right <= work.right
-                    && pet.bottom <= work.bottom,
-                "({}, {})",
-                pos.x,
-                pos.y
-            );
-            assert!(!overlaps(pet, body));
-        }
-    }
-
-    #[test]
-    fn tuck_back_requires_overlap_with_the_expanded_island_body() {
-        let body = rect(800, 12, 320, 32);
-        let margin = 12;
-        assert!(tuck_back(rect(1110, 20, 144, 144), body, margin));
-        assert!(tuck_back(rect(1131, 0, 144, 144), body, margin));
-        assert!(!tuck_back(rect(1132, 0, 144, 144), body, margin));
-        assert!(!tuck_back(rect(500, 200, 144, 144), body, margin));
-    }
-
-    #[test]
-    fn negative_dpi_offsets_round_symmetrically() {
-        for dpi in [96, 120, 144, 168, 192, 216, 240, 288] {
-            for n in [1, 2, 4, 12, 16] {
-                assert_eq!(scale(-n, dpi), -scale(n, dpi), "{dpi} DPI, -{n}");
-            }
-        }
-        assert_eq!(scale(-4, 144), -6);
-        assert_eq!(scale(-4, 216), -9);
-    }
-}
-
-#[test]
-fn context_submenus_keep_commands_and_exclusive_selection() {
-    unsafe {
-        for free in [false, true] {
-            for manual in std::iter::once(None).chain((0..LABELS.len()).map(Some)) {
-                for (selected, theme) in crate::config::theme::CHOICES.into_iter().enumerate() {
-                    let menu = context_menu(manual, theme, free);
-                    assert!(!menu.is_null());
-                    assert_eq!(GetMenuItemCount(menu), 8);
-                    assert_eq!(GetMenuItemID(menu, 0), APP_SETTINGS as u32);
-                    assert_eq!(GetMenuItemID(menu, 1), APP_ASSISTANT as u32);
-                    assert_eq!(GetMenuItemID(menu, 2), APP_PET_FREE as u32);
-                    assert_eq!(GetMenuItemID(menu, 7), EXIT as u32);
-                    let mut text = [0u16; 32];
-                    let len = GetMenuStringW(
-                        menu,
-                        2,
-                        text.as_mut_ptr(),
-                        text.len() as i32,
-                        MF_BYPOSITION,
-                    );
-                    let label = String::from_utf16_lossy(&text[..len as usize]);
-                    assert_eq!(label, if free { "钻回主岛" } else { "自由活动" });
-                    let moods = GetSubMenu(menu, 4);
-                    let themes = GetSubMenu(menu, 5);
-                    assert_eq!(GetMenuItemCount(moods), 1 + LABELS.len() as i32);
-                    assert_eq!(GetMenuItemCount(themes), 3);
-                    assert_eq!(GetMenuItemID(moods, 0), AUTOMATIC as u32);
-                    assert_eq!(
-                        GetMenuState(moods, AUTOMATIC as u32, MF_BYCOMMAND) & MF_CHECKED != 0,
-                        manual.is_none()
-                    );
-                    for i in 0..LABELS.len() {
-                        assert_eq!(GetMenuItemID(moods, i as i32 + 1), (FIRST_MOOD + i) as u32);
-                        assert_eq!(
-                            GetMenuState(moods, (FIRST_MOOD + i) as u32, MF_BYCOMMAND) & MF_CHECKED
-                                != 0,
-                            manual == Some(i)
-                        );
-                    }
-                    for i in 0..crate::config::theme::CHOICES.len() {
-                        assert_eq!(GetMenuItemID(themes, i as i32), (FIRST_THEME + i) as u32);
-                        assert_eq!(
-                            GetMenuState(themes, (FIRST_THEME + i) as u32, MF_BYCOMMAND)
-                                & MF_CHECKED
-                                != 0,
-                            i == selected
-                        );
-                    }
-                    DestroyMenu(menu);
-                    assert_eq!(IsMenu(moods), 0);
-                    assert_eq!(IsMenu(themes), 0);
-                }
-            }
-        }
-    }
-}
+mod tests;
 
 struct Surface {
     dc: HDC,
@@ -468,6 +323,9 @@ struct Surface {
 
 impl Surface {
     unsafe fn new(side: i32) -> Result<Self, String> {
+        Self::rectangle(side, side)
+    }
+    unsafe fn rectangle(side: i32, height: i32) -> Result<Self, String> {
         let dc = CreateCompatibleDC(null_mut());
         if dc.is_null() {
             return Err(std::io::Error::last_os_error().to_string());
@@ -475,7 +333,7 @@ impl Surface {
         let mut info = BITMAPINFO::default();
         info.bmiHeader.biSize = size_of::<BITMAPINFOHEADER>() as u32;
         info.bmiHeader.biWidth = side;
-        info.bmiHeader.biHeight = -side;
+        info.bmiHeader.biHeight = -height;
         info.bmiHeader.biPlanes = 1;
         info.bmiHeader.biBitCount = 32;
         let mut bits = null_mut();
@@ -505,10 +363,15 @@ impl Drop for Surface {
     }
 }
 
-unsafe fn cursor_lparam() -> LPARAM {
-    let mut point = POINT::default();
-    GetCursorPos(&mut point);
-    (((point.x as u16) as u32) | (((point.y as u16) as u32) << 16)) as isize
+/// 在原始窗口消息中取坐标和时间。不能用稍后处理队列时的现时光标代替每个样本。
+unsafe fn post_pointer(owner: HWND, message: u32, cancel: bool) {
+    let stamp = GetMessageTime() as u32 as usize;
+    PostMessageW(
+        owner,
+        message,
+        (stamp << 1) | usize::from(cancel),
+        GetMessagePos() as LPARAM,
+    );
 }
 
 unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
@@ -526,13 +389,13 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
             PET_PRESSED.with(|pressed| pressed.set(true));
             SetCapture(hwnd);
             if !owner.is_null() {
-                PostMessageW(owner, PET_POINTER_DOWN, 0, cursor_lparam());
+                post_pointer(owner, PET_POINTER_DOWN, false);
             }
             0
         }
         WM_MOUSEMOVE => {
             if PET_PRESSED.with(|pressed| pressed.get()) && !owner.is_null() {
-                PostMessageW(owner, PET_POINTER_MOVE, 0, cursor_lparam());
+                post_pointer(owner, PET_POINTER_MOVE, false);
             }
             0
         }
@@ -543,7 +406,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
                     ReleaseCapture();
                 }
                 if !owner.is_null() {
-                    PostMessageW(owner, PET_POINTER_UP, 0, cursor_lparam());
+                    post_pointer(owner, PET_POINTER_UP, false);
                 }
             }
             0
@@ -551,7 +414,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
         WM_CAPTURECHANGED | WM_CANCELMODE => {
             let pressed = PET_PRESSED.with(|pressed| pressed.replace(false));
             if pressed && !owner.is_null() {
-                PostMessageW(owner, PET_POINTER_UP, 1, cursor_lparam());
+                post_pointer(owner, PET_POINTER_UP, true);
             }
             0
         }
@@ -569,28 +432,48 @@ pub struct Pet {
     pub hwnd: HWND,
     owner: HWND,
     surface: Surface,
+    scene_menu: scene_menu::Menu,
     behavior: crate::pet::behavior::Controller,
-    body: crate::pet::posture::BodyArt,
+    body: character::Worker,
+    playback: character::Playback,
+    choice: Option<character::Choice>,
+    play: passage::PlayState,
+    passage: passage::Passage,
+    wander_requested: bool,
+    tour: Option<wander::Tour>,
+    settle: Option<wander::Settle>,
+    shown: Option<character::Frame>,
+    inset: i32,
     overlay: Option<crate::pet::overlay::Overlay>,
     last_mouse: POINT,
     started: Instant,
-    last_tick: f32,
+    last_tick: f64,
+    rest: performance::RestPaint,
     last_move: f32,
-    last_pat: Option<f32>,
-    reaction: (usize, f32),
-    manual: Option<usize>,
+    perch_press: f32,
+    reaction: reaction::Reaction,
+    follow: Follow,
+    expression: character::Expression,
     profile: Option<crate::pet::performance::FrameProfile>,
-    announcement: Option<(
-        crate::notify::notifications::Announcement,
-        crate::pet::behavior::Mode,
-    )>,
+    alarm: Option<alarm::Alarm>,
+    system_call: bool,
+    letter: Option<String>,
+    announcement: Option<crate::notify::notifications::Announcement>,
     free: bool,
     free_pos: Option<POINT>,
     dragging: bool,
+    hold: hold::Hold,
+    glide: Option<glide::Glide>,
+    game: Option<cuju::Game>,
+    score_feedback: Option<cuju::Feedback>,
+    journey: Option<cuju::Journey>,
+    release_samples: glide::Sampler,
+    landed: Option<POINT>,
 }
 
 impl Drop for Pet {
     fn drop(&mut self) {
+        self.scene_menu.dismiss();
         PET_LINK.with(|slot| {
             if slot.get().is_some_and(|link| link.pet == self.hwnd) {
                 slot.set(None);
@@ -606,7 +489,6 @@ impl Drop for Pet {
 
 impl Pet {
     pub unsafe fn new(owner: HWND) -> Result<Self, String> {
-        let body = crate::pet::posture::BodyArt::load()?;
         let class = wide("GongxudaoAnimatedPet");
         let instance = GetModuleHandleW(null());
         let wc = WNDCLASSW {
@@ -626,8 +508,10 @@ impl Pet {
             y: position.y,
         });
         let dpi = GetDpiForWindow(owner).max(96) as i32;
-        let logical = if free { FREE_SIDE } else { TUCK_SIDE };
+        let tucked = !free && !crate::region_debug_enabled();
+        let logical = if !tucked { FREE_SIDE } else { TUCK_SIDE };
         let surface = Surface::new((logical * dpi + 48) / 96)?;
+        let body = character::Worker::start(surface.side as u32, tucked)?;
         let hwnd = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
             class.as_ptr(),
@@ -658,8 +542,18 @@ impl Pet {
             hwnd,
             owner,
             surface,
+            scene_menu: scene_menu::Menu::default(),
             behavior: Default::default(),
             body,
+            playback: Default::default(),
+            choice: None,
+            play: Default::default(),
+            passage: passage::Passage::new(!tucked),
+            wander_requested: false,
+            tour: None,
+            settle: None,
+            shown: None,
+            inset: 0,
             overlay: if crate::region_debug_enabled() {
                 Some(crate::pet::overlay::Overlay::new()?)
             } else {
@@ -668,18 +562,30 @@ impl Pet {
             last_mouse: cursor,
             started: Instant::now(),
             last_tick: 0.0,
+            rest: Default::default(),
             last_move: 0.0,
-            last_pat: None,
-            reaction: (0, 0.0),
-            manual: None,
+            perch_press: 1.,
+            reaction: Default::default(),
+            follow: preferences.follow,
+            expression: Default::default(),
             profile: crate::pet::performance::FrameProfile::from_env(),
+            alarm: None,
+            system_call: false,
+            letter: None,
             announcement: None,
             free,
             free_pos,
             dragging: false,
+            hold: Default::default(),
+            glide: None,
+            game: None,
+            score_feedback: None,
+            journey: None,
+            release_samples: glide::Sampler::default(),
+            landed: None,
         };
-        pet.set_playback_speed(crate::config::settings::snapshot().animation_speed);
-        pet.layout(false);
+        pet.apply_follow(preferences.follow);
+        pet.set_playback_speed(preferences.animation_speed);
         pet.tick();
         SetWindowPos(
             owner,
@@ -694,19 +600,22 @@ impl Pet {
     }
 
     pub fn react(&mut self, mood: usize, seconds: f32) {
-        self.reaction = (
-            mood,
-            self.started.elapsed().as_secs_f32() + seconds / self.behavior.playback_speed(),
-        );
+        if self.mode() == behavior::Mode::Follow {
+            self.reaction.show(
+                mood,
+                seconds,
+                self.started.elapsed().as_secs_f32(),
+                self.behavior.playback_speed(),
+            );
+        }
     }
 
     pub fn set_playback_speed(&mut self, speed: f32) {
         let old = self.behavior.playback_speed();
         self.behavior.set_playback_speed(speed);
         let now = self.started.elapsed().as_secs_f32();
-        if self.reaction.1 > now {
-            self.reaction.1 = now + (self.reaction.1 - now) * old / self.behavior.playback_speed();
-        }
+        self.reaction
+            .retime(now, old / self.behavior.playback_speed());
     }
 
     pub fn mode(&self) -> crate::pet::behavior::Mode {
@@ -714,38 +623,178 @@ impl Pet {
     }
 
     pub fn set_mode(&mut self, mode: crate::pet::behavior::Mode) {
-        if let Some((action, restore)) = &mut self.announcement {
-            action.cancel();
-            *restore = mode;
+        self.scene_menu.dismiss();
+        self.change_mode(mode);
+    }
+
+    fn change_mode(&mut self, mode: behavior::Mode) {
+        if self.announcing() {
             return;
         }
+        self.stop_play();
+        self.interrupt_wander();
+        if mode != behavior::Mode::Follow {
+            self.hold = Default::default();
+            self.score_feedback = None;
+        }
+        if mode != behavior::Mode::Cuju && self.game.take().is_some() {
+            if let Some(point) = self.stop_glide() {
+                self.landed = Some(point);
+            }
+        }
+        if mode != behavior::Mode::Scene {
+            self.choice = None;
+        }
         if self.behavior.set_mode(mode) {
-            self.last_move = self.started.elapsed().as_secs_f32();
+            self.reaction = Default::default();
         }
     }
+    pub fn show_letter(&mut self, caption: String) {
+        if self.announcing() {
+            return;
+        }
+        self.begin_call();
+        if let Some(action) = &mut self.announcement {
+            action.set_reading_time(caption.chars().count())
+        }
+        self.letter = Some(caption);
+    }
+    pub fn letter_caption(&self) -> Option<&str> {
+        self.letter.as_deref()
+    }
+    pub(crate) fn sampled_pointer(&self) -> (i32, i32) {
+        (self.last_mouse.x, self.last_mouse.y)
+    }
+    pub fn dismiss_menu(&mut self) {
+        self.scene_menu.dismiss();
+    }
     pub fn announce(&mut self) {
+        if self.ringing() {
+            return;
+        }
+        if self.letter.take().is_some() {
+            self.announcement = None
+        }
+        self.begin_call();
+    }
+    fn begin_call(&mut self) {
+        self.scene_menu.dismiss();
         if self.announcement.is_some() {
             return;
         }
-        let restore = self.mode();
-        self.behavior.face_front_for_notification();
-        self.announcement = Some((
-            crate::notify::notifications::Announcement::new(self.behavior.playback_speed()),
-            restore,
+        // 接管时保留实际落脚点，丢弃手动选择和随机目的地。只收好手里的物件，不恢复旧节目。
+        self.change_mode(behavior::Mode::Notification);
+        self.announcement = Some(crate::notify::notifications::Announcement::new(
+            self.behavior.playback_speed(),
         ));
     }
+    pub fn announcing(&self) -> bool {
+        self.announcement.is_some() || self.alarm.is_some()
+    }
     pub fn shouting(&self) -> bool {
-        self.announcement
-            .as_ref()
-            .is_some_and(|(action, _)| action.shouting())
+        self.showing_alarm()
+            || self
+                .announcement
+                .as_ref()
+                .is_some_and(|action| action.shouting())
     }
 
     pub fn is_free(&self) -> bool {
         self.free
     }
 
+    pub fn performing(&self) -> bool {
+        self.play.rolling()
+            || self.choice.is_some()
+            || self.tour.is_some()
+            || self.playback.performing()
+    }
+
+    /// Explicit docking ends an action. Cancelling a drag keeps the user's selection.
+    pub fn finish_for_dock(&mut self) {
+        if self.game.is_some() || self.performing() {
+            self.set_mode(behavior::Mode::Follow);
+        }
+    }
+
+    /// 只按屏幕上已经交付的角色帧开合门帘，不能用提前切换的模式猜测进度。
+    pub fn curtain_opening(&self) -> Option<f32> {
+        self.shown.map(passage::curtain_opening)
+    }
+
+    /// Exclude the transparent extra space reserved for motion and props.
+    pub unsafe fn contact_rect(&self) -> RECT {
+        let mut r = RECT::default();
+        GetWindowRect(self.hwnd, &mut r);
+        r.left += self.inset;
+        r.top += self.inset;
+        r.right -= self.inset;
+        r.bottom -= self.inset;
+        r
+    }
+
+    pub fn mode_status(&self) -> String {
+        if self.letter.is_some() {
+            "当前模式：消息通知 · 序仔来信".into()
+        } else if self.ringing() && self.announcement.is_none() {
+            "当前模式：消息通知 · 番茄到点提醒".into()
+        } else if self.announcing() {
+            "当前模式：消息通知 · 举喇叭喊话".into()
+        } else if let Some(game) = &self.game {
+            format!("当前模式：桌面蹴鞠 · {}", game.status())
+        } else if let Some(tour) = &self.tour {
+            if let Some(c) = tour.target().1 {
+                format!(
+                    "当前模式：情景演绎 · 自动 · {} · {} · {}",
+                    c.group, c.title, c.name
+                )
+            } else {
+                "当前模式：情景演绎 · 自由溜达".into()
+            }
+        } else if let Some(c) = self.choice {
+            format!(
+                "当前模式：情景演绎 · {} · {} · {}",
+                c.group, c.title, c.name
+            )
+        } else {
+            "当前模式：跟随鼠标".into()
+        }
+    }
+
+    fn menu_state(&self) -> character::menu::State {
+        character::menu::State {
+            mode: self.mode(),
+            current: self.choice.or_else(|| self.tour.as_ref()?.target().1),
+            follow: self.follow,
+            cuju_auto: crate::config::settings::snapshot().cuju_auto,
+        }
+    }
+    pub fn preference(&self, id: usize) -> Option<Follow> {
+        character::menu::preference(self.follow, id)
+    }
+    pub fn apply_follow(&mut self, prefs: Follow) {
+        if self.follow.face != prefs.face {
+            self.reaction = Default::default();
+        }
+        self.follow = prefs;
+        self.behavior.set_motions(prefs.motions);
+    }
+    pub unsafe fn choose_action(
+        &mut self,
+        owner: HWND,
+        button: HWND,
+        mode: behavior::Mode,
+    ) -> usize {
+        self.scene_menu.dismiss();
+        character::menu::choose(owner, button, mode, self.menu_state())
+    }
+
     pub fn free_position(&self) -> Option<POINT> {
         self.free_pos
+    }
+
+    pub fn temporary_position(&self) -> Option<POINT> {
+        self.passage.source.filter(|_| !self.passage.perched())
     }
 
     pub fn set_free_position(&mut self, position: Option<POINT>) {
@@ -753,29 +802,111 @@ impl Pet {
     }
 
     pub fn set_dragging(&mut self, dragging: bool) {
+        if dragging {
+            self.stop_play();
+            self.hold = Default::default();
+            self.scene_menu.dismiss();
+            self.interrupt_wander();
+            self.settle = None;
+        }
         self.dragging = dragging;
     }
 
+    pub fn cancel_temporary_pull(&mut self) {
+        if self.announcing() || self.choice.is_some() {
+            self.passage.source = None;
+        }
+    }
+
+    pub fn clear_drag_samples(&mut self) {
+        self.release_samples.clear();
+    }
+
+    pub fn record_drag_sample(&mut self, pointer: POINT, elapsed: f32) {
+        self.release_samples.record(elapsed, pointer.x, pointer.y);
+    }
+
+    /// 松手前采样窗内的拖动切线速度（逻辑像素／秒）。
+    pub fn release_velocity(&self, pointer: POINT, now: f32) -> (f32, f32) {
+        let scale = unsafe { GetDpiForWindow(self.owner).max(96) } as f32 / 96.0;
+        self.release_samples
+            .velocity(now, pointer.x, pointer.y, scale)
+    }
+
+    /// 自由态松手后开始惯性滑行；速度不足、不在自由态或仍在拖动时不启动。
+    pub fn start_glide(&mut self, velocity: (f32, f32)) -> bool {
+        self.glide = None;
+        if !self.free || self.dragging {
+            return false;
+        }
+        let Some(position) = self.free_pos else {
+            return false;
+        };
+        let scale = unsafe { GetDpiForWindow(self.owner).max(96) } as f32 / 96.0;
+        let prefs = crate::config::settings::snapshot();
+        let tuning = glide::Tuning::from_settings(&prefs);
+        self.glide = glide::Glide::launch(position, velocity, scale, tuning);
+        self.release_cuju();
+        self.glide.is_some()
+    }
+
+    /// 立即结束滑行并停在当前位置；返回停下时的位置（原本未在滑行时为 None）。
+    pub fn stop_glide(&mut self) -> Option<POINT> {
+        let glide = self.glide.take()?;
+        let position = glide.position();
+        self.free_pos = Some(position);
+        Some(position)
+    }
+
+    /// 取出本帧停稳的位置，供主岛保存最终停留位置。
+    pub fn take_landed(&mut self) -> Option<POINT> {
+        self.landed.take()
+    }
+
     pub unsafe fn set_free(&mut self, free: bool) {
+        self.stop_play();
+        self.play = passage::PlayState::Idle;
+        self.hold = Default::default();
+        self.scene_menu.dismiss();
+        self.interrupt_wander();
+        self.stop_glide();
+        if self.free && !free {
+            self.passage.source = self.free_pos;
+        } else if free {
+            self.cancel_roll();
+            self.passage.source = None;
+        }
         self.free = free;
+        self.follow_owner(!free);
+    }
+
+    fn follow_owner(&self, connected: bool) {
         PET_LINK.with(|slot| {
             if let Some(mut link) = slot.get() {
-                link.follows_owner = !free;
+                link.follows_owner = connected;
                 slot.set(Some(link));
             }
         });
     }
 
     pub fn pat(&mut self) {
+        self.scene_menu.dismiss();
+        self.interrupt_wander();
+        if self.mode() != behavior::Mode::Follow {
+            return;
+        }
         let now = self.started.elapsed().as_secs_f32();
-        let playful_scowl = self.last_pat.is_some_and(|last| now - last < 0.65);
-        self.last_pat = Some(now);
-        self.react(if playful_scowl { 2 } else { 1 }, 2.0);
+        self.reaction.pat(now, self.behavior.playback_speed());
+        // Rapid taps still change the expression. Let the current dip finish before reloading it.
+        if !self.free && self.perch_press >= 0.76 {
+            self.perch_press = 0.;
+        }
     }
 
     pub unsafe fn menu(&mut self) {
+        self.scene_menu.dismiss();
         let menu = context_menu(
-            self.manual,
+            self.menu_state(),
             crate::config::settings::snapshot().theme,
             self.free,
         );
@@ -798,68 +929,129 @@ impl Pet {
     }
 
     pub fn command(&mut self, id: usize) {
+        if self.announcing() {
+            return;
+        }
         match id {
-            AUTOMATIC => {
-                self.manual = None;
-                self.react(0, 0.0);
+            PET_FOLLOW => self.set_mode(behavior::Mode::Follow),
+            PET_CALL => self.announce(),
+            PET_CUJU if self.game.is_some() => self.cancel_cuju(),
+            PET_CUJU => unsafe { self.aim_cuju(true) },
+            PET_CLIP_FIRST..=PET_CLIP_LAST => {
+                if let Some(&choice) = character::choices()
+                    .get(id - PET_CLIP_FIRST)
+                    .filter(|c| c.is_scene())
+                {
+                    self.choice = Some(choice);
+                    self.set_mode(behavior::Mode::Scene);
+                }
             }
-            FIRST_MOOD..=LAST_MOOD => self.manual = Some(id - FIRST_MOOD),
             _ => {}
         }
     }
 
-    pub unsafe fn layout(&mut self, _expanded: bool) {
-        let dpi = GetDpiForWindow(self.owner).max(96) as i32;
-        let logical = if crate::region_debug_enabled() || self.free || self.announcement.is_some() {
-            FREE_SIDE
-        } else {
-            TUCK_SIDE
-        };
-        let side = (logical * dpi + 48) / 96;
-        if side != self.surface.side {
-            if let Ok(surface) = Surface::new(side) {
-                self.surface = surface;
-            }
-        }
+    pub unsafe fn tick(&mut self) {
+        let mut cursor = POINT::default();
+        let sample = (GetCursorPos(&mut cursor) != 0).then_some(cursor);
+        self.tick_with_cursor(sample);
     }
 
-    pub unsafe fn tick(&mut self) {
+    unsafe fn tick_with_cursor(&mut self, sample: Option<POINT>) {
+        // 飘分寿命独立于球门和回岛动作，失去鼠标采样时也要按时释放。
+        if self.score_feedback.as_mut().is_some_and(|fx| !fx.update()) {
+            self.score_feedback = None;
+        }
         let measured = self.profile.as_ref().map(|_| Instant::now());
-        let mut cursor = self.last_mouse;
-        if GetCursorPos(&mut cursor) == 0 && self.mode() == crate::pet::behavior::Mode::Follow {
+        let cursor = sample.unwrap_or(self.last_mouse);
+        let cursor_ok = sample.is_some();
+        if !cursor_ok {
+            self.scene_menu.dismiss();
+        }
+        if !cursor_ok
+            && !self.dragging
+            && !self.passage.approaching()
+            && self.mode() == behavior::Mode::Follow
+            && self.window_settled()
+        {
+            self.last_move = self.started.elapsed().as_secs_f32();
             return;
         }
-        let now = self.started.elapsed().as_secs_f32();
-        let dt = (now - self.last_tick).clamp(0.001, 0.10);
-        self.last_tick = now;
+        // 先用双精度计算帧间隔。运行数天后，单精度的累计秒数已不能区分相邻的动画帧。
+        let elapsed = self.started.elapsed().as_secs_f64();
+        let now = elapsed as f32;
+        let dt = (elapsed - self.last_tick).clamp(0.001, 0.10) as f32;
+        self.last_tick = elapsed;
+        self.tick_cuju(dt);
         let dpi = GetDpiForWindow(self.owner).max(96);
         let debug = crate::region_debug_enabled();
-        let full = debug || self.free || self.announcement.is_some();
-        let logical_side = if full { FREE_SIDE } else { TUCK_SIDE };
-        let target_side = scale(logical_side, dpi);
-        if target_side != self.surface.side {
-            match Surface::new(target_side) {
-                Ok(surface) => self.surface = surface,
-                Err(_) => return,
-            }
+        let calling = self.announcing();
+        let dist =
+            ((cursor.x - self.last_mouse.x) as f32).hypot((cursor.y - self.last_mouse.y) as f32);
+        if dist > 0.
+            || !cursor_ok
+            || debug
+            || IsWindowVisible(self.owner) == 0
+            || self.dragging
+            || self.glide.is_some()
+            || PET_PRESSED.with(Cell::get)
+        {
+            self.interrupt_wander();
         }
-        let side = self.surface.side;
+        let full_side = scale(FREE_SIDE, dpi);
+        let dock_side = scale(TUCK_SIDE, dpi);
         let mut owner_rect = RECT::default();
         GetWindowRect(self.owner, &mut owner_rect);
         let body = crate::shell::silhouette::body_rect(owner_rect, dpi);
         let work = monitor_work(MonitorFromRect(&body, MONITOR_DEFAULTTONEAREST));
-        let pos = if debug {
+        let dock = POINT {
+            x: body.left + scale(TUCK_X, dpi),
+            y: body.top + scale(TUCK_Y, dpi),
+        };
+        if self.travelling_below(dock, dpi) {
+            self.last_mouse = cursor;
+            self.journey = None;
+            return;
+        }
+        let side = full_side;
+        let rolling = if self.play.rolling() {
+            self.play_frame(dt)
+        } else if self.free {
+            self.reach_frame(dt, dock, body, dpi)
+        } else {
+            self.home_frame(dt, dock, dpi, work)
+        };
+        let goal = if debug {
             let side_f = side as f32;
             POINT {
                 x: GetSystemMetrics(SM_CXSCREEN) / 2 - (side_f * 0.46).round() as i32,
                 y: GetSystemMetrics(SM_CYSCREEN) / 2 - (side_f * 0.44).round() as i32,
             }
+        } else if let Some(tour) = &self.tour {
+            tour.position
         } else if self.free {
             let candidate = self
                 .free_pos
                 .unwrap_or_else(|| default_free_position(body, side, work));
             if self.dragging {
                 candidate
+            } else if let Some(mut glide) = self.glide.take() {
+                let current = glide.position();
+                let near = monitor_work(MonitorFromRect(
+                    &rect_of(current, side),
+                    MONITOR_DEFAULTTONEAREST,
+                ));
+                let prefs = crate::config::settings::snapshot();
+                let tuning = glide::Tuning::from_settings(&prefs);
+                let factor = dpi as f32 / 96.;
+                let moving = self.advance_glide(&mut glide, dt, factor, side, near, tuning);
+                let position = glide.position();
+                self.free_pos = Some(position);
+                if moving {
+                    self.glide = Some(glide);
+                } else if !self.goal_pending() {
+                    self.landed = Some(position);
+                }
+                position
             } else {
                 let pet_rect = rect_of(candidate, side);
                 let near = monitor_work(MonitorFromRect(&pet_rect, MONITOR_DEFAULTTONEAREST));
@@ -867,46 +1059,83 @@ impl Pet {
                 self.free_pos = Some(clamped);
                 clamped
             }
-        } else if self.announcement.is_some() {
-            announcement_position(body, side, work)
+        } else if let Some(origin) = self.passage.source {
+            origin
         } else {
-            let tuck_x = TUCK_OFFSET_X.with(|offset| offset.get());
+            // All temporary actions share one landing, including a change of activity mid-show.
+            let pad = character::Frame::stage_margin(side as u32) as i32;
+            let stage = announcement_position(body, side + pad * 2, work);
             POINT {
-                x: body.left + scale(tuck_x, dpi),
-                y: body.top + scale(TUCK_Y, dpi),
+                x: stage.x + pad,
+                y: stage.y + pad,
             }
         };
+        let start_tour = std::mem::take(&mut self.wander_requested) && self.can_wander();
+        let stage = if self.tour.is_some() || start_tour {
+            let near = monitor_work(MonitorFromRect(
+                &rect_of(goal, full_side),
+                MONITOR_DEFAULTTONEAREST,
+            ));
+            Some(wander::Stage {
+                work: near,
+                body,
+                core: full_side,
+            })
+        } else {
+            None
+        };
+        if start_tour {
+            self.tour = Some(wander::Tour::new(goal, stage.unwrap()));
+            self.reaction = Default::default();
+            self.behavior.set_mode(behavior::Mode::Scene);
+        }
+        let outside = debug
+            || self.free
+            || calling
+            || self.choice.is_some()
+            || self.tour.is_some()
+            || self.passage.finishing_pull();
+        let side = if self.passage.perched() {
+            dock_side
+        } else {
+            full_side
+        };
+        let pos = if self.passage.perched() { dock } else { goal };
         let gx = (cursor.x - pos.x) as f32 - side as f32 * 0.46;
         let gy = (cursor.y - pos.y) as f32 - side as f32 * 0.44;
-        let dist =
-            ((cursor.x - self.last_mouse.x) as f32).hypot((cursor.y - self.last_mouse.y) as f32);
-        if dist > 0.0 {
+        let following = self.mode() == behavior::Mode::Follow
+            && self.settle.is_none()
+            && !self.playback.performing();
+        if dist > 0. {
             self.last_move = now;
-            if self.mode() == crate::pet::behavior::Mode::Follow
-                && dist > side as f32
-                && gx.hypot(gy) < side as f32 * 2.0
-                && now > self.reaction.1
+            if following
+                && !self.dragging
+                && self.glide.is_none()
+                && !PET_PRESSED.with(Cell::get)
+                && (self.passage.perched() || self.passage.out())
             {
-                self.react(
-                    if gx.hypot(gy) < side as f32 * 0.5 {
-                        6
-                    } else {
-                        5
-                    },
-                    1.1,
+                let width = side as f32;
+                self.reaction.pointer(
+                    now,
+                    dt,
+                    self.behavior.playback_speed(),
+                    (gx / width, gy / width),
+                    (
+                        (cursor.x - self.last_mouse.x) as f32 / width,
+                        (cursor.y - self.last_mouse.y) as f32 / width,
+                    ),
                 );
             }
         }
         self.last_mouse = cursor;
-        let mood = self.manual.unwrap_or(if self.shouting() {
-            4 // Reuse the original open-mouth joyful cel for the announcement.
-        } else if now < self.reaction.1 {
-            self.reaction.0
-        } else if self.mode() == crate::pet::behavior::Mode::Follow && now - self.last_move > 40.0 {
-            3
+        let mood = if following {
+            self.reaction
+                .face(now, self.follow.face, now - self.last_move)
+        } else if self.shouting() {
+            4
         } else {
             0
-        });
+        };
         let pose = self
             .behavior
             .update(gx / side as f32, gy / side as f32, dt, mood);
@@ -920,32 +1149,192 @@ impl Pet {
                 direction,
             );
         }
-        let size = side as usize;
-        let pixels = std::slice::from_raw_parts_mut(self.surface.bits, size * size * 4);
-        let mut restore = None;
-        if full {
-            self.body.paint(pixels, size, mood, pose);
-            if let Some((action, mode)) = &mut self.announcement {
-                let ready = pose.body.direction.is_none()
-                    && pose.head.direction.is_none()
-                    && pose.body_transition.is_none()
-                    && pose.center_head_transition.is_none()
-                    && pose.ground_pose.is_none()
-                    && pose.side_pose.is_none();
-                if action.advance(dt, self.behavior.playback_speed(), ready) {
-                    restore = Some(*mode);
-                }
-                self.body
-                    .paint_megaphone(pixels, size, action.prop(), action.sway());
-            }
+        let speed = self.behavior.playback_speed();
+        let centering = self.hold.active() || self.play.rolling() || self.passage.approaching();
+        let (region, choice) = if calling || centering {
+            (0, None)
+        } else if let Some(tour) = &self.tour {
+            tour.target()
         } else {
-            self.body.paint_head(pixels, size, mood, pose);
+            (self.behavior.region(), self.choice)
+        };
+        let mut frame = if let Some(rolling) = rolling {
+            rolling
+        } else if let Some(step) = wander::Settle::advance(&mut self.settle, dt * speed) {
+            step
+        } else {
+            // 新消息接管时立刻收好情景道具，不等剩余动作播完。保留原有转身与落脚路线。
+            let rate = if self.passage.approaching() {
+                speed * 6.
+            } else if centering || calling && self.playback.performing() {
+                speed * 2.4
+            } else {
+                speed
+            };
+            let mut frame = self.passage.advance(
+                &mut self.playback,
+                dt * rate,
+                passage::Intent {
+                    outside,
+                    region,
+                    choice,
+                    peek: !calling && !centering && self.tour.is_none() && self.behavior.peeking(),
+                    dragging: self.dragging,
+                    offset: passage::offset(dock, goal, dpi),
+                },
+            );
+            if !calling && self.passage.out() && !frame.crossing() {
+                if let (Some(tour), Some(stage)) = (&mut self.tour, stage) {
+                    tour.advance(&mut frame, &mut self.playback, dt * speed, stage);
+                } else if self
+                    .choice
+                    .is_some_and(|clip| self.playback.finish_scene(&mut frame, clip))
+                {
+                    // The user may already be browsing the next scene.
+                    self.scene_menu.finished();
+                    self.finish_selected_scene();
+                }
+            }
+            frame
+        };
+        let notice_done = self.advance_notice(&mut frame, dt, speed);
+        let tucked = self.passage.perched() && !frame.crossing();
+        if tucked {
+            self.perch_press = (self.perch_press + dt * speed).min(1.);
+        } else {
+            self.perch_press = 1.;
         }
-        if let Some(mode) = restore {
+        if frame.home.is_none() {
+            frame.attention(pose, None, tucked, self.perch_press);
+        }
+        if frame.clip == "timerAlarm" {
+            frame.live[0] = self.alarm_lift();
+        }
+        let prefs = (following && frame.mode == 0 && !frame.crossing() && frame.clip != "walkTo")
+            .then_some(self.follow);
+        self.expression.apply(&mut frame, dt * speed, prefs, mood);
+        if let Some(game) = self.game.as_ref().and_then(cuju::Game::frame) {
+            frame = game;
+        }
+        let core = if frame.tucked { dock_side } else { full_side } as u32;
+        if self.hold.active() {
+            let bounds = if frame.tucked {
+                work
+            } else {
+                monitor_work(MonitorFromRect(
+                    &rect_of(goal, full_side),
+                    MONITOR_DEFAULTTONEAREST,
+                ))
+            };
+            self.apply_hold(&mut frame, dt, core, bounds);
+        }
+        let quiet = following
+            && !calling
+            && !debug
+            && !self.dragging
+            && self.glide.is_none()
+            && self.game.is_none()
+            && !self.hold.active()
+            && !PET_PRESSED.with(Cell::get)
+            && now - self.last_move > 1.25
+            && self.window_settled();
+        let requested = self.rest.required(frame, core, elapsed, quiet);
+        let sample_ready = if requested {
+            self.body.submit(frame, core)
+        } else {
+            self.body.receive(frame, core)
+        };
+        let ready = match sample_ready {
+            // 打断时丢掉尚未显示的回程帧或放大帧。缩放、位置和像素随同一帧交付。
+            Ok(ready) => ready.filter(|image| {
+                (image.frame.home.is_none()
+                    || (frame.home.is_some()
+                        && (frame.clip == "playRoll") == (image.frame.clip == "playRoll")))
+                    && self.correct_pull_frame(frame, image.frame)
+                    && (self.hold.active() || image.frame.zoom == [1.; 2])
+            }),
+            Err(error) => {
+                eprintln!("{error}");
+                self.announcement = None;
+                self.letter = None;
+                self.system_call = false;
+                self.alarm = None;
+                self.expression = Default::default();
+                self.playback = character::Playback::default();
+                self.set_mode(behavior::Mode::Follow);
+                return;
+            }
+        };
+        let fresh = ready.is_some();
+        if let Some(image) = ready {
+            let size = image.frame.surface_side(image.core);
+            if size as i32 != self.surface.side {
+                match Surface::new(size as i32) {
+                    Ok(surface) => self.surface = surface,
+                    Err(_) => return,
+                }
+            }
+            let len = size as usize * size as usize * 4;
+            std::slice::from_raw_parts_mut(self.surface.bits, len).copy_from_slice(&image.pixels);
+            self.shown = Some(image.frame);
+            self.inset = image.frame.inset(image.core) as i32;
+        }
+        if notice_done {
+            self.letter = None;
             self.announcement = None;
-            self.set_mode(mode);
+            self.system_call = false;
+            if !self.ringing() {
+                self.alarm = None;
+                self.behavior.set_mode(behavior::Mode::Follow);
+                self.last_move = now;
+            }
         }
-        let dst = pos;
+        let Some(shown) = self.shown else { return };
+        // 爬窗和行走的旧帧还可能在绘制队列里。松手后立即按实际滚动位置放置现有图像。
+        let at_door = self.free && shown.clip == "pullHome" && self.passage.approaching();
+        let flying = frame.clip == "cuju"
+            || self.glide.is_some()
+            || (self.dragging && shown.home.is_some() && !at_door);
+        let mut dst = if at_door {
+            passage::reach::origin(goal, dock, dpi, shown.progress)
+        } else if flying {
+            let offset = (full_side - (self.surface.side - 2 * self.inset)) / 2;
+            POINT {
+                x: goal.x + offset,
+                y: goal.y + offset,
+            }
+        } else if let Some(stride) = shown.stride.filter(|_| !self.dragging) {
+            let [x, y] = stride.origin;
+            POINT { x, y }
+        } else {
+            passage::position(shown, dock, goal, dpi, work)
+        };
+        if self.inset > 0 && !self.dragging && !flying && !debug {
+            let monitor = monitor_work(MonitorFromRect(
+                &rect_of(dst, full_side),
+                MONITOR_DEFAULTTONEAREST,
+            ));
+            dst = passage::protect_edges(shown, dst, full_side, monitor);
+        }
+        dst.x -= self.inset;
+        dst.y -= self.inset;
+        if shown.zoom != [1.; 2] && !flying {
+            let base = if shown.tucked { dock_side } else { full_side };
+            let near = if shown.tucked {
+                work
+            } else {
+                monitor_work(MonitorFromRect(
+                    &rect_of(dst, base),
+                    MONITOR_DEFAULTTONEAREST,
+                ))
+            };
+            dst = hold::place(dst, shown, base, self.surface.side, near);
+        }
+        if let Some(game) = &mut self.game {
+            game.place(&mut dst, &self.surface, shown);
+        }
+        self.roll_marks(dt, shown, dst, fresh);
+        let side = self.surface.side;
         let layer_size = SIZE { cx: side, cy: side };
         let src = POINT { x: 0, y: 0 };
         let blend = BLENDFUNCTION {
@@ -954,18 +1343,32 @@ impl Pet {
             SourceConstantAlpha: 255,
             AlphaFormat: AC_SRC_ALPHA as u8,
         };
-        if UpdateLayeredWindow(
-            self.hwnd,
-            null_mut(),
-            &dst,
-            &layer_size,
-            self.surface.dc,
-            &src,
-            0,
-            &blend,
-            ULW_ALPHA,
-        ) != 0
+        let reused = !fresh
+            && quiet
+            && IsWindowVisible(self.hwnd) != 0
+            && IsWindowVisible(self.owner) != 0
+            && {
+                let mut r = RECT::default();
+                GetWindowRect(self.hwnd, &mut r) != 0
+                    && r.left == dst.x
+                    && r.top == dst.y
+                    && r.right - r.left == side
+                    && r.bottom - r.top == side
+            };
+        if reused
+            || UpdateLayeredWindow(
+                self.hwnd,
+                null_mut(),
+                &dst,
+                &layer_size,
+                self.surface.dc,
+                &src,
+                0,
+                &blend,
+                ULW_ALPHA,
+            ) != 0
         {
+            self.play_presented();
             if IsWindowVisible(self.owner) != 0 {
                 if IsWindowVisible(self.hwnd) == 0 {
                     ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
@@ -983,8 +1386,16 @@ impl Pet {
                 ShowWindow(self.hwnd, SW_HIDE);
             }
         }
+        self.update_scene_menu(
+            sample,
+            dst,
+            now,
+            dpi,
+            |p| WindowFromPoint(p),
+            |key| GetAsyncKeyState(key as i32) < 0,
+        );
         if let (Some(profile), Some(started)) = (&mut self.profile, measured) {
-            profile.record(started);
+            profile.record(started, fresh);
         }
     }
 }

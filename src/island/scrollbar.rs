@@ -59,9 +59,7 @@ unsafe fn geometry(hwnd: HWND) -> Option<SCROLLBARINFO> {
         ..Default::default()
     };
     (GetScrollBarInfo(hwnd, OBJID_VSCROLL, &mut bar) != 0
-        && bar.rgstate[0]
-            & (STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN | STATE_SYSTEM_UNAVAILABLE)
-            == 0
+        && bar.rgstate[0] & (STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN) == 0
         && bar.rcScrollBar.right > bar.rcScrollBar.left
         && bar.rcScrollBar.bottom > bar.rcScrollBar.top)
         .then_some(bar)
@@ -99,20 +97,26 @@ unsafe fn update(hwnd: HWND, cover: HWND) {
             SWP_NOACTIVATE | SWP_SHOWWINDOW,
         );
     }
+    // 让连续的滚轮和指针消息共用一次 WM_PAINT，不在消息处理期间同步回调绘制。
     InvalidateRect(cover, null(), 0);
-    UpdateWindow(cover);
 }
 
 unsafe fn paint(cover: HWND, dc: HDC) {
     let hwnd = GetWindowLongPtrW(cover, GWLP_USERDATA) as HWND;
     let mut bounds = RECT::default();
     GetClientRect(cover, &mut bounds);
-    let background = CreateSolidBrush(bg());
-    FillRect(dc, &bounds, background);
-    DeleteObject(background);
+    let bg = if GetDlgCtrlID(hwnd) == assistant::TASK_PROMPT as i32 {
+        panel::well()
+    } else {
+        panel::surface()
+    };
+    panel::solid(dc, bounds, bg);
     let Some(bar) = geometry(hwnd) else {
         return;
     };
+    if bar.rgstate[0] & STATE_SYSTEM_UNAVAILABLE != 0 {
+        return;
+    }
     let screen = bar.rcScrollBar;
 
     let mut cursor = POINT::default();
@@ -127,11 +131,11 @@ unsafe fn paint(cover: HWND, dc: HDC) {
         return;
     }
 
-    let track = information::tint(muted(), 0.14);
-    let thumb = information::tint(
-        if active { jade() } else { muted() },
-        if active { 0.84 } else { 0.66 },
-    );
+    let thumb = if active {
+        panel::secondary()
+    } else {
+        panel::tone(0xbdbdc3, 0x65656d)
+    };
     let pill = |top, bottom, color| {
         let bounds = RECT {
             left: center - width / 2,
@@ -141,7 +145,6 @@ unsafe fn paint(cover: HWND, dc: HDC) {
         };
         rounded(dc, bounds, width, color, color);
     };
-    pill(top, bottom, track);
     let thumb_top = (bounds.top + bar.xyThumbTop).clamp(top, bottom);
     let thumb_bottom = (bounds.top + bar.xyThumbBottom).clamp(thumb_top, bottom);
     if thumb_bottom > thumb_top {
@@ -149,7 +152,7 @@ unsafe fn paint(cover: HWND, dc: HDC) {
     }
 
     if hovered {
-        let pen = CreatePen(PS_SOLID, scale(1, d).max(1), muted());
+        let pen = CreatePen(PS_SOLID, scale(1, d).max(1), panel::secondary());
         let old = SelectObject(dc, pen);
         let arm = scale(2, d).max(1);
         for (y, direction) in [
@@ -199,12 +202,80 @@ unsafe extern "system" fn procedure(
     reference: usize,
 ) -> LRESULT {
     let cover = reference as HWND;
+    if GetDlgCtrlID(hwnd) == BT_LIST as i32 {
+        panel::track_row(hwnd, msg, lp, 0);
+    }
     if msg == WM_NCDESTROY {
         RemovePropW(hwnd, wide(COVER).as_ptr());
         if IsWindow(cover) != 0 {
             DestroyWindow(cover);
         }
         return DefSubclassProc(hwnd, msg, wp, lp);
+    }
+    const BATCH: &str = "GongxudaoListBatch";
+    if msg == WM_SETREDRAW {
+        if wp == 0 {
+            SetPropW(hwnd, wide(BATCH).as_ptr(), 1usize as HANDLE);
+        } else {
+            RemovePropW(hwnd, wide(BATCH).as_ptr());
+        }
+    }
+    // 让系统计算最终位置和选择，合并系统逐像素平滑滚动产生的一系列同步重绘。
+    let navigate = msg == WM_KEYDOWN
+        && matches!(
+            wp as u16,
+            VK_UP | VK_DOWN | VK_HOME | VK_END | VK_PRIOR | VK_NEXT
+        );
+    if (matches!(msg, LB_SETTOPINDEX | WM_MOUSEWHEEL | WM_VSCROLL) || navigate)
+        && GetDlgCtrlID(hwnd) != assistant::TASK_PROMPT as i32
+        && IsWindowVisible(hwnd) != 0
+        && GetPropW(hwnd, wide(BATCH).as_ptr()).is_null()
+    {
+        let old = SendMessageW(hwnd, LB_GETTOPINDEX, 0, 0);
+        if msg == LB_SETTOPINDEX && wp as isize == old {
+            return 0;
+        }
+        // 整行滚动只重画露出的区域。存在待绘内容、悬停、变高卡片时沿用整表重绘。
+        let can_shift = !navigate
+            && old >= 0
+            && panel::hot(hwnd) == 0
+            && GetUpdateRect(hwnd, null_mut(), 0) == 0
+            && (GetDlgCtrlID(hwnd) != notification_window::LIST
+                || notification_window::expanded(hwnd) == 0);
+        let selected = if can_shift {
+            SendMessageW(hwnd, LB_GETCURSEL, 0, 0)
+        } else {
+            -1
+        };
+        SendMessageW(hwnd, WM_SETREDRAW, 0, 0);
+        let result = DefSubclassProc(hwnd, msg, wp, lp);
+        SendMessageW(hwnd, WM_SETREDRAW, 1, 0);
+        if can_shift && selected == SendMessageW(hwnd, LB_GETCURSEL, 0, 0) {
+            let new = SendMessageW(hwnd, LB_GETTOPINDEX, 0, 0);
+            let row = SendMessageW(hwnd, LB_GETITEMHEIGHT, 0, 0);
+            let mut bounds = RECT::default();
+            GetClientRect(hwnd, &mut bounds);
+            let distance = (old - new) * row;
+            if row > 0 && new >= 0 && distance.abs() < (bounds.bottom as isize) {
+                ValidateRect(hwnd, null());
+                if distance == 0
+                    || ScrollWindowEx(
+                        hwnd,
+                        0,
+                        distance as i32,
+                        null(),
+                        null(),
+                        null_mut(),
+                        null_mut(),
+                        SW_INVALIDATE,
+                    ) != 0
+                {
+                    return result;
+                }
+            }
+        }
+        InvalidateRect(hwnd, null(), 0);
+        return result;
     }
     let result = DefSubclassProc(hwnd, msg, wp, lp);
     if matches!(

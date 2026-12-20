@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="-142 -108 284 194" width="1136" height="776">
+ <title>序仔 · 番茄双铃钟</title>
+ <desc>两侧爪心贴住钟壳的赤道。左右铃碗、绿叶、指针及两侧的振铃笔触独立活动。</desc>
+ <defs>
+   <linearGradient id="alarm-brass" x1=".2" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#fff4b8"/><stop offset=".39" stop-color="#ffd561"/><stop offset=".78" stop-color="#f6ad36"/><stop offset="1" stop-color="#d67829"/>
+   </linearGradient>
+   <radialGradient id="tomato-glaze" cx=".36" cy=".21" r=".78">
+    <stop offset="0" stop-color="#ff9571"/><stop offset=".44" stop-color="#fa6850"/><stop offset=".87" stop-color="#eb4430"/><stop offset="1" stop-color="#b93025"/>
+   </radialGradient>
+ </defs>
+ <g id="alarm" inkscape:groupmode="layer" inkscape:label="报时番茄" stroke-linecap="round" stroke-linejoin="round">
+   <g data-detail="bracket" inkscape:groupmode="layer" inkscape:label="底足与弓架">
+     <path d="M-37 53L-49 69Q-53 81-41 77L-21 56M39 52L49 68Q54 80 43 77L21 54" fill="url(#alarm-brass)" stroke="#153c35" stroke-width="5"/>
+     <path d="M-49-41Q-4-117 51-40" fill="none" stroke="#193a35" stroke-width="11"/>
+     <path d="M-49-41Q-4-117 51-40" fill="none" stroke="#ffca54" stroke-width="4.8"/>
+   </g>
+   <g data-detail="bellLeft" inkscape:groupmode="layer" inkscape:label="左钟铃">
+     <path d="M-48-49L-67-78" fill="none" stroke="#204237" stroke-width="10"/>
+     <path d="M-81-37C-95-62-57-96-32-73L-29-67L-77-34Z" fill="url(#alarm-brass)" stroke="#173932" stroke-width="5"/>
+     <path d="M-82-41L-36-72Q-28-77-25-69L-76-31Q-88-31-82-41Z" fill="#f5af39" stroke="#67462b" stroke-width="4"/>
+     <path d="M-78-51Q-76-68-52-73Q-67-68-78-51Z" fill="#fffbe4"/>
+   </g>
+   <g data-detail="bellRight" inkscape:groupmode="layer" inkscape:label="右钟铃">
+     <path d="M48-49L67-78" fill="none" stroke="#204237" stroke-width="10"/>
+     <path d="M81-37C95-62 57-96 32-73L29-67L77-34Z" fill="url(#alarm-brass)" stroke="#173932" stroke-width="5"/>
+     <path d="M82-41L36-72Q28-77 25-69L76-31Q88-31 82-41Z" fill="#f5af39" stroke="#67462b" stroke-width="4"/>
+     <path d="M40-72Q61-80 77-54Q61-70 40-72Z" fill="#fffbe4"/>
+   </g>
+   <g data-detail="shell" inkscape:groupmode="layer" inkscape:label="朱红钟壳">
+     <path d="M0-51C-100-90-103 71-1 65C96 72 105-85 0-51Z" fill="url(#tomato-glaze)" stroke="#143d36" stroke-width="5.8"/>
+     <path d="M-68 5Q-53 58 4 57Q51 55 67 15Q62 62 1 62Q-61 63-68 5Z" fill="#9c302a" opacity=".51"/>
+     <path d="M-63-8Q-61-41-30-46Q-52-38-56-14Z" fill="#ffdcac"/>
+   </g>
+   <g data-detail="crown" inkscape:groupmode="layer" inkscape:label="叶冠">
+     <path d="M-3-53Q-16-73-41-61L-25-50L-9-49L-20-39Q-3-40 2-47Q11-37 25-39L16-49Q34-49 39-63Q19-67 6-56Q12-76 5-85Q-7-81-3-53Z" fill="#55b379" stroke="#16483e" stroke-width="4"/>
+     <path d="M-35-60Q-19-63-7-54ZM4-56Q6-71 3-74L5-80ZM11-55Q22-66 35-61Z" fill="#d0ea83"/>
+   </g>
+   <g data-detail="dial" inkscape:groupmode="layer" inkscape:label="奶油表盘与刻度">
+     <path d="M0-40C61-40 61 52 0 52C-61 52-61-40 0-40Z" fill="#fff2ca" stroke="#803b28" stroke-width="5"/>
+     <path d="M0-32C45-32 45 44 0 44C-51 44-51-32 0-32Z" fill="#fffced" opacity=".77"/>
+     <path d="M0-31V-24M0 36V43M-37 6H-30M30 6H37" stroke="#a76838" stroke-width="5.8" fill="none"/>
+     <path d="M-27-20L-25-18M25-18L27-20M-27 32L-25 30M25 30L27 32" stroke="#cea462" stroke-width="4" fill="none"/>
+   </g>
+   <g data-detail="hands" inkscape:groupmode="layer" inkscape:label="指针">
+     <path d="M-17-10L0 6L18-18" fill="none" stroke="#153f39" stroke-width="8.2"/>
+     <path d="M0 6L16 20" stroke="#dc5136" stroke-width="3.7"/>
+     <path d="M0 0C-9 0-9 13 0 13C9 13 9 0 0 0Z" fill="#f9b536" stroke="#71442d" stroke-width="3"/>
+   </g>
+   <g data-detail="chimes" inkscape:groupmode="layer" inkscape:label="振铃线">
+     <path d="M-90-80Q-113-65-103-37M90-80Q113-65 103-37M-108-94Q-135-74-126-50M108-94Q135-74 126-50" fill="none" stroke="#ae6027" stroke-width="10"/>
+     <path d="M-90-81Q-113-66-103-38M90-81Q113-66 103-38M-108-95Q-135-75-126-51M108-95Q135-75 126-51" fill="none" stroke="#ffdf6f" stroke-width="6"/>
+   </g>
+ </g>
+</svg>

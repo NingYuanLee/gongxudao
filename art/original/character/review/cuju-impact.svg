@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="-42 -48 84 48" width="504" height="288">
+  <title>序仔 · 触墙</title>
+  <desc>接触点为原点。短暂的碎金和速度线飞散之后，木纹状撞痕留到停稳。</desc>
+  <g id="cuju-print" inkscape:groupmode="layer" inkscape:label="留在边缘的撞痕">
+    <path fill="#113831" opacity=".48" d="M-26 0Q-12-4 1-4Q14-4 25 0Z"/>
+    <path fill="#103932" d="M-11 0L-8-2L-14-5L-13-6L-22-12L-11-8L-10-6L-6-5L-6-9L-10-13L-7-14L-7-19L-4-14L-6-12L-3-11L-1-6L1-5L7-11L9-10L15-16L10-8L8-8L6-4L14-7L16-6L24-8L16-3L13-4L10 0Z"/>
+    <path fill="#f5d990" d="M-9 0L-5-2L-12-6L-12-7L-17-10L-11-7.5L-10-6L-3-4L-5-9L-9-13L-6.4-13.7L-7-17L-5-14L-7.1-12L-4-10L-1.3-5L1-4L7.2-10L9-9L13-14L9.5-8L7-8L4-2L14-6L16-5L21-7L16-4L13.3-4.5L8 0Z"/>
+    <path fill="#c5783d" d="M-5.5 0L-1-3L2 0L5-1L4 0Z"/>
+    <path fill="#174c40" d="M-20-3L-18-5L-16-3L-17-2ZM2-12L1-15L3-16L4-14ZM20-2L22-4L24-2Z"/>
+    <path fill="#99c894" d="M-19-3L-18-4L-17-3ZM2-14L3-15L3-13ZM21-2L22-3L23-2Z"/>
+  </g>
+  <g id="cuju-flare" inkscape:groupmode="layer" inkscape:label="弹出的星火与冲击线">
+    <path fill="#a45524" d="M-20-6L-34-14L-31-17L-23-11L-24-15ZM21-5L32-18L36-15ZM-19-11L-29-28L-24-29L-20-19L-18-22ZM17-14L20-28L23-24L28-32L30-28Z"/>
+    <path fill="#ffd257" d="M-20-6L-33-14L-31-16L-22-10L-23-13ZM21-5L32-17L35-15ZM-19-11L-28-27L-24-28L-20-18L-18-20ZM17-14L20-27L23-22L28-31L29-28Z"/>
+    <path fill="#fff1b4" d="M-25-21L-28-27L-26-27ZM-27-11L-32-14L-31-15ZM24-8L32-17L33-16ZM25-24L28-31L29-29Z"/>
+    <path fill="#ffbc42" d="M-10-37Q-10-31-4-31Q-10-30-10-24Q-11-30-16-30Q-11-31-10-37ZM10-46Q12-37 18-37Q11-36 10-28Q10-35 3-36Q10-37 10-46Z"/>
+    <path fill="#fffbca" d="M9.8-41L12.4-37L10-33L8.5-36ZM-10-33L-8.2-30.6L-10-28L-11.5-30Z"/>
+    <path fill="#60bc8d" d="M-39-2Q-37-9-29-5Q-32-1-39-2ZM31-5Q34-9 40-5Q36-1 31-5Z"/>
+  </g>
+</svg>

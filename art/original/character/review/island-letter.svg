@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1040" height="776" viewBox="-130 -112 260 194">
+  <title>序仔的来信</title>
+  <desc>薄荷色信封、露出一角的暖白信纸和新芽蜡封。左右前爪在纸面前扣住两侧。</desc>
+  <defs>
+    <linearGradient id="post-wash" x1=".2" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#f9ffeb"/><stop offset=".55" stop-color="#c9edcc"/><stop offset="1" stop-color="#86c8a9"/>
+    </linearGradient>
+    <linearGradient id="post-paper" x1=".2" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#fffdf1"/><stop offset=".58" stop-color="#fff2ce"/><stop offset="1" stop-color="#e4af73"/>
+    </linearGradient>
+  </defs>
+  <g id="letter" inkscape:groupmode="layer" inkscape:label="双爪捧信">
+    <g id="post-back" inkscape:label="后片与翻口" stroke="#184843" stroke-linejoin="round" stroke-width="6">
+      <path d="M-83 -31 Q-83 -40 -75 -43 L-14 -77 Q-2 -84 10 -79 L76 -42 Q83 -38 83 -28 L81 39 Q80 50 70 51 L-73 51 Q-85 51 -84 39Z" fill="#96d6b5"/>
+      <path d="M-76 -34 Q-2 -76 2 -75 Q11 -74 77 -34 L70 11 L-76 4Z" fill="#39856e" stroke="none"/>
+    </g>
+    <g id="slip" data-detail="slip" inkscape:label="纸页与笔迹">
+      <path d="M-66 18 L-65 -63 Q-64 -69 -58 -69 Q-24 -68 47 -70 L65 -54 L64 24Z" stroke="#784b34" stroke-linejoin="round" stroke-width="4.6" fill="url(#post-paper)"/>
+      <path d="M47 -68 L46 -56 Q46 -51 51 -51 L64 -53" fill="#ffc571" stroke="#b07139" stroke-width="3.7" stroke-linecap="round"/>
+      <path d="M-48 -48 Q-22 -50 2 -49 M-47 -32 Q-5 -34 41 -33 M-43 -19 L19 -20" fill="none" stroke="#9b7151" stroke-width="5.6" stroke-linecap="round"/>
+      <path d="M-45 -45 L-11 -46 M-46 -29 L-24 -29" stroke="#c3996f" stroke-width="2.2" fill="none"/>
+      <path d="M16 -51 Q16 -60 24 -55 Q34 -62 34 -53 Q34 -48 24 -42 Q16 -47 16 -51Z" fill="#e16b4b"/>
+    </g>
+    <g id="post-wings" inkscape:label="前片与纸角" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-84 -35 L-4 12 Q1 15 7 10 L82 -35 L83 40 Q83 54 69 54 L-71 54 Q-84 54 -84 42Z" stroke="#174a45" stroke-width="6" fill="url(#post-wash)"/>
+      <path d="M-78 -28 L-9 13 L-77 -16Z M77 -27 L7 14 L76 -19Z" fill="#ffffff" opacity=".66"/>
+      <path d="M-79 46 L-18 4 Q-4 -3 2 0 Q7 -1 17 5 L79 46 Q78 52 64 51 L-70 51Z" fill="#ecf6d5"/>
+      <path d="M-79 46 Q-45 20 -15 4 M79 46 L16 4" fill="none" stroke="#347d67" stroke-width="4"/>
+      <path d="M-71 46 Q-47 45 -29 41 Q14 45 58 39 L72 49 Q43 53 -72 50Z" fill="#95d3b2" opacity=".64"/>
+    </g>
+    <g id="post-seal" inkscape:label="新芽蜡封">
+      <path d="M-21 9 C-25 -6 -11 -14 0 -12 C10 -15 24 -6 21 6 Q26 13 19 21 Q16 31 5 29 Q-8 35 -14 26 Q-26 25 -21 9Z" fill="#b73e32" stroke="#71332c" stroke-width="4"/>
+      <path d="M-17 6 C-17 -12 18 -13 18 8 C18 30 -18 31 -17 6" fill="#ec7755"/>
+      <path d="M-1 10 Q-12 10 -12 1 Q-4 0 0 6 Q3 -4 13 -2 Q13 8 4 10 L2 19 L-2 18Z" fill="#ffe68d"/>
+      <path d="M-15 0 Q-11 -7 -4 -7" fill="none" stroke="#ffd99a" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="post-sparks" data-detail="spark" inkscape:label="信笺亮点">
+      <path d="M87 -68 Q100 -69 101 -87 Q103 -71 116 -68 Q102 -66 101 -52 Q98 -66 87 -68Z M-103 -43 Q-98 -45 -96 -56 Q-95 -46 -86 -44 Q-95 -42 -96 -32 Q-98 -42 -103 -43Z" fill="#ffdf75" stroke="#bd7437" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M76 -81 Q77 -87 82 -85 Q87 -81 82 -78 Q77 -77 76 -81Z" fill="#fff8c8"/>
+    </g>
+  </g>
+</svg>

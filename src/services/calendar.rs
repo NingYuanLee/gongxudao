@@ -1,5 +1,6 @@
 //! Chinese calendar labels for the selected clock's civil Gregorian date.
 //! Calendar work is cached by day and never runs in the pet render loop.
+pub(crate) mod guide;
 use std::sync::{Arc, Mutex, OnceLock};
 use tyme4rs::tyme::{
     festival::{LunarFestival, LUNAR_FESTIVAL_NAMES},
@@ -11,6 +12,7 @@ pub struct CalendarInfo {
     pub date: String,
     pub weekday: String,
     pub lunar: String,
+    pub current_term: Option<String>,
     pub festival: Option<String>,
     pub festival_hint: String,
     pub term_hint: String,
@@ -26,11 +28,16 @@ fn festival_name(name: String) -> String {
 }
 
 impl CalendarInfo {
+    /// 节日只替换当天的标志，次日仍由当前交节日决定。
+    pub fn emblem(&self) -> Option<&str> {
+        self.festival.as_deref().or(self.current_term.as_deref())
+    }
     fn build(year: u16, month: u16, day: u16) -> Self {
         let mut info = Self {
             date: format!("{year}年{month}月{day}日"),
             weekday: String::new(),
             lunar: "农历暂不可用".into(),
+            current_term: None,
             festival: None,
             festival_hint: String::new(),
             term_hint: "节气暂不可用".into(),
@@ -54,28 +61,34 @@ impl CalendarInfo {
         // Using get_term_day()/next() avoids assuming civil-year indices.
         let current = today.get_term_day();
         let term = current.get_solar_term();
+        info.current_term = Some(term.get_name());
         if current.get_day_index() == 0 {
-            info.term_hint = format!("今日是{}", term.get_name());
+            info.term_hint = format!("当天是{}", term.get_name());
         } else {
             let next = term.next(1);
             let date = next.get_solar_day();
-            info.term_hint = format!("距离{}还有{}天", next.get_name(), date.subtract(today));
+            info.term_hint = format!(
+                "{}→{}天→{}",
+                term.get_name(),
+                date.subtract(today),
+                next.get_name()
+            );
         }
         info.compact_hint = if let Some(festival) = &info.festival {
             let term_name = term.get_name();
             if current.get_day_index() == 0
                 && festival.trim_end_matches('节') != term_name.trim_end_matches('节')
             {
-                format!("今日是{festival} · {term_name}")
+                format!("当天是{festival} · {term_name}")
             } else {
-                format!("今日是{festival}")
+                format!("当天是{festival}")
             }
         } else {
             info.term_hint.clone()
         };
 
         if let Some(name) = &info.festival {
-            info.festival_hint = format!("今日是{name}");
+            info.festival_hint = format!("当天是{name}");
         } else {
             let mut upcoming: Option<(isize, String, SolarDay)> = None;
             for y in [lunar.get_year(), lunar.get_year() + 1] {
@@ -136,7 +149,7 @@ mod tests {
         assert_eq!(info.date, "2026年12月10日");
         assert_eq!(info.weekday, "星期四");
         assert_eq!(info.lunar, "十一月初二");
-        assert_eq!(info.term_hint, "距离冬至还有12天");
+        assert_eq!(info.term_hint, "大雪→12天→冬至");
         assert_eq!(info.compact_hint, info.term_hint);
         assert_eq!(info.festival_hint, "下个传统节日 冬至节 · 12月22日");
     }
@@ -222,7 +235,7 @@ mod tests {
         for ((month, day), name) in dates.into_iter().zip(names) {
             assert_eq!(
                 CalendarInfo::build(2026, month, day).term_hint,
-                format!("今日是{name}")
+                format!("当天是{name}")
             );
         }
     }
@@ -230,31 +243,51 @@ mod tests {
     #[test]
     fn year_rollover_finds_the_next_term_and_festival() {
         let info = CalendarInfo::build(2026, 12, 31);
-        assert_eq!(info.term_hint, "距离小寒还有5天");
+        assert_eq!(info.term_hint, "冬至→5天→小寒");
         assert!(info.festival_hint.contains("2027年"));
         assert!(info.festival_hint.contains("腊八节"));
     }
 
     #[test]
     fn changing_display_date_refreshes_calendar_and_invalid_input_is_safe() {
-        assert_eq!(for_date(2026, 2, 16).compact_hint, "今日是除夕");
-        assert_eq!(for_date(2026, 2, 17).compact_hint, "今日是春节");
-        assert_eq!(for_date(2026, 2, 16).compact_hint, "今日是除夕");
+        assert_eq!(for_date(2026, 2, 16).compact_hint, "当天是除夕");
+        assert_eq!(for_date(2026, 2, 17).compact_hint, "当天是春节");
+        assert_eq!(for_date(2026, 2, 16).compact_hint, "当天是除夕");
         assert_eq!(CalendarInfo::build(2026, 2, 30).lunar, "农历暂不可用");
         assert_eq!(CalendarInfo::build(2101, 1, 1).lunar, "农历暂不可用");
     }
 
     #[test]
+    fn calendar_emblem_tracks_the_term_and_prefers_todays_festival() {
+        for (date, name) in [
+            ((2026, 12, 19), "大雪"),
+            ((2026, 12, 22), "冬至节"),
+            ((2026, 12, 23), "冬至"),
+            ((2026, 2, 16), "除夕"),
+            ((2026, 2, 17), "春节"),
+            ((2026, 4, 5), "清明节"),
+            ((2026, 4, 6), "清明"),
+            ((2026, 1, 1), "冬至"),
+        ] {
+            assert_eq!(
+                for_date(date.0, date.1, date.2).emblem(),
+                Some(name),
+                "{date:?}"
+            );
+        }
+        assert!(for_date(2101, 1, 1).emblem().is_none());
+    }
+    #[test]
     fn today_festival_replaces_countdown_and_same_term_is_not_repeated() {
-        assert_eq!(CalendarInfo::build(2026, 2, 17).compact_hint, "今日是春节");
-        assert_eq!(CalendarInfo::build(2026, 4, 5).compact_hint, "今日是清明节");
+        assert_eq!(CalendarInfo::build(2026, 2, 17).compact_hint, "当天是春节");
+        assert_eq!(CalendarInfo::build(2026, 4, 5).compact_hint, "当天是清明节");
         assert_eq!(
             CalendarInfo::build(2026, 12, 22).compact_hint,
-            "今日是冬至节"
+            "当天是冬至节"
         );
         assert_eq!(
             CalendarInfo::build(2026, 12, 21).compact_hint,
-            "距离冬至还有1天"
+            "大雪→1天→冬至"
         );
         assert_eq!(CalendarInfo::build(2026, 12, 22).lunar, "十一月十四");
     }

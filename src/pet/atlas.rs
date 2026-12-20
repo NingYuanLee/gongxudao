@@ -1,4 +1,4 @@
-//! 动画图集：每帧独立压缩，运行时只解压当前需要的那一帧。
+//! 位图对照测试使用的分帧压缩图集。正式版的序仔只装配分层矢量。
 use std::io::Read;
 
 /// Read-only, independently compressed frames backed by the executable.
@@ -76,7 +76,7 @@ impl PackedAtlas {
 
 #[cfg(test)]
 #[path = "../../build/atlas_pack.rs"]
-mod pack;
+pub(super) mod pack;
 
 #[cfg(test)]
 mod tests {

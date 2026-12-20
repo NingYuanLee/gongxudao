@@ -1,6 +1,97 @@
 //! animation 模块的单元测试。
 use super::*;
 #[test]
+fn twelve_follow_switches_control_their_own_channels_in_every_region() {
+    let mut off = Motions::default();
+    for (m, _) in Motion::ITEMS {
+        off.toggle(m);
+    }
+    let dt = 1. / 40.;
+    for region in 0..=32u8 {
+        let angle = (region.saturating_sub(1) % 16) as f32 * STEP;
+        let radius = if region == 0 {
+            0.65
+        } else if region < 17 {
+            1.8
+        } else {
+            3.75
+        };
+        let (x, y) = (angle.cos() * radius, angle.sin() * radius);
+        let mut parked = Animation::default();
+        parked.set_motions(off);
+        let mut neutral = RigPose::default();
+        for _ in 0..200 {
+            neutral = parked.update(x, y, dt, 0);
+        }
+        let (zone, dir) = parked.debug_region();
+        assert_eq!(Animation::region_id(Some(zone), dir), Some(region));
+        for (chosen, name) in Motion::ITEMS {
+            let mut on = off;
+            on.toggle(chosen);
+            let mut a = Animation::default();
+            a.set_motions(on);
+            let mut seen = false;
+            for frame in 0..520 {
+                let p = a.update(x, y, dt, 0);
+                if frame < 80 {
+                    continue;
+                }
+                let (dx, dy) = (p.gaze.0 - neutral.gaze.0, p.gaze.1 - neutral.gaze.1);
+                for (m, value) in [
+                    (Motion::LeftEar, p.ears[0]),
+                    (Motion::RightEar, p.ears[1]),
+                    (Motion::Tail, p.tail),
+                    (Motion::Tuft, p.tuft_twitch),
+                    (Motion::Blink, p.blink),
+                    (Motion::Horizontal, dx),
+                    (Motion::Vertical, dy),
+                    (Motion::Peek, if a.stealth_kind == 0 { 0. } else { 1. }),
+                    (Motion::Whiskers, p.whisker_breeze),
+                    (Motion::Nose, p.nose_twitch),
+                    (Motion::Breath, p.breath),
+                    (Motion::Ribbon, p.scarf_breeze),
+                ] {
+                    if chosen == m {
+                        seen |= value.abs() > 0.0005;
+                    } else if !(chosen == Motion::Peek
+                        && matches!(m, Motion::Vertical | Motion::Horizontal))
+                    {
+                        assert!(
+                            value.abs() < 0.0001,
+                            "region {region} {name} leaks {m:?}: {value}"
+                        );
+                    }
+                }
+                assert_eq!(p.body.direction, neutral.body.direction);
+            }
+            assert!(seen, "region {region}, silent {name}");
+        }
+    }
+}
+#[test]
+fn suspended_preferences_do_not_freeze_a_notification_or_lose_the_cursor() {
+    let mut rig = Animation::default();
+    let mut off = Motions::default();
+    for (m, _) in Motion::ITEMS {
+        off.toggle(m);
+    }
+    rig.set_motions(off);
+    for _ in 0..150 {
+        rig.update(-3., -1., 0.02, 0);
+    }
+    rig.reset_cursor_gestures();
+    assert!((0..120).any(|_| rig.update_front(0.02, 0).tail.abs() > 0.0001));
+    rig.reset_cursor_gestures();
+    let mut final_pose = RigPose::default();
+    for _ in 0..250 {
+        final_pose = rig.update(3., 0.4, 0.02, 0);
+    }
+    assert!(final_pose.gaze.0 > 0.9);
+    assert_eq!(final_pose.tail, 0.);
+    assert_eq!(final_pose.ears, [0.; 2]);
+}
+
+#[test]
 fn changing_speed_preserves_progress_and_all_detail_channels() {
     let mut reference = Animation::default();
     reference.set_playback_speed(1.0);

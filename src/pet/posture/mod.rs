@@ -308,6 +308,10 @@ struct Canvas<'a> {
 }
 impl Canvas<'_> {
     fn draw(&mut self, pixels: &[u8], bounds: Bounds, p: Placement, detail: BreathingDetail) {
+        #[cfg(test)]
+        if model_sheets::skip_draw() {
+            return;
+        }
         let corners = [
             p.joint(-0.02, -0.02),
             p.joint(1.02, -0.02),
@@ -400,7 +404,7 @@ impl Canvas<'_> {
                 let sample = |c: usize| {
                     let a = &pixels[src + c..];
                     let top = mix(a[0] as f32, a[4] as f32, fx);
-                    let bottom = mix(a[TILE * 4] as f32, a[TILE * 4 + 4] as f32, fx);
+                    let bottom = mix(a[side * 4] as f32, a[side * 4 + 4] as f32, fx);
                     mix(top, bottom, fy)
                 };
                 let alpha = sample(3) * self.opacity;
@@ -550,23 +554,12 @@ fn ground_attachment(ground: crate::pet::animation::GroundPose) -> (f32, f32, f3
         t * t * (3. - 2. * t)
     };
     let (head_x, head_y) = if matches!(ground.edge, 1 | 4 | 12 | 13) {
-        let direction = if matches!(ground.edge, 4 | 13) {
-            -1.
-        } else {
-            1.
-        };
-        let mid = (a.0 + direction * 7., a.1 + 10.);
-        let hover = (mix(mid.0, b.0, 0.8), mix(mid.1, b.1, 0.8));
-        if t <= 0.55 {
-            let q = smooth(t / 0.55);
-            (mix(a.0, mid.0, q), mix(a.1, mid.1, q))
-        } else if t <= 0.80 {
-            let q = smooth((t - 0.55) / 0.25);
-            (mix(mid.0, hover.0, q), mix(mid.1, hover.1, q))
-        } else {
-            let q = smooth((t - 0.80) / 0.20);
-            (mix(hover.0, b.0, q), mix(hover.1, b.1, q))
-        }
+        // Lead with the neck, then load the forepaws. A single velocity
+        // curve per axis keeps the head moving through the weight transfer.
+        (
+            mix(a.0, b.0, smooth(t)),
+            mix(a.1, b.1, smooth((t - 0.08) / 0.92)),
+        )
     } else if matches!(ground.edge, 14 | 15) {
         (mix(a.0, b.0, smooth(t)), mix(a.1, b.1, smooth(t)))
     } else {
@@ -632,13 +625,23 @@ impl BodyArt {
         let mut mask = vec![0; reader.output_buffer_size()];
         reader.next_frame(&mut mask).map_err(|e| e.to_string())?;
         macro_rules! atlas {
-            ($name:literal, $channels:expr, $count:expr) => {
-                PackedAtlas::load(
-                    include_bytes!(concat!(env!("OUT_DIR"), "/", $name, ".lqa")),
-                    $channels,
-                    $count,
-                )?
-            };
+            ($name:literal, $channels:expr, $count:expr) => {{
+                // Only tests instantiate the earlier bitmap renderer. Pack each atlas once
+                // on first use and leave these PNGs out of normal builds entirely.
+                static DATA: std::sync::OnceLock<Result<Vec<u8>, String>> =
+                    std::sync::OnceLock::new();
+                let data = DATA
+                    .get_or_init(|| {
+                        super::atlas::pack::pack_png(include_bytes!(concat!(
+                            "../../../assets/",
+                            $name,
+                            ".png"
+                        )))
+                    })
+                    .as_ref()
+                    .map_err(Clone::clone)?;
+                PackedAtlas::load(data, $channels, $count)?
+            }};
         }
         let turn_faces = atlas!("adjacent-turn-face", 4, 16 * BETWEEN);
         let turn_bodies = atlas!("adjacent-turn-body", 4, 16 * BETWEEN);
@@ -1394,5 +1397,7 @@ impl BodyArt {
     }
 }
 
+#[cfg(test)]
+mod model_sheets;
 #[cfg(test)]
 mod tests;

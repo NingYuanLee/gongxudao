@@ -92,7 +92,7 @@ fn kind_from_metadata(category: &str, appearance: Option<u16>, name: &str) -> De
     DeviceKind::Bluetooth
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Device {
     pub(crate) key: String,
     pub name: String,
@@ -113,21 +113,6 @@ impl Device {
             _ => "—".into(),
         };
         format!("{}　{} · {}", self.name, battery, state)
-    }
-    pub fn row(&self) -> String {
-        let mut device = self.clone();
-        let mut width = 0;
-        let mut shortened = String::new();
-        for c in self.name.chars() {
-            width += if c.is_ascii() { 1 } else { 2 };
-            if width > 24 {
-                shortened.push('…');
-                break;
-            }
-            shortened.push(c);
-        }
-        device.name = shortened;
-        device.detail()
     }
 }
 struct BatteryReading {

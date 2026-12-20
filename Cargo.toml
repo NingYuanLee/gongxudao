@@ -1,25 +1,42 @@
 [package]
 name = "gongxudao"
+default-run = "gongxudao"
 version = "0.2.0"
 edition = "2021"
-description = "共序岛与桌宠序仔：Windows 桌面时钟、本地屏幕助手与桌面宠物"
+description = "共序岛与序仔，Windows 桌面伙伴，带节气日历、番茄时钟、桌面蹴鞠和可选的本机 AI 代理"
 license = "MIT"
 repository = "https://github.com/NingYuanLee/gongxudao"
 readme = "README.md"
 
+[[bin]]
+name = "gxd"
+path = "src/cli/main.rs"
+
 [dependencies]
+base64 = "0.22"
 flate2 = "1.1"
 png = "0.17"
 tempfile = "3"
 tyme4rs = "1.5.1"
+serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+rquickjs = { version = "0.8.1", default-features = false, features = ["array-buffer"] }
+roxmltree = "0.19"
+svgtypes = "0.13"
+tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "simd"] }
 windows-core = "0.58"
 windows = { version = "0.58", features = ["implement", "Foundation", "Foundation_Collections", "Foundation_Numerics", "System", "Graphics", "Data_Xml_Dom", "UI_Composition", "UI_Composition_Desktop", "UI_Notifications", "UI_Notifications_Management", "ApplicationModel", "Devices_Geolocation", "Devices_Bluetooth", "Devices_Enumeration", "Win32_System_WinRT", "Win32_System_WinRT_Composition", "Win32_System_WinRT_Graphics_Direct2D", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Graphics_DirectX", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"] }
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Storage_Packaging_Appx", "Win32_Security", "Win32_Networking_WinHttp", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Time", "Win32_System_Threading", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Storage_Packaging_Appx", "Win32_Security", "Win32_Networking_WinHttp", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Time", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Pipes", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.dev]
+opt-level = 2
+debug = 1
 
 [profile.release]
 strip = true
 
+[dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_ProcessStatus"] }
+
 [build-dependencies]
 png = "0.17"
-flate2 = "1.1"

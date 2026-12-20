@@ -20,6 +20,7 @@ $iconOutputs = @($buildMessages | ForEach-Object {
 if ($iconOutputs.Count -ne 1) { throw 'Cannot identify the application icon for this build.' }
 
 New-Item -ItemType Directory -Path $appDir -Force | Out-Null
+& (Join-Path $PSScriptRoot 'build\install_tools.ps1') -BuildDir $buildDir -Destination $appDir
 $program = Join-Path $appDir 'gongxudao.exe'
 $builtProgram = Join-Path $buildDir 'release\gongxudao.exe'
 if (-not (Test-Path -LiteralPath $program) -or (Get-FileHash -LiteralPath $program).Hash -ne (Get-FileHash -LiteralPath $builtProgram).Hash) {
@@ -37,11 +38,16 @@ if (-not (Test-Path -LiteralPath $iconPath) -or (Get-FileHash -LiteralPath $icon
 [IO.File]::SetLastWriteTimeUtc($program, [DateTime]::UtcNow)
 
 # Keep the installed executable under the user's normal integrity level.
+# 根目录快捷方式若已存在（例如开发时指向本地 debug 构建），只同步图标引用，
+# 不改写原有启动目标；只有快捷方式不存在时才创建指向安装版的快捷方式。
 $shell = New-Object -ComObject WScript.Shell
-$shortcut = $shell.CreateShortcut((Join-Path $PSScriptRoot '共序岛.lnk'))
-$shortcut.TargetPath = $program
-$shortcut.Arguments = ''
-$shortcut.WorkingDirectory = $appDir
+$shortcutPath = Join-Path $PSScriptRoot '共序岛.lnk'
+$shortcut = $shell.CreateShortcut($shortcutPath)
+if (-not (Test-Path -LiteralPath $shortcutPath)) {
+    $shortcut.TargetPath = $program
+    $shortcut.Arguments = ''
+    $shortcut.WorkingDirectory = $appDir
+}
 $shortcut.IconLocation = "$iconPath,0"
 $shortcut.Save()
 # Notify Explorer about this icon resource update without clearing unrelated

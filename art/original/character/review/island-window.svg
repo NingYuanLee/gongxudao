@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="440" height="440" viewBox="0 0 440 440">
+ <title>主岛小窗 · 树洞</title>
+ <desc>窗框和新芽置于序仔身后。窗台挡住胸口，前爪搭在窗台上。</desc>
+ <defs>
+  <linearGradient id="wood" x1=".18" y1="0" x2=".48" y2="1">
+   <stop offset="0" stop-color="#ffe3a5"/><stop offset=".22" stop-color="#edbc7a"/>
+   <stop offset=".53" stop-color="#d99a5c"/><stop offset=".83" stop-color="#b8784e"/><stop offset="1" stop-color="#965e42"/>
+  </linearGradient>
+  <linearGradient id="cut" x1=".6" y1="0" x2=".4" y2="1">
+   <stop offset="0" stop-color="#523c30"/><stop offset=".56" stop-color="#88553a"/><stop offset="1" stop-color="#c98752"/>
+  </linearGradient>
+  <radialGradient id="hollow" cx=".51" cy=".76" r=".75">
+   <stop offset="0" stop-color="#44625a"/><stop offset=".57" stop-color="#234846"/>
+   <stop offset=".91" stop-color="#183837"/><stop offset="1" stop-color="#102b2c"/>
+  </radialGradient>
+  <linearGradient id="sprout" x1=".7" y1="0" x2=".35" y2="1">
+   <stop offset="0" stop-color="#deea96"/><stop offset=".49" stop-color="#9ac979"/><stop offset="1" stop-color="#4c9b71"/>
+  </linearGradient>
+  <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#f5cd8d"/><stop offset=".53" stop-color="#dc9a5e"/><stop offset="1" stop-color="#a25d41"/>
+  </linearGradient>
+ </defs>
+ <g id="window-frame" inkscape:groupmode="layer" inkscape:label="01  圆木拱窗" stroke-linejoin="round" stroke-linecap="round">
+  <g id="bark" inkscape:groupmode="layer" inkscape:label="01  榉木">
+   <path fill="#233935" d="M41 351C38 316 32 283 38 245Q41 198 63 163C93 107 147 76 209 74Q264 70 309 94C353 117 377 151 392 195Q404 230 403 275L399 351Q398 357 381 357H57Q42 357 41 351Z"/>
+   <path fill="url(#wood)" d="M49 353Q45 311 45 278C43 237 49 202 69 166C98 113 151 83 210 81C250 79 282 87 309 103C353 129 379 168 390 218Q396 245 395 272L391 354Q307 361 225 357C168 357 98 361 49 353Z"/>
+   <path fill="#ffedb3" opacity=".78" d="M49 244Q55 178 101 134C133 103 173 89 216 87Q173 96 152 109L158 102Q133 114 126 124L131 122Q95 144 76 187L77 178Q59 204 49 244ZM202 86Q257 80 297 104L269 95L275 100Q235 88 202 86Z"/>
+   <path fill="#aa643f" opacity=".51" d="M49 351L45 268L53 287Q45 234 72 193Q48 270 70 288L66 340L61 322L59 353ZM317 109C358 133 390 195 393 233Q379 191 367 176L372 194L351 154Q337 128 317 109ZM383 233Q394 262 386 316L392 301L389 355L366 353L368 314L374 320Q385 282 379 250L384 262Z"/>
+  </g>
+  <g id="grain" inkscape:groupmode="layer" inkscape:label="02  年轮与刻痕">
+   <path fill="#ad7147" opacity=".8" d="M56 240C58 183 108 116 177 100Q159 107 131 125Q109 136 90 164Q66 195 56 240ZM165 113Q204 85 260 102Q204 95 165 113ZM279 103Q310 111 328 132Q307 115 279 103Z"/>
+   <path fill="#f8c47f" d="M59 250Q68 176 124 138Q83 176 69 238L68 227ZM352 156Q391 202 385 249Q381 219 373 207L375 218ZM383 272Q386 293 376 324L377 304Z"/>
+   <path fill="#7e513b" opacity=".91" d="M58 272Q54 309 64 325L56 317L55 344Q55 318 52 307Q52 288 58 272ZM109 119L114 115Q117 127 129 137Q117 131 109 119ZM299 98L306 101Q293 111 289 127Q289 110 299 98ZM371 206Q376 208 390 210L375 212L380 216L369 216Z"/>
+   <path fill="#754937" opacity=".76" d="M372 275C369 249 373 229 379 232C390 237 382 267 375 282Q381 253 380 245Q379 235 376 244Q373 254 376 262L377 251Q380 268 372 275Z"/>
+   <path fill="#ffdfa1" opacity=".75" d="M46 265Q49 243 53 235Q48 266 51 283ZM72 184Q92 147 109 139L88 164ZM129 124L148 111L142 119ZM311 117Q333 127 342 141Q319 123 311 117ZM387 229Q392 243 388 270L385 258Z"/>
+  </g>
+  <g id="reveal" inkscape:groupmode="layer" inkscape:label="03  窗洞内壁">
+   <path fill="#ffdb8b" d="M60 349L59 264C59 173 125 104 218 103C305 101 381 166 373 276L370 347Z"/>
+   <path fill="url(#cut)" stroke="#593f30" stroke-width="4" d="M63 351L62 265C62 177 129 109 218 108C308 107 376 175 371 274L367 349Z"/>
+   <path fill="url(#hollow)" d="M76 353L74 267C73 192 134 126 220 125C299 124 360 187 359 271L356 351Z"/>
+   <path fill="#e5a05f" opacity=".6" d="M68 330Q65 265 70 249L72 321ZM362 289Q368 267 363 237Q369 259 364 320Z"/>
+   <path fill="#0b2c2d" opacity=".48" d="M75 261C80 183 134 127 220 125C301 125 355 186 359 260Q346 216 321 196L328 206Q305 178 279 169C228 142 166 159 128 183L135 175Q93 202 75 261Z"/>
+  </g>
+ </g>
+ <g id="window-sprig" transform="translate(361 350) rotate(3) scale(.74) translate(-334 -147)" inkscape:label="02  窗边新芽" inkscape:groupmode="layer" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#704529" opacity=".52" d="M323 152Q350 124 373 158Q359 164 347 161L359 169Q338 166 323 152Z"/>
+  <path fill="url(#sprout)" stroke="#234537" stroke-width="6.2" d="M333 143C341 126 339 106 377 98Q389 95 398 89C393 108 397 119 378 135Q359 149 333 143Z"/>
+  <path fill="#4a9667" d="M336 142Q360 134 388 104Q385 121 370 131L380 127Q358 144 336 142Z"/>
+  <path fill="#f0eea5" d="M349 122Q364 104 387 102L371 112L375 107Z"/>
+  <path fill="#49734e" d="M333 144Q354 121 382 111Q360 123 347 139Q354 134 367 133Q350 138 341 147Z"/>
+  <path fill="url(#sprout)" stroke="#234537" stroke-width="5.8" d="M337 144C327 140 314 129 316 111Q317 96 313 87Q352 97 337 144Z"/>
+  <path fill="#f5ed9c" d="M321 97Q335 106 333 119Q326 104 321 97Z"/>
+  <path fill="#396b4e" d="M326 111Q338 131 337 144Q336 154 327 158Q334 145 331 129Z"/>
+ </g>
+ <g id="window-sill" inkscape:groupmode="layer" inkscape:label="03  窗台" stroke-linejoin="round">
+  <path fill="#243632" d="M48 347Q91 345 147 348Q282 349 392 346Q403 346 404 353C403 362 381 373 339 375Q230 378 104 375C72 374 43 365 37 356Q34 349 48 347Z"/>
+  <path fill="url(#rail)" d="M46 354C57 355 121 351 182 354Q224 357 265 354L395 353Q376 367 340 368Q220 371 104 368Q58 365 46 354Z"/>
+  <path fill="#fad58e" d="M48 352Q121 351 196 353Q273 355 389 351L395 353L384 358L263 359L220 360Q132 358 58 359L46 354Z"/>
+  <path fill="#fff1be" d="M44 353Q62 351 83 353L124 355L55 355ZM245 355Q366 356 395 351Q381 356 355 356L359 355Q283 359 245 355Z"/>
+  <path fill="#985735" opacity=".84" d="M57 358Q78 356 112 361L68 360L73 363ZM129 366Q183 361 225 364L208 365L227 367Q196 364 129 366ZM242 362Q263 357 304 362Q270 360 242 362ZM345 365Q367 363 387 356L378 363Z"/>
+  <path fill="#754b32" d="M77 367Q83 366 84 356L87 362L94 358L83 367ZM321 364L328 355L332 355ZM366 366L362 356L366 361L372 365Z"/>
+ </g>
+</svg>

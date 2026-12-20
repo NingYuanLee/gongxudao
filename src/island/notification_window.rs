@@ -1,6 +1,8 @@
-//! Native owned flyouts for the message list and the pet's speech bubble.
+//! Native owned flyout for the message list; the pet's speech bubble lives in bubble.rs.
 use super::*;
+use crate::icons::panels::{draw, Glyph};
 use crate::notify::notifications;
+use panel::{label, primary, secondary};
 use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
 pub(super) const LIST: i32 = 901;
 pub(super) const DETAILS: i32 = 902;
@@ -33,21 +35,17 @@ pub(super) fn anchor(
         y: y.clamp(work.top, (work.bottom - h).max(work.top)),
     }
 }
-unsafe fn position(hwnd: HWND, owner: HWND, bubble: bool) {
+unsafe fn position(hwnd: HWND, owner: HWND) {
     let d = dpi(owner);
     let work = crate::island::dock::work_area(owner);
     let mut bounds = RECT::default();
     GetWindowRect(owner, &mut bounds);
     let body = crate::shell::silhouette::body_rect(bounds, d);
-    let (w, h) = if bubble {
-        (scale(210, d), scale(48, d))
-    } else {
-        (
-            scale(380, d).min(work.right - work.left),
-            scale(470, d).min(work.bottom - work.top),
-        )
-    };
-    let mut target = anchor(
+    let (w, h) = (
+        scale(380, d).min(work.right - work.left),
+        scale(470, d).min(work.bottom - work.top),
+    );
+    let target = anchor(
         body,
         work,
         w,
@@ -55,25 +53,7 @@ unsafe fn position(hwnd: HWND, owner: HWND, bubble: bool) {
         scale(8, d),
         crate::island::dock::shape_edge(),
     );
-    if bubble
-        && !matches!(
-            crate::island::dock::shape_edge(),
-            Some(crate::config::dock::Edge::Left | crate::config::dock::Edge::Right)
-        )
-    {
-        target.x = (body.left + scale(12, d)).clamp(work.left, (work.right - w).max(work.left));
-    }
-    SetWindowPos(hwnd, HWND_TOPMOST, target.x, target.y, w, h, SWP_NOACTIVATE);
-}
-unsafe fn style(hwnd: HWND) {
-    settings_window::apply_theme(hwnd);
-    let preference = 2i32;
-    windows_sys::Win32::Graphics::Dwm::DwmSetWindowAttribute(
-        hwnd,
-        33,
-        (&preference as *const i32).cast(),
-        4,
-    );
+    panel::place(hwnd, target, w, h);
 }
 fn received(time: std::time::SystemTime) -> String {
     unsafe {
@@ -102,7 +82,8 @@ fn received(time: std::time::SystemTime) -> String {
     }
 }
 const EXPANDED: &str = "GongxudaoExpandedNotice";
-const ROW_HEIGHT: i32 = 52;
+const ROW_HEIGHT: i32 = 55;
+const TOP: i32 = 76;
 /// USER32 把列表框行高存放在一个字节里：`LB_SETITEMHEIGHT` 传入超过 255 的值会
 /// 返回 `LB_ERR`（ERROR_INVALID_PARAMETER），`WM_MEASUREITEM` 给出的高度则按 256
 /// 取模。实测 255 可以设置、256 被拒绝、1444 变成 164，所以更高的卡片必须切成
@@ -126,7 +107,7 @@ fn split_card(card: i32, head: i32) -> Vec<i32> {
     rows
 }
 
-unsafe fn expanded(list: HWND) -> usize {
+pub(super) unsafe fn expanded(list: HWND) -> usize {
     GetPropW(list, wide(EXPANDED).as_ptr()) as usize
 }
 
@@ -148,55 +129,205 @@ unsafe fn item_rect(list: HWND, index: isize) -> RECT {
     rect
 }
 
-/// 详情框铺满整张展开卡片：卡片可能由多行组成，所以从首行标题下沿一直铺到末行。
+const FIRST: &str = "GongxudaoDetailStart";
+const PARTS: &str = "GongxudaoDetailParts";
+
+/// 正文只用一个可选择文字的 EDIT。记录展开范围，滚动时不扫描整张列表。
 unsafe fn place_details(list: HWND) {
-    let details = GetDlgItem(list, DETAILS);
     let id = expanded(list);
-    let count = SendMessageW(list, LB_GETCOUNT, 0, 0);
-    let first = (0..count).find(|&index| id != 0 && item_data(list, index) == id as isize);
-    let Some(first) = first else {
-        ShowWindow(details, SW_HIDE);
+    if id == 0 {
         return;
-    };
-    let mut last = first;
-    while last + 1 < count && item_data(list, last + 1) == id as isize {
-        last += 1;
+    }
+    let first = GetPropW(list, wide(FIRST).as_ptr()) as isize - 1;
+    let parts = GetPropW(list, wide(PARTS).as_ptr()) as isize;
+    if first < 0 || parts == 0 {
+        return;
     }
     let head = item_rect(list, first);
-    let tail = item_rect(list, last);
+    let tail = item_rect(list, first + parts - 1);
     let d = dpi(list);
-    let top = head.top + scale(ROW_HEIGHT, d);
+    let top = head.top + scale(ROW_HEIGHT, d).min(MAX_ITEM);
+    let edit = GetDlgItem(list, DETAILS);
     SetWindowPos(
-        details,
+        edit,
         null_mut(),
-        scale(25, d),
+        scale(24, d),
         top,
-        (head.right - scale(40, d)).max(1),
+        (head.right - scale(37, d)).max(1),
         (tail.bottom - top - scale(8, d)).max(1),
         SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW,
     );
 }
 
-unsafe fn change_row(list: HWND, index: usize, mark_read: bool) {
-    let id = SendMessageW(list, LB_GETITEMDATA, index, 0);
+unsafe fn close_details(list: HWND, discarding: bool) -> (usize, usize) {
+    let first = RemovePropW(list, wide(FIRST).as_ptr()) as usize;
+    let parts = RemovePropW(list, wide(PARTS).as_ptr()) as usize;
+    RemovePropW(list, wide(EXPANDED).as_ptr());
+    if first == 0 {
+        return (0, 0);
+    }
+    let edit = GetDlgItem(list, DETAILS);
+    ShowWindow(edit, SW_HIDE);
+    if !discarding {
+        SetWindowTextW(edit, wide("").as_ptr());
+        for _ in 1..parts {
+            SendMessageW(list, LB_DELETESTRING, first, 0);
+        }
+        SendMessageW(
+            list,
+            LB_SETITEMHEIGHT,
+            first - 1,
+            scale(ROW_HEIGHT, dpi(list)).min(MAX_ITEM) as isize,
+        );
+    }
+    (first - 1, parts.saturating_sub(1))
+}
+
+unsafe fn open_details(list: HWND, row: usize, message: &notifications::Message) -> i32 {
+    let edit = GetDlgItem(list, DETAILS);
+    let body = if message.body.trim().is_empty() {
+        "（无正文）".into()
+    } else {
+        message.body.replace("\r\n", "\n").replace('\n', "\r\n")
+    };
+    let body = wide(&body);
+    let d = dpi(list);
+    // 用正文 EDIT 自己的换行结果算高度。预留滚动条，避免展开后才出现滚动条把最后一行挤掉。
+    let mut area = RECT::default();
+    GetWindowRect(list, &mut area);
+    let width =
+        (area.right - area.left - GetSystemMetricsForDpi(SM_CXVSCROLL, d) - scale(37, d)).max(1);
+    SetWindowPos(
+        edit,
+        null_mut(),
+        0,
+        0,
+        width,
+        scale(40, d),
+        SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE,
+    );
+    SetWindowTextW(edit, body.as_ptr());
+    let lines = SendMessageW(edit, EM_GETLINECOUNT, 0, 0).max(1) as i32;
+    let dc = GetDC(edit);
+    let old = SelectObject(dc, SendMessageW(edit, WM_GETFONT, 0, 0) as HGDIOBJ);
+    let mut metrics = TEXTMETRICW::default();
+    let line_height = if GetTextMetricsW(dc, &mut metrics) != 0 {
+        metrics.tmHeight + metrics.tmExternalLeading
+    } else {
+        scale(18, d)
+    };
+    SelectObject(dc, old);
+    ReleaseDC(edit, dc);
+    let head = scale(ROW_HEIGHT, d).min(MAX_ITEM);
+    let height = head + (lines * line_height + scale(3, d)).max(scale(22, d)) + scale(8, d);
+    let parts = split_card(height, head);
+    let blank = wide("");
+    for (offset, height) in parts.iter().enumerate() {
+        let slot = row + offset;
+        if offset != 0 {
+            SendMessageW(list, LB_INSERTSTRING, slot, blank.as_ptr() as isize);
+            SendMessageW(list, LB_SETITEMDATA, slot, message.id as isize);
+        }
+        SendMessageW(list, LB_SETITEMHEIGHT, slot, *height as isize);
+    }
+    SetPropW(list, wide(EXPANDED).as_ptr(), message.id as HANDLE);
+    SetPropW(list, wide(FIRST).as_ptr(), (row + 1) as HANDLE);
+    SetPropW(list, wide(PARTS).as_ptr(), parts.len() as HANDLE);
+    height
+}
+
+unsafe fn sync_header(hwnd: HWND, snapshot: &notifications::Snapshot) {
+    panel::remember(hwnd, snapshot.revision);
+    let all = GetDlgItem(hwnd, ALL);
+    if (IsWindowEnabled(all) != 0) != (snapshot.unread > 0) {
+        EnableWindow(all, (snapshot.unread > 0) as i32);
+    }
+    InvalidateRect(hwnd, &rect(dpi(hwnd), 0, 0, 330, 64), 0);
+}
+
+/// 已读标记不影响顺序或正文高度，仅更新计数和对应的标记。
+unsafe fn mark_read(hwnd: HWND, one: Option<(usize, u64)>) {
+    let list = GetDlgItem(hwnd, LIST);
+    let prior = notifications::snapshot().revision;
+    if let Some((_, id)) = one {
+        if !notifications::read(id) {
+            return;
+        }
+    } else {
+        notifications::read_all();
+    }
+    let snapshot = notifications::snapshot();
+    if panel::current(hwnd, prior) && snapshot.revision == prior.wrapping_add(1) {
+        sync_header(hwnd, &snapshot);
+        let r = one.map(|(row, _)| item_rect(list, row as isize));
+        InvalidateRect(list, r.as_ref().map_or(null(), std::ptr::from_ref), 0);
+    } else {
+        refresh(hwnd);
+    }
+    PostMessageW(GetWindow(hwnd, GW_OWNER), NOTICES_CHANGED, 0, 0);
+}
+
+/// 一次只折叠上一条并展开当前条。其余项目仍留在原生列表内。
+unsafe fn change_row(list: HWND, index: usize, mark: bool) {
+    let id = item_data(list, index as isize);
     if id <= 0 {
         return;
     }
     let owner = GetParent(list);
-    if mark_read {
-        if notifications::read(id as u64) {
-            refresh(owner);
-            PostMessageW(GetWindow(owner, GW_OWNER), NOTICES_CHANGED, 0, 0);
-        }
+    let old = expanded(list);
+    let index = if old == id as usize {
+        (GetPropW(list, wide(FIRST).as_ptr()) as usize).saturating_sub(1)
     } else {
-        let next = if expanded(list) == id as usize {
-            0
-        } else {
-            id as usize
-        };
-        SetPropW(list, wide(EXPANDED).as_ptr(), next as HANDLE);
-        refresh(owner);
+        index
+    };
+    if mark {
+        mark_read(owner, Some((index, id as u64)));
+        return;
     }
+    let snapshot = notifications::snapshot();
+    let Some(message) = snapshot.messages.iter().find(|m| m.id == id as u64) else {
+        refresh(owner);
+        return;
+    };
+    let top = SendMessageW(list, LB_GETTOPINDEX, 0, 0).max(0) as usize;
+    SendMessageW(list, WM_SETREDRAW, 0, 0);
+    let (first, extra) = close_details(list, false);
+    let adjusted = |i: usize| i - (i.saturating_sub(first)).min(extra);
+    let row = adjusted(index);
+    let mut target_top = adjusted(top).min(row);
+    if old != id as usize {
+        let height = open_details(list, row, message);
+        // 保留当前可见的上文。仅在正文被底部挡住时滚动，长消息从标题开始。
+        let mut bounds = RECT::default();
+        GetClientRect(list, &mut bounds);
+        let compact = scale(ROW_HEIGHT, dpi(list)).clamp(1, MAX_ITEM);
+        let above = (bounds.bottom - height).max(0) / compact;
+        target_top = target_top.max(row.saturating_sub(above as usize));
+    }
+    SendMessageW(list, LB_SETCURSEL, row, 0);
+    SendMessageW(list, LB_SETTOPINDEX, target_top, 0);
+    SendMessageW(list, WM_SETREDRAW, 1, 0);
+    place_details(list);
+    InvalidateRect(list, null(), 0);
+    if old != id as usize && message.unread && expanded(list) == id as usize {
+        // 先释放只读快照，更新这条消息时无需复制整份历史。
+        drop(snapshot);
+        mark_read(owner, Some((row, id as u64)));
+    }
+}
+
+unsafe extern "system" fn details_proc(
+    edit: HWND,
+    msg: u32,
+    wp: WPARAM,
+    lp: LPARAM,
+    _: usize,
+    _: usize,
+) -> LRESULT {
+    if msg == WM_MOUSEWHEEL {
+        return SendMessageW(GetParent(edit), msg, wp, lp);
+    }
+    DefSubclassProc(edit, msg, wp, lp)
 }
 
 unsafe extern "system" fn list_proc(
@@ -207,23 +338,50 @@ unsafe extern "system" fn list_proc(
     _: usize,
     _: usize,
 ) -> LRESULT {
-    if msg == WM_LBUTTONUP {
+    panel::track_row(list, msg, lp, 0);
+    if msg == WM_GETDLGCODE && matches!(wp as u16, VK_RETURN | VK_DELETE) {
+        return DLGC_WANTALLKEYS as isize;
+    }
+    if matches!(
+        msg,
+        WM_CANCELMODE | WM_CAPTURECHANGED | LB_RESETCONTENT | WM_MOUSEWHEEL | WM_VSCROLL
+    ) {
+        SetWindowLongPtrW(list, GWLP_USERDATA, 0);
+    }
+    if matches!(msg, WM_LBUTTONDOWN | WM_LBUTTONUP) {
         let hit = SendMessageW(list, LB_ITEMFROMPOINT, 0, lp) as u32;
         let index = (hit & 0xffff) as usize;
         let mut row = RECT::default();
         let valid = hit >> 16 == 0
             && SendMessageW(list, LB_GETITEMRECT, index, &mut row as *mut RECT as isize)
-                != LB_ERR as isize;
-        let result = DefSubclassProc(list, msg, wp, lp);
-        let x = lp as i16 as i32;
-        let y = (lp >> 16) as i16 as i32;
-        let d = dpi(list);
-        if valid && y >= row.top && y < row.top + scale(ROW_HEIGHT, d) {
-            change_row(list, index, x >= row.right - scale(36, d));
+                != LB_ERR as isize
+            && PtInRect(&row, pointer_point(lp)) != 0;
+        let continuation = valid
+            && index > 0
+            && item_data(list, index as isize) == item_data(list, index as isize - 1);
+        let id = if valid
+            && !continuation
+            && pointer_point(lp).y < row.top + scale(ROW_HEIGHT, dpi(list))
+        {
+            item_data(list, index as isize).max(0)
+        } else {
+            0
+        };
+        if msg == WM_LBUTTONDOWN {
+            SetWindowLongPtrW(list, GWLP_USERDATA, id);
+        } else {
+            let pressed = SetWindowLongPtrW(list, GWLP_USERDATA, 0);
+            let result = DefSubclassProc(list, msg, wp, lp);
+            if id > 0 && id == pressed && item_data(list, index as isize) == id {
+                change_row(list, index, false);
+            }
+            return result;
         }
-        return result;
     }
     if msg == WM_KEYDOWN && (wp == VK_RETURN as usize || wp == VK_DELETE as usize) {
+        if lp & (1 << 30) != 0 {
+            return 0;
+        }
         let index = SendMessageW(list, LB_GETCURSEL, 0, 0);
         if index >= 0 {
             change_row(list, index as usize, wp == VK_DELETE as usize);
@@ -253,96 +411,62 @@ unsafe fn refresh(hwnd: HWND) {
     let selected = SendMessageW(list, LB_GETCURSEL, 0, 0);
     let old = item_data(list, selected);
     let expanded_id = expanded(list);
-    let details = GetDlgItem(list, DETAILS);
-    let d = dpi(list);
     let top = SendMessageW(list, LB_GETTOPINDEX, 0, 0).max(0);
+    let scrolling = if top > 0 { item_data(list, top) } else { -1 };
     SendMessageW(list, WM_SETREDRAW, 0, 0);
+    let (old_first, _) = close_details(list, true);
     SendMessageW(list, LB_RESETCONTENT, 0, 0);
-    let mut selection = 0;
-    for message in snapshot.messages.iter() {
-        let row = SendMessageW(
-            list,
-            LB_ADDSTRING,
-            0,
-            wide(&message.title).as_ptr() as isize,
-        );
-        SendMessageW(list, LB_SETITEMDATA, row as usize, message.id as isize);
-        if message.id as isize == old {
-            selection = row;
-        }
-        if message.id as usize != expanded_id {
-            SendMessageW(
-                list,
-                LB_SETITEMHEIGHT,
-                row as usize,
-                scale(ROW_HEIGHT, d) as isize,
-            );
+    SendMessageW(list, LB_INITSTORAGE, snapshot.messages.len(), 0);
+    let (mut selection, mut first) = (0, 0);
+    let mut expand = None;
+    for m in snapshot.messages.iter() {
+        let n = SendMessageW(list, LB_ADDSTRING, 0, wide(&m.title).as_ptr() as isize);
+        if n < 0 {
             continue;
         }
-        let body = if message.body.trim().is_empty() {
-            "（无正文）".into()
-        } else {
-            message.body.replace("\r\n", "\n").replace("\n", "\r\n")
-        };
-        if window_text(details) != body {
-            SetWindowTextW(details, wide(&body).as_ptr());
+        let i = n as usize;
+        SendMessageW(list, LB_SETITEMDATA, i, m.id as isize);
+        if old == m.id as isize {
+            selection = i
         }
-        // 详情框按自己的宽度换行，这里量得略窄一些，卡片就不会比正文需要的行数矮。
-        let width = (item_rect(list, row).right - scale(40, d)).max(1);
-        let mut bounds = RECT {
-            right: (width - scale(6, d)).max(1),
-            ..Default::default()
-        };
-        let dc = GetDC(list);
-        let previous = SelectObject(dc, SendMessageW(details, WM_GETFONT, 0, 0) as HGDIOBJ);
-        DrawTextW(
-            dc,
-            wide(&body).as_ptr(),
-            -1,
-            &mut bounds,
-            DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX,
-        );
-        SelectObject(dc, previous);
-        ReleaseDC(list, dc);
-        let head = scale(ROW_HEIGHT, d);
-        let card = head + (bounds.bottom + scale(6, d)).max(scale(22, d)) + scale(8, d);
-        for (index, height) in split_card(card, head).into_iter().enumerate() {
-            let target = if index == 0 {
-                row
-            } else {
-                let extra = SendMessageW(list, LB_ADDSTRING, 0, wide("").as_ptr() as isize);
-                SendMessageW(list, LB_SETITEMDATA, extra as usize, message.id as isize);
-                extra
-            };
-            SendMessageW(list, LB_SETITEMHEIGHT, target as usize, height as isize);
+        if scrolling == m.id as isize {
+            first = i
+        }
+        if m.id as usize == expanded_id {
+            expand = Some((i, m));
         }
     }
-    if !snapshot
-        .messages
-        .iter()
-        .any(|m| m.id as usize == expanded_id)
-    {
-        RemovePropW(list, wide(EXPANDED).as_ptr());
+    if let Some((slot, m)) = expand {
+        open_details(list, slot, m);
+        let extras = (GetPropW(list, wide(PARTS).as_ptr()) as usize).saturating_sub(1);
+        // 同一长正文跨多个 USER32 行。新消息插到列表头时还原用户正在看的具体段落。
+        if old == expanded_id as isize {
+            selection += (selected as usize).saturating_sub(old_first).min(extras);
+        } else if slot < selection {
+            selection += extras;
+        }
+        if scrolling == expanded_id as isize {
+            first += (top as usize).saturating_sub(old_first).min(extras);
+        } else if slot < first {
+            first += extras;
+        }
+    } else if expanded_id != 0 {
+        SetWindowTextW(GetDlgItem(list, DETAILS), wide("").as_ptr());
     }
-    if !snapshot.messages.is_empty() {
-        SendMessageW(list, LB_SETCURSEL, selection as usize, 0);
-        SendMessageW(list, LB_SETTOPINDEX, top as usize, 0);
+    let empty = snapshot.messages.is_empty();
+    if !empty {
+        SendMessageW(list, LB_SETCURSEL, selection, 0);
+        SendMessageW(list, LB_SETTOPINDEX, first, 0);
     }
-    ShowWindow(
-        list,
-        if snapshot.messages.is_empty() {
-            SW_HIDE
-        } else {
-            SW_SHOWNA
-        },
-    );
-    EnableWindow(GetDlgItem(hwnd, ALL), (snapshot.unread > 0) as i32);
     SendMessageW(list, WM_SETREDRAW, 1, 0);
+    ShowWindow(list, if empty { SW_HIDE } else { SW_SHOWNA });
+    sync_header(hwnd, &snapshot);
     place_details(list);
     scrollbar::sync(list);
     InvalidateRect(hwnd, null(), 0);
     InvalidateRect(list, null(), 0);
 }
+
 unsafe fn layout(hwnd: HWND) {
     if GetDlgItem(hwnd, LIST).is_null() {
         return;
@@ -373,11 +497,8 @@ unsafe fn layout(hwnd: HWND) {
             DeleteObject(old);
         }
     }
-    for (id, x, y, cw, ch) in [
-        (CLOSE, w - 46, 15, 30, 28),
-        (LIST, 16, 88, w - 32, (h - 150).max(1)),
-        (ALL, 16, h - 46, 112, 30),
-    ] {
+    panel::ListFrame::new(r, d, TOP, ROW_HEIGHT).layout(GetDlgItem(hwnd, LIST));
+    for (id, x, y, cw, ch) in [(CLOSE, w - 44, 13, 30, 28), (ALL, w - 120, h - 42, 105, 31)] {
         SetWindowPos(
             GetDlgItem(hwnd, id),
             null_mut(),
@@ -388,43 +509,71 @@ unsafe fn layout(hwnd: HWND) {
             SWP_NOACTIVATE | SWP_NOZORDER,
         );
     }
-    refresh(hwnd);
+    if IsWindowVisible(hwnd) != 0 {
+        refresh(hwnd)
+    } else {
+        panel::forget(hwnd);
+    }
 }
 unsafe fn paint(hwnd: HWND) {
     let mut ps = PAINTSTRUCT::default();
-    let dc = BeginPaint(hwnd, &mut ps);
+    let dest = BeginPaint(hwnd, &mut ps);
     let mut area = RECT::default();
     GetClientRect(hwnd, &mut area);
-    let brush = CreateSolidBrush(bg());
-    FillRect(dc, &area, brush);
-    DeleteObject(brush);
     let d = dpi(hwnd);
-    let w = area.right * 96 / d as i32;
+    let (w, h) = (area.right * 96 / d as i32, area.bottom * 96 / d as i32);
     let snapshot = notifications::snapshot();
-    text(dc, d, 18, 15, "消息", 22, ink(), "Microsoft YaHei UI", 600);
-    line(
-        dc,
-        d,
-        18,
-        51,
-        w - 36,
-        &format!("{} 条未读 · 本次运行的消息", snapshot.unread),
-        11,
-        muted(),
-    );
-    if snapshot.messages.is_empty() {
-        line(dc, d, 26, 112, w - 52, "还没有消息", 16, ink());
-        line(
+    let empty = snapshot.messages.is_empty();
+    panel::list_surface(dest, d, ps.rcPaint, empty, |dc| {
+        panel::solid(dc, ps.rcPaint, panel::canvas());
+        label(
             dc,
             d,
-            26,
-            145,
-            w - 52,
-            "收到消息后，会由序仔在这里为你保留。",
-            11,
-            muted(),
+            rect(d, 19, 10, 60, 32),
+            "消息",
+            (23, 600, primary()),
+            DT_LEFT,
         );
-    }
+        let (badge, base, color) = if snapshot.unread == 0 {
+            ("全部已读".into(), panel::well(), secondary())
+        } else {
+            (
+                format!("{} 条未读", snapshot.unread),
+                panel::selection(),
+                panel::accent(),
+            )
+        };
+        let badge_rect = rect(d, 78, 17, 76, 22);
+        if !empty {
+            rounded(dc, badge_rect, scale(22, d), base, base);
+            label(dc, d, badge_rect, &badge, (12, 600, color), DT_CENTER);
+        }
+        label(
+            dc,
+            d,
+            rect(d, 20, 42, w - 44, 19),
+            &format!("本次运行 · {} 条消息", snapshot.messages.len()),
+            (12, 400, secondary()),
+            DT_LEFT,
+        );
+        if ps.rcPaint.bottom > scale(64, d) {
+            panel::ListFrame::new(area, d, TOP, ROW_HEIGHT).draw(
+                dc,
+                d,
+                empty.then_some((Glyph::Messages, "还没有消息", "新消息会由序仔提醒你")),
+            );
+            if !empty {
+                label(
+                    dc,
+                    d,
+                    rect(d, 20, h - 42, w - 150, 31),
+                    "展开详情即标为已读",
+                    (12, 400, secondary()),
+                    DT_LEFT,
+                );
+            }
+        }
+    });
     EndPaint(hwnd, &ps);
 }
 unsafe fn row(item: &DRAWITEMSTRUCT) {
@@ -439,91 +588,88 @@ unsafe fn row(item: &DRAWITEMSTRUCT) {
     else {
         return;
     };
-    let d = dpi(item.hwndItem);
-    // 一张展开的卡片可能由多行组成：后续行只铺正文底色，标题与按钮只画在首行。
-    let continuation = item.itemID > 0
-        && item_data(item.hwndItem, item.itemID as isize - 1) == item.itemData as isize;
-    let fill = if continuation || item.itemState & ODS_SELECTED == 0 {
-        bg()
-    } else {
-        field()
-    };
-    let brush = CreateSolidBrush(fill);
-    FillRect(item.hDC, &item.rcItem, brush);
-    DeleteObject(brush);
-    if continuation {
+    let list = item.hwndItem;
+    let d = dpi(list);
+    let r = item.rcItem;
+    let open = expanded(list) == m.id as usize;
+    let (bg, _) = panel::row_color(item);
+    let fill = if open { panel::selection() } else { bg };
+    let dc = item.hDC;
+    panel::solid(dc, r, fill);
+    if open
+        && item.itemID > 0
+        && item_data(list, item.itemID as isize - 1) == item.itemData as isize
+    {
         return;
     }
-    let top = item.rcItem.top * 96 / d as i32;
-    let width = (item.rcItem.right - item.rcItem.left) * 96 / d as i32;
-    text(
-        item.hDC,
-        d,
-        8,
-        top + 5,
-        if m.unread { "●" } else { "·" },
-        10,
-        if m.unread { jade() } else { muted() },
-        "Segoe UI",
-        400,
-    );
-    line(
-        item.hDC,
-        d,
-        25,
-        top + 3,
-        width - 66,
-        &format!("{} · {}", m.source, m.title),
-        12,
-        ink(),
-    );
-    line(
-        item.hDC,
-        d,
-        25,
-        top + 27,
-        width - 66,
-        &received(m.created),
-        10,
-        muted(),
-    );
-    text(
-        item.hDC,
-        d,
-        width - 53,
-        top + 8,
-        if expanded(item.hwndItem) == m.id as usize {
-            "⌃"
-        } else {
-            "⌄"
-        },
-        13,
-        muted(),
-        "Segoe UI",
-        400,
-    );
+    let width = (r.right - r.left) * 96 / d as i32;
+    let col = |x, y, w, h| {
+        let mut t = rect(d, x, y, w, h);
+        t.top += r.top;
+        t.bottom += r.top;
+        t
+    };
+    let right = width - 29;
     if m.unread {
-        rounded(
-            item.hDC,
-            rect(d, width - 33, top + 6, 28, 28),
-            scale(10, d),
-            information::tint(jade(), 0.1),
-            information::tint(jade(), 0.1),
-        );
-        information::aligned_label(
-            item.hDC,
-            d,
-            width - 33,
-            top + 6,
-            28,
-            28,
-            "×",
-            information::SECONDARY,
-            jade(),
-            DT_CENTER,
+        let dot = col(8, 14, 8, 8);
+        rounded(dc, dot, scale(8, d), panel::blue(), panel::blue());
+    }
+    label(
+        dc,
+        d,
+        col(24, 7, right - 115, 21),
+        &m.source,
+        (12, 500, secondary()),
+        DT_LEFT,
+    );
+    label(
+        dc,
+        d,
+        col(right - 90, 7, 90, 21),
+        &received(m.created),
+        (11, 400, secondary()),
+        DT_RIGHT,
+    );
+    label(
+        dc,
+        d,
+        col(24, 26, right - 22, 23),
+        &m.title,
+        (14, if m.unread { 600 } else { 400 }, primary()),
+        DT_LEFT,
+    );
+    let head = RECT {
+        bottom: r.top + scale(ROW_HEIGHT, d).min(MAX_ITEM),
+        ..r
+    };
+    let size = scale(14, d);
+    draw(
+        dc,
+        scale(right + 6, d),
+        (head.top + head.bottom - size) / 2,
+        size,
+        if open {
+            Glyph::Expanded
+        } else {
+            Glyph::Disclosure
+        },
+        fill,
+        Some(secondary()),
+    );
+    if !open && item.itemID as isize + 1 < SendMessageW(list, LB_GETCOUNT, 0, 0) {
+        panel::solid(
+            dc,
+            RECT {
+                left: scale(24, d),
+                top: r.bottom - 1,
+                right: r.right - scale(6, d),
+                bottom: r.bottom,
+            },
+            panel::separator(),
         );
     }
 }
+
 unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     match msg {
         WM_PAINT => {
@@ -536,7 +682,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
             0
         }
         WM_DPICHANGED => {
-            position(hwnd, GetWindow(hwnd, GW_OWNER), false);
+            position(hwnd, GetWindow(hwnd, GW_OWNER));
             layout(hwnd);
             0
         }
@@ -556,19 +702,20 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
         }
         WM_CTLCOLORSTATIC | WM_CTLCOLOREDIT | WM_CTLCOLORLISTBOX => {
             let dc = wp as HDC;
-            SetBkColor(dc, bg());
-            SetTextColor(dc, ink());
-            SetDCBrushColor(dc, bg());
+            let fill = if GetDlgCtrlID(lp as HWND) == DETAILS {
+                panel::selection()
+            } else {
+                panel::surface()
+            };
+            SetBkColor(dc, fill);
+            SetTextColor(dc, primary());
+            SetDCBrushColor(dc, fill);
             GetStockObject(DC_BRUSH) as LRESULT
         }
         WM_COMMAND => {
             let id = (wp & 0xffff) as i32;
             match id {
-                ALL => {
-                    notifications::read_all();
-                    refresh(hwnd);
-                    PostMessageW(GetWindow(hwnd, GW_OWNER), NOTICES_CHANGED, 0, 0);
-                }
+                ALL => mark_read(hwnd, None),
                 CLOSE => {
                     ShowWindow(hwnd, SW_HIDE);
                 }
@@ -585,6 +732,8 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
             0
         }
         WM_NCDESTROY => {
+            panel::forget(hwnd);
+            RemovePropW(hwnd, wide("GongxudaoNoticeDpi").as_ptr());
             let font = RemovePropW(hwnd, wide("GongxudaoNoticeFont").as_ptr()) as HFONT;
             if !font.is_null() {
                 DeleteObject(font);
@@ -597,7 +746,6 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
 pub struct Window {
     pub hwnd: HWND,
     owner: HWND,
-    revision: u64,
 }
 impl Window {
     pub unsafe fn new(owner: HWND) -> Result<Self, String> {
@@ -630,11 +778,7 @@ impl Window {
         if hwnd.is_null() {
             return Err(std::io::Error::last_os_error().to_string());
         }
-        let result = Self {
-            hwnd,
-            owner,
-            revision: u64::MAX,
-        };
+        let result = Self { hwnd, owner };
         let font = font(dpi(owner), 12, 400, "Microsoft YaHei UI");
         SetPropW(hwnd, wide("GongxudaoNoticeFont").as_ptr(), font);
         SetPropW(
@@ -686,7 +830,13 @@ impl Window {
             if child.is_null() {
                 return Err(std::io::Error::last_os_error().to_string());
             }
-            SendMessageW(child, WM_SETFONT, font as usize, 1);
+            if class == "BUTTON" {
+                panel::track(child, false);
+            }
+            if id == DETAILS && SetWindowSubclass(child, Some(details_proc), 1, 0) == 0 {
+                return Err(std::io::Error::last_os_error().to_string());
+            }
+            SendMessageW(child, WM_SETFONT, font as usize, 0);
         }
         if SetWindowSubclass(GetDlgItem(hwnd, LIST), Some(list_proc), 1, 0) == 0 {
             return Err(std::io::Error::last_os_error().to_string());
@@ -695,24 +845,25 @@ impl Window {
         if !scrollbar::install(list) {
             return Err("无法初始化消息滚动条".into());
         }
-        position(hwnd, owner, false);
+        position(hwnd, owner);
         layout(hwnd);
-        style(hwnd);
+        panel::style(hwnd);
         Ok(result)
     }
-    pub unsafe fn sync(&mut self) {
-        let revision = notifications::snapshot().revision;
-        if revision != self.revision {
+    unsafe fn update(&self) {
+        if !panel::current(self.hwnd, notifications::snapshot().revision) {
             refresh(self.hwnd);
-            self.revision = revision;
         }
+    }
+    pub unsafe fn sync(&mut self) {
         if self.visible() {
-            position(self.hwnd, self.owner, false);
+            position(self.hwnd, self.owner);
+            self.update();
         }
     }
     pub unsafe fn show(&mut self, activate: bool) {
-        self.sync();
-        position(self.hwnd, self.owner, false);
+        self.update();
+        position(self.hwnd, self.owner);
         ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
         if IsWindowVisible(self.hwnd) == 0 {
             ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
@@ -728,126 +879,10 @@ impl Window {
         IsWindowVisible(self.hwnd) != 0
     }
     pub unsafe fn theme(&self) {
-        style(self.hwnd);
-        RedrawWindow(
-            self.hwnd,
-            null(),
-            null_mut(),
-            RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN,
-        );
+        panel::style(self.hwnd);
     }
 }
 impl Drop for Window {
-    fn drop(&mut self) {
-        unsafe {
-            if IsWindow(self.hwnd) != 0 {
-                DestroyWindow(self.hwnd);
-            }
-        }
-    }
-}
-
-unsafe fn paint_bubble(hwnd: HWND, dc: HDC) {
-    let mut r = RECT::default();
-    GetClientRect(hwnd, &mut r);
-    let brush = CreateSolidBrush(bg());
-    FillRect(dc, &r, brush);
-    DeleteObject(brush);
-    let d = dpi(hwnd);
-    let f = font(d, 14, 600, "Microsoft YaHei UI");
-    let old = SelectObject(dc, f);
-    SetTextColor(dc, jade());
-    SetBkMode(dc, TRANSPARENT as i32);
-    DrawTextW(
-        dc,
-        wide(notifications::ANNOUNCEMENT).as_ptr(),
-        -1,
-        &mut r,
-        DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX,
-    );
-    SelectObject(dc, old);
-    DeleteObject(f);
-}
-unsafe extern "system" fn bubble_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
-    if msg == WM_PAINT {
-        let mut ps = PAINTSTRUCT::default();
-        let dc = BeginPaint(hwnd, &mut ps);
-        paint_bubble(hwnd, dc);
-        EndPaint(hwnd, &ps);
-        return 0;
-    }
-    if msg == WM_PRINTCLIENT || msg == WM_PRINT {
-        paint_bubble(hwnd, wp as HDC);
-        return 0;
-    }
-    if msg == WM_ERASEBKGND {
-        return 1;
-    }
-    if msg == WM_NCHITTEST {
-        return HTTRANSPARENT as isize;
-    }
-    DefWindowProcW(hwnd, msg, wp, lp)
-}
-pub struct Bubble {
-    pub hwnd: HWND,
-    owner: HWND,
-}
-impl Bubble {
-    pub unsafe fn new(owner: HWND) -> Result<Self, String> {
-        let class = wide("GongxudaoAnnouncement");
-        let instance = GetModuleHandleW(null());
-        let wc = WNDCLASSW {
-            lpfnWndProc: Some(bubble_proc),
-            hInstance: instance,
-            lpszClassName: class.as_ptr(),
-            ..Default::default()
-        };
-        if RegisterClassW(&wc) == 0 && GetLastError() != ERROR_CLASS_ALREADY_EXISTS {
-            return Err(std::io::Error::last_os_error().to_string());
-        }
-        let hwnd = CreateWindowExW(
-            WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT,
-            class.as_ptr(),
-            wide("共序岛 · 新消息").as_ptr(),
-            WS_POPUP | WS_BORDER,
-            0,
-            0,
-            1,
-            1,
-            owner,
-            null_mut(),
-            instance,
-            null(),
-        );
-        if hwnd.is_null() {
-            return Err(std::io::Error::last_os_error().to_string());
-        }
-        style(hwnd);
-        Ok(Self { hwnd, owner })
-    }
-    pub unsafe fn update(&self, visible: bool) {
-        if visible {
-            position(self.hwnd, self.owner, true);
-            if IsWindowVisible(self.hwnd) == 0 {
-                ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
-                if IsWindowVisible(self.hwnd) == 0 {
-                    ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
-                }
-                UpdateWindow(self.hwnd);
-            }
-        } else if IsWindowVisible(self.hwnd) != 0 {
-            ShowWindow(self.hwnd, SW_HIDE);
-        }
-    }
-    pub unsafe fn hide(&self) {
-        ShowWindow(self.hwnd, SW_HIDE);
-    }
-    pub unsafe fn theme(&self) {
-        style(self.hwnd);
-        InvalidateRect(self.hwnd, null(), 1);
-    }
-}
-impl Drop for Bubble {
     fn drop(&mut self) {
         unsafe {
             if IsWindow(self.hwnd) != 0 {

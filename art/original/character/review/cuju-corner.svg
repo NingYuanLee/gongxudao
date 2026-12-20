@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="480" height="480" viewBox="0 0 96 96">
+  <title>序仔 · 蹴鞠角门</title>
+  <desc>左下角母稿。直边是两扇沿墙的窗台，树洞向桌面中心展开。</desc>
+  <defs>
+    <radialGradient id="fan-core" cx=".25" cy=".74" r=".74">
+      <stop offset="0" stop-color="#44625a"/><stop offset=".54" stop-color="#234846"/>
+      <stop offset=".92" stop-color="#173634"/><stop offset="1" stop-color="#102b2c"/>
+    </radialGradient>
+    <linearGradient id="fan-wood" x1=".15" y1="0" x2=".76" y2="1">
+      <stop offset="0" stop-color="#ffe6ad"/><stop offset=".27" stop-color="#f4c780"/><stop offset=".55" stop-color="#d79355"/><stop offset=".83" stop-color="#edb86e"/><stop offset="1" stop-color="#aa6544"/>
+    </linearGradient>
+    <linearGradient id="fan-cut" x1=".8" y1="0" x2="0" y2=".92">
+      <stop offset="0" stop-color="#573c2c"/><stop offset=".79" stop-color="#98603d"/><stop offset="1" stop-color="#c47c45"/>
+    </linearGradient>
+    <linearGradient id="fan-leaf" x1=".7" y1="0" x2=".25" y2="1">
+      <stop offset="0" stop-color="#e8eb98"/><stop offset=".55" stop-color="#98cd78"/><stop offset="1" stop-color="#47916f"/>
+    </linearGradient>
+  </defs>
+  <g id="fan-opening" inkscape:groupmode="layer" inkscape:label="扇面与内壁">
+    <path fill="#1c3833" d="M0 3.8Q1.7 2.2 6.4 2.8C51.3 5.1 91.7 41.1 93.6 89.5Q94.4 94.6 92.4 96H0Z"/>
+    <path fill="url(#fan-cut)" d="M3 9.1C54.4 11.5 86.9 49.5 88 94L2.8 93.7Z"/>
+    <path fill="#543b2f" d="M4.8 15.4C44 16 80.5 47.5 80.9 92.3H3.4Z"/>
+    <path fill="url(#fan-core)" d="M4.8 17.1C45.1 19.2 78.3 50 79 92H4Z"/>
+    <path fill="#0b2929" opacity=".38" d="M5 17C43 18 79 51 79 92L75 91C76 84 74 75 71 69L70.7 74C66 52 47 31 26 27L30 26Q22 22 5 22Z"/>
+    <path fill="#f8b674" opacity=".68" d="M8 14Q21 14.2 26 17.6L23 17.3L26 18.5Q15 15.5 8 16ZM76 63Q81 73 82.5 87L80.8 82L80.6 84Z"/>
+  </g>
+  <g id="fan-arch" inkscape:groupmode="layer" inkscape:label="圆弧木拱">
+    <path fill="#664432" d="M1.1 4Q2.6 2.8 8.3 3.8C51.6 5.5 89.7 43 92.5 89.8L91.7 94H81.6C81 48 46.7 15.4 2.4 14Z"/>
+    <path fill="url(#fan-wood)" d="M1.7 4.5C45 3.4 90.6 39.6 92.2 91.6L83 92C82.1 48.1 46.1 12.4 2.4 12.9Z"/>
+    <path fill="#ffdf98" d="M5 12C44.3 12.3 83 44 84.1 92L82.7 91C81 49 46 14 5 13.2Z"/>
+    <path fill="#fff1bb" d="M4 5.3Q30 5.2 51 20.2L42.5 16L44.5 15.7Q32 10 25 10L27 9.4Q15 6.1 4.2 7.2ZM57 25.5C76 39.2 88.1 62.1 90.5 81Q88 71 85.3 66.5L86.5 68Q82 54.4 74.7 46.9L76 46.8Q68 34 57 25.5Z"/>
+    <path fill="#a9613f" opacity=".69" d="M19 11.6Q39.3 12.9 56.5 28.5L53.2 26.5L56 30.1Q43.1 18.5 23.4 14.2L28.5 14.5ZM64 38.4Q82 56.7 84.7 78L85.1 74L87.5 84Q87.4 79 86.6 73.6L89 88L83.6 90Q82.7 62.3 64 38.4Z"/>
+    <path fill="#804932" d="M27.5 9L30 10.2L30.3 13.5L32 15.9L29 15.2L30 13.8L29 11.6ZM44 14.9L46 17.9L47.4 18.1L46.8 20.5L48.6 22.3L47.5 18.7L50 18.5L47.2 17.4ZM76.8 52L79 51L80.5 51.7L81.9 50.2L80.9 53.1L82 55L79.2 52.1ZM82 78.6L85.4 76.3L87.4 76.9L84.3 77L82.6 80Z"/>
+    <path fill="#875039" d="M49 22.1Q62 29 68.7 40Q64.4 34.5 60 31.8L61 32Q55 26.3 49 22.1ZM64 37C71 41 76.4 53.8 70 46.3Q74.3 50 69.4 43L66.5 40.1Z"/>
+    <path fill="#ffdfa0" d="M36 13.8Q46 17.4 50 21.1L42 17.5L45 19.3ZM58 29Q68.1 36 74.1 47.6Q69 38.7 58 29ZM85.7 71L86.2 75L87.3 70L87.7 81Z"/>
+  </g>
+  <g id="fan-sills" inkscape:groupmode="layer" inkscape:label="两面贴墙木沿">
+    <path fill="#233935" d="M0 3.6Q2.8 1.6 5 5L6.5 16L6 43L6.8 89L42 89.5L82 89L93 90.5Q95.3 93.4 92.3 96H0Z"/>
+    <path fill="url(#fan-wood)" d="M1.5 5Q4 4 4.1 10L4.9 45L4.3 67L5.1 90.9L27 90.7L59 91.1L85 90.6L92.2 92Q93.3 94 90.5 94.1H1.5Z"/>
+    <path fill="#ffe6a4" d="M1.6 6Q3.8 13 3.3 31L2.7 26L2 62ZM5 90.6Q25 90.3 36 91L49 90.4L46 91.2Q68 90 85 90.9L89 92L26 92Z"/>
+    <path fill="#754b32" d="M2 55Q4.4 66 3 85L3 77L2 81ZM10 93L48 92.8L45 93.7ZM56 91.3L61 92.1L60 93.1L63.7 94L59 93.7L59.8 92.5ZM73 93.5L86 92.5L87 93.4Z"/>
+    <path fill="#c27843" d="M1.5 87L9.2 94.1H1.5Z"/>
+    <path fill="#ffdc8c" d="M2.9 90L6 92.9L3.1 93Z"/>
+  </g>
+  <g id="fan-sprout" inkscape:groupmode="layer" inkscape:label="新芽" stroke-linejoin="round">
+    <path fill="#714528" opacity=".45" d="M11 10Q24 7.4 27 14L22 13L23 15Q16 14.6 11 10Z"/>
+    <path fill="url(#fan-leaf)" stroke="#1c4736" stroke-width="1.25" d="M12 10C15.6 9 13.3 2.4 25.8 1.3Q24.7 3.3 24 5.5Q21.7 12.4 12 10Z"/>
+    <path fill="#429268" d="M12 10Q19.2 9 23.8 3.2Q22 10.7 12 10Z"/>
+    <path fill="url(#fan-leaf)" stroke="#234537" stroke-width="1.2" d="M12.6 10.2Q5.1 10.7 4 1.3Q13 2.8 12.6 10.2Z"/>
+    <path fill="#f5f1b5" d="M6 3.1Q10 4.8 10.8 7.3ZM16 7Q18 3.3 23.2 2.7L20.6 3.7L21.6 4Z"/>
+  </g>
+</svg>

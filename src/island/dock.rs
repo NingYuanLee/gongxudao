@@ -1,6 +1,6 @@
 //! 主岛窗口的停靠交互：拖拽、吸附到最近的屏幕边，并把结果落盘。
-use super::{notification_hit, weather_hit};
-use crate::commands::{ACTION, CLOSE_WEATHER, OPEN_NOTIFICATIONS, OPEN_WEATHER, RELAYOUT};
+use super::information;
+use crate::commands::{ACTION, CLOSE_CARDS, RELAYOUT};
 use crate::config::dock::{Edge, Position};
 use crate::config::settings;
 use crate::shell::silhouette;
@@ -67,8 +67,8 @@ struct Drag {
     mouse: POINT,
     window: RECT,
     moved: bool,
-    notification: bool,
-    weather: bool,
+    action: Option<usize>,
+    alarm: bool,
 }
 struct State {
     hwnd: HWND,
@@ -121,7 +121,7 @@ pub unsafe fn work_area(hwnd: HWND) -> RECT {
     });
     monitor_work(MonitorFromPoint(point, MONITOR_DEFAULTTONEAREST))
 }
-pub unsafe fn place(hwnd: HWND, w: i32, h: i32) {
+pub unsafe fn place(hwnd: HWND, w: i32, h: i32, full_width: i32) {
     let work = work_area(hwnd);
     let dragging = STATE.with(|s| {
         s.try_borrow()
@@ -138,10 +138,24 @@ pub unsafe fn place(hwnd: HWND, w: i32, h: i32) {
         }
     } else {
         let body = if let Some(saved) = settings::snapshot().dock {
-            anchored(work, w, h, saved.edge, saved.fraction)
+            let home = super::home::view();
+            let mut point = anchored(work, w, h, saved.edge, saved.fraction);
+            if matches!(saved.edge, Edge::Top | Edge::Bottom) && !home.expanded() {
+                let mut current = RECT::default();
+                GetWindowRect(hwnd, &mut current);
+                let fixed = if home.moving() && current.right > current.left {
+                    current.left + p
+                } else {
+                    let entry =
+                        super::paint::scale(super::home::WIDTH, GetDpiForWindow(hwnd).max(96));
+                    anchored(work, entry, h, saved.edge, saved.fraction).x
+                };
+                point.x = clamp(fixed, work.left, work.right - work.left - w);
+            }
+            point
         } else {
             POINT {
-                x: work.left + (work.right - work.left - w) / 2,
+                x: work.left + (work.right - work.left - full_width).max(0) / 2,
                 y: work.top + (12 * GetDpiForWindow(hwnd).max(96) as i32 + 48) / 96,
             }
         };
@@ -195,14 +209,15 @@ pub unsafe fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LRE
                 let mouse = cursor_from_message(hwnd, lp);
                 let mut client = mouse;
                 ScreenToClient(hwnd, &mut client);
-                let notification = notification_hit(hwnd, client);
-                let weather = weather_hit(hwnd, client);
+                let d = GetDpiForWindow(hwnd).max(96);
+                let layout = information::current(d);
+                let action = layout.hit(d, client);
                 state.drag = Some(Drag {
                     mouse,
                     window,
                     moved: false,
-                    notification,
-                    weather,
+                    action,
+                    alarm: layout.alarm_target(d, client),
                 });
                 SetCapture(hwnd);
                 Some(0)
@@ -240,16 +255,32 @@ pub unsafe fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LRE
                     if GetCapture() == hwnd {
                         ReleaseCapture();
                     }
-                    if !moved && completed.notification {
-                        PostMessageW(hwnd, ACTION, OPEN_NOTIFICATIONS, 0);
-                    }
-                    if !moved && completed.weather {
-                        PostMessageW(hwnd, ACTION, OPEN_WEATHER, 0);
-                    }
-                    if !moved && !completed.weather {
-                        PostMessageW(hwnd, CLOSE_WEATHER, 0, 0);
+                    if !moved {
+                        if completed.alarm {
+                            PostMessageW(
+                                hwnd,
+                                crate::commands::TIMER_TAP,
+                                GetMessageTime() as u32 as usize,
+                                lp,
+                            );
+                        } else if completed.action == Some(crate::commands::TOGGLE_ISLAND) {
+                            // 第二击可能落在上层序仔窗口，与它使用同一屏幕坐标系。
+                            let screen =
+                                (point.x as u16 as u32 | (point.y as u16 as u32) << 16) as LPARAM;
+                            PostMessageW(
+                                hwnd,
+                                crate::commands::HOME_TAP,
+                                (GetMessageTime() as u32 as usize) << 1,
+                                screen,
+                            );
+                        } else if let Some(id) = completed.action {
+                            PostMessageW(hwnd, ACTION, id, 0);
+                        } else {
+                            PostMessageW(hwnd, CLOSE_CARDS, 0, 0);
+                        }
                     }
                     if moved {
+                        PostMessageW(hwnd, crate::commands::HOME_TAP, 1, 0);
                         let mut window = RECT::default();
                         GetWindowRect(hwnd, &mut window);
                         let body = silhouette::body_rect(window, GetDpiForWindow(hwnd).max(96));
@@ -295,6 +326,7 @@ pub unsafe fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LRE
                 if state.drag.is_some() && (msg != WM_KEYDOWN || wp == VK_ESCAPE as usize) =>
             {
                 let drag = state.drag.take().unwrap();
+                PostMessageW(hwnd, crate::commands::HOME_TAP, 1, 0);
                 if drag.moved {
                     let mut current = RECT::default();
                     GetWindowRect(hwnd, &mut current);

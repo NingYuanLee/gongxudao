@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="序仔的风向标，朱红箭头指向吹去的方向">
+  <g id="dial" inkscape:groupmode="layer" inkscape:label="风盘与浅金包边">
+    <path fill="#103C37" opacity=".19" d="M48 8 C70 8 89 28 89 50 C90 75 72 92 48 92 C25 92 6 73 7 51 C7 27 25 9 48 8Z"/>
+    <path fill="#124746" d="M48 5 C71 5 90 24 90 48 C90 71 72 90 48 90 C24 90 6 70 6 48 C5 25 25 6 48 5Z"/>
+    <path fill="#F9D48A" d="M48 8 C71 9 87 26 87 48 C87 70 70 87 48 87 C27 87 9 70 9 48 C8 26 26 9 48 8Z"/>
+    <path fill="#FFFEEC" d="M10 41 C14 17 40 1 62 12 Q45 10 36 16 Q19 22 10 41Z"/>
+    <path fill="#265E56" d="M47 12 C68 11 84 28 83 49 C83 68 66 84 47 83 C27 83 12 66 13 47 C13 28 28 13 47 12Z"/>
+    <path fill="#FBF5D9" d="M48 14 C66 14 81 28 81 48 C82 67 65 81 48 81 C29 81 15 67 15 48 C15 29 30 14 48 14Z"/>
+    <path fill="#B4DFBF" opacity=".64" d="M16 49 C28 73 64 69 80 45 C83 62 66 82 46 81 C28 79 15 65 16 49Z"/>
+  </g>
+  <g id="breeze" inkscape:groupmode="layer" inkscape:label="刻度与两缕清风">
+    <path fill="#388476" d="M45 15 L51 15 L48 21Z M45 80 L51 80 L48 74Z M16 45 L16 51 L22 48Z M80 45 L80 51 L74 48Z M24 26 L26 24 L30 30Z M70 24 L72 26 L66 30Z M72 70 L70 72 L66 66Z M26 72 L24 70 L30 66Z"/>
+    <path fill="#55A994" opacity=".76" d="M27 32 Q36 30 46 31 C52 31 52 25 48 25 Q45 25 43 28 C44 21 54 20 54 28 Q54 34 47 34 Q36 34 27 32Z M35 37 Q44 36 59 35 Q65 34 63 30 Q61 28 58 31 C57 26 65 25 66 31 Q67 37 59 38 Q45 39 35 37Z"/>
+    <path fill="#429784" d="M30 60 Q41 58 54 59 Q61 59 60 65 C59 71 51 71 52 65 Q54 69 57 65 Q58 62 54 62 Q40 63 30 60Z M39 66 Q44 64 49 65 Q47 68 39 66Z"/>
+    <path fill="#FFFEEC" d="M62 58 Q68 58 71 55 Q68 62 62 58Z"/>
+  </g>
+  <g id="vane" inkscape:groupmode="layer" inkscape:label="叶羽与朱红指针 · 绕 48 48 旋转">
+    <path fill="#163F3F" opacity=".23" d="M5 39 L22 39 L33 48 L58 48 L55 36 L94 52 L55 69 L58 55 L33 55 L21 64 L4 64 L15 51Z"/>
+    <path fill="#103F3E" d="M4 35 Q13 33 22 34 L34 44 L64 44 L64 52 L34 52 L22 62 Q12 63 4 61 L14 48Z"/>
+    <path fill="#61BC94" d="M10 37 L21 37 L32 46 L18 46Z M10 59 L18 50 L32 50 L21 59Z"/>
+    <path fill="#C7E695" d="M11 37 L20 37 L28 44 L21 42Z M15 57 L18 51 L27 51Z"/>
+    <path fill="#E9B15E" d="M17 47 L65 47 L65 49 L17 49Z"/>
+    <path fill="#143F3D" d="M54 31 Q53 29 56 30 L92 46 Q96 48 92 50 L56 66 Q53 67 54 64 L60 48Z"/>
+    <path fill="#DF573D" d="M59 34 L90 48 L59 62 L63 48Z"/>
+    <path fill="#FF9965" d="M59 34 L90 48 L63 48Z"/>
+    <path fill="#FFDB9D" d="M62 37 L78 45 L64 42Z"/>
+  </g>
+  <g id="pin" inkscape:groupmode="layer" inkscape:label="黄铜轴心">
+    <path fill="#153D40" d="M48 38 C62 38 61 58 48 58 C35 58 35 38 48 38Z"/>
+    <path fill="#DB8E38" d="M48 41 C58 41 57 55 48 55 C38 55 39 41 48 41Z"/>
+    <path fill="#FFDA79" d="M48 41 C55 41 56 49 49 51 C43 54 38 44 48 41Z"/>
+    <path fill="#FFFBCE" d="M43 47 Q43 43 48 43 Q50 45 43 47Z"/>
+  </g>
+</svg>

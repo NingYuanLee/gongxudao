@@ -1,0 +1,1078 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1840" height="3167" viewBox="0 0 1840 3167" stroke-linecap="round" stroke-linejoin="round">
+  <title>序仔 · 情景道具分层稿</title>
+  <desc>日常、居家、兴趣与专注、运动共 88 件。跨情景复用的物件只收录一次。各组保留握点、支点和前后遮挡，拼版位置与大小只供审稿。</desc>
+  <defs>
+    <linearGradient id="sugar" x1=".33" y1=".03" x2=".68" y2="1"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#fff2d4"/><stop offset="1" stop-color="#e3b885"/></linearGradient>
+    <linearGradient id="ink" x1=".15" y1="0" x2=".55" y2="1"><stop stop-color="#51747b"/><stop offset=".65" stop-color="#33515e"/><stop offset="1" stop-color="#203744"/></linearGradient>
+    <linearGradient id="berry" x1=".45" y1="0" x2=".3" y2="1"><stop stop-color="#ffbf89"/><stop offset=".39" stop-color="#f48057"/><stop offset=".85" stop-color="#d6523c"/><stop offset="1" stop-color="#ac3434"/></linearGradient>
+    <linearGradient id="peachwood" x1=".1" y1=".1" x2=".9" y2=".8"><stop stop-color="#e8a667"/><stop offset=".3" stop-color="#f8c27e"/><stop offset=".8" stop-color="#e6a669"/><stop offset="1" stop-color="#bb7247"/></linearGradient>
+    <linearGradient id="honey" x1=".2" y1=".16" x2=".66" y2=".92"><stop stop-color="#fff7b0"/><stop offset=".32" stop-color="#ffcf5a"/><stop offset=".8" stop-color="#ec932a"/><stop offset="1" stop-color="#be5920"/></linearGradient>
+    <linearGradient id="surf" x1=".2" y1="0" x2=".64" y2="1"><stop stop-color="#d2f5dd"/><stop offset=".38" stop-color="#72ccbd"/><stop offset=".72" stop-color="#52a6a5"/><stop offset="1" stop-color="#39727a"/></linearGradient>
+    <linearGradient id="fern" x1="0" y1=".1" x2="1" y2=".94"><stop stop-color="#fde999"/><stop offset=".45" stop-color="#a8cb70"/><stop offset="1" stop-color="#4e926b"/></linearGradient>
+    <linearGradient id="ocean" x1=".35" y1="0" x2=".48" y2="1"><stop stop-color="#a0d3df"/><stop offset=".4" stop-color="#678fae"/><stop offset=".8" stop-color="#52698f"/><stop offset="1" stop-color="#3a4970"/></linearGradient>
+    <linearGradient id="petal" x1=".22" y1=".08" x2=".74" y2=".98"><stop stop-color="#ffddc6"/><stop offset=".38" stop-color="#fb9b97"/><stop offset="1" stop-color="#d45261"/></linearGradient>
+    <linearGradient id="glass" x1=".21" y1="0" x2=".62" y2="1"><stop stop-color="#f0feff" stop-opacity=".4"/><stop offset=".42" stop-color="#9ae0e6" stop-opacity=".65"/><stop offset="1" stop-color="#469abb" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1=".2" x2="1" y2=".52"><stop stop-color="#c37936"/><stop offset=".22" stop-color="#f6bc6a"/><stop offset=".48" stop-color="#fff6bb"/><stop offset=".85" stop-color="#df9842"/><stop offset="1" stop-color="#b76b30"/></linearGradient>
+    <linearGradient id="tin" x1=".14" y1=".06" x2=".65" y2=".87"><stop stop-color="#effcfa"/><stop offset=".2" stop-color="#c9e1e0"/><stop offset=".72" stop-color="#8aa9b8"/><stop offset="1" stop-color="#5b7e84"/></linearGradient>
+    <radialGradient id="marble" cx=".33" cy=".24" r=".8"><stop stop-color="#ffe0a1"/><stop offset=".39" stop-color="#fc9951"/><stop offset=".72" stop-color="#de612e"/><stop offset="1" stop-color="#ac4132"/></radialGradient>
+    <radialGradient id="lens" cx=".68" cy=".32" r=".72"><stop stop-color="#70bfc9"/><stop offset=".51" stop-color="#314669"/><stop offset=".85" stop-color="#1a273c"/><stop offset="1" stop-color="#537788"/></radialGradient>
+    <radialGradient id="soap" cx=".4" cy=".37" r=".65"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".52" stop-color="#d4f6ff" stop-opacity=".2"/><stop offset=".82" stop-color="#a1e4eb" stop-opacity=".55"/><stop offset="1" stop-color="#fbabc9" stop-opacity=".9"/></radialGradient>
+    <linearGradient id="linen" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#fff4d4"/><stop offset=".55" stop-color="#ffdfa1"/><stop offset="1" stop-color="#e5ae6b"/></linearGradient>
+    <linearGradient id="hinge" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#b7ceca"/><stop offset=".55" stop-color="#64899a"/><stop offset="1" stop-color="#355763"/></linearGradient>
+    <linearGradient id="china" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#ffffef"/><stop offset=".55" stop-color="#e1f4eb"/><stop offset="1" stop-color="#96c8c6"/></linearGradient>
+    <linearGradient id="foamBlue" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#fcfff9"/><stop offset=".55" stop-color="#dcfaf8"/><stop offset="1" stop-color="#8ed9df"/></linearGradient>
+    <linearGradient id="water" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#b1eee9"/><stop offset=".55" stop-color="#7bd5dc"/><stop offset="1" stop-color="#59b5d0"/></linearGradient>
+    <linearGradient id="laundry" x1=".14" y1="0" x2=".43" y2="1"><stop stop-color="#ffd99b"/><stop offset=".55" stop-color="#ff9167"/><stop offset="1" stop-color="#d55555"/></linearGradient>
+    <linearGradient id="milk" x1=".37" y1=".19" x2=".56" y2=".99">
+      <stop stop-color="#fff8e7"/><stop offset=".55" stop-color="#fff3d7"/><stop offset=".88" stop-color="#efd5a4"/><stop offset="1" stop-color="#d9ae80"/>
+    </linearGradient>
+    <linearGradient id="cushion" x1=".15" y1="0" x2=".31" y2=".94">
+      <stop stop-color="#ffcf8b"/><stop offset=".37" stop-color="#ffa364"/><stop offset=".62" stop-color="#ed7653"/><stop offset=".9" stop-color="#cb5045"/><stop offset="1" stop-color="#9e4140"/>
+    </linearGradient>
+    <linearGradient id="timber" x1="0" x2=".3" y1=".2" y2="1">
+      <stop stop-color="#f8cb8d"/><stop offset=".35" stop-color="#eab478"/><stop offset=".68" stop-color="#cd844f"/><stop offset="1" stop-color="#a35d3e"/>
+    </linearGradient>
+    <linearGradient id="wrap" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fff3c4"/><stop offset=".38" stop-color="#ffcf73"/><stop offset="1" stop-color="#de8749"/>
+    </linearGradient>
+    <linearGradient id="cardboard" x1=".05" y1=".07" x2=".8" y2="1">
+      <stop stop-color="#da9057"/><stop offset=".43" stop-color="#c57a4e"/><stop offset=".93" stop-color="#a55e40"/><stop offset="1" stop-color="#96553d"/>
+    </linearGradient>
+  </defs>
+  <g id="preview" inkscape:groupmode="layer" inkscape:label="底纸与标注" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+    <rect x="0" y="0" width="1840" height="3167" rx="0" fill="#f3f3e9"/>
+    <rect x="36" y="33" width="88" height="49" rx="13" fill="#1e6152"/>
+    <text x="80" y="67" font-size="25" fill="#fffcf0" font-weight="700" text-anchor="middle">序仔</text>
+    <text x="145" y="73" font-size="38" fill="#163f3b" font-weight="700">情景道具</text>
+    <text x="1804" y="66" font-size="21" fill="#50766b" font-weight="500" text-anchor="end">道具、场地与局部动效　/　88 件</text>
+    <rect x="36" y="121" width="8" height="27" rx="4" fill="#296958"/>
+    <text x="59" y="145" font-size="26" fill="#296958" font-weight="700">日常</text>
+    <rect x="132" y="133" width="1485" height="2" rx="1" fill="#d4dfd1"/>
+    <text x="1804" y="142" font-size="19" fill="#296958" font-weight="500" text-anchor="end">01 – 19　·　19 件</text>
+    <rect x="36" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">01</tspan>　落日蝶</text>
+    <rect x="258" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">02</tspan>　榉木矮桌</text>
+    <rect x="480" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">03</tspan>　揉皱的纸团</text>
+    <rect x="702" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">04</tspan>　莓糖爱心</text>
+    <rect x="924" y="168" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1141" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">05</tspan>　靠枕与帆布躺椅</text>
+    <rect x="1368" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">06</tspan>　竹柄荷叶团扇</text>
+    <rect x="1590" y="168" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="366" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">07</tspan>　星芒</text>
+    <rect x="36" y="399" width="345" height="221" rx="15" fill="#fffdf7"/>
+    <text x="208.5" y="597" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">08</tspan>　装面包的购物袋</text>
+    <rect x="391" y="399" width="345" height="221" rx="15" fill="#fffdf7"/>
+    <text x="563.5" y="597" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">09</tspan>　装水果的购物袋</text>
+    <rect x="746" y="399" width="346" height="221" rx="15" fill="#fffdf7"/>
+    <text x="919" y="597" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">10</tspan>　柠檬水杯</text>
+    <rect x="1102" y="399" width="345" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1274.5" y="597" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">11</tspan>　弯吸管</text>
+    <rect x="1457" y="399" width="345" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1629.5" y="597" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">12</tspan>　冰块</text>
+    <rect x="36" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">13</tspan>　高腿餐桌与餐垫</text>
+    <rect x="258" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">14</tspan>　餐椅</text>
+    <rect x="480" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">15</tspan>　青花鱼纹饭碗</text>
+    <rect x="702" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">16</tspan>　木筷</text>
+    <rect x="924" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">17</tspan>　米饭团</text>
+    <rect x="1146" y="630" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1363" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">18</tspan>　打包纸箱</text>
+    <rect x="1590" y="630" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="828" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#296958" font-weight="600">19</tspan>　纸箱侧板</text>
+    <rect x="36" y="881" width="8" height="27" rx="4" fill="#99632b"/>
+    <text x="59" y="905" font-size="26" fill="#99632b" font-weight="700">居家</text>
+    <rect x="132" y="893" width="1485" height="2" rx="1" fill="#d4dfd1"/>
+    <text x="1804" y="902" font-size="19" fill="#99632b" font-weight="500" text-anchor="end">20 – 52　·　33 件</text>
+    <rect x="36" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="129.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">20</tspan>　杏色云枕</text>
+    <rect x="233" y="928" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="327" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">21</tspan>　星月绗缝被</text>
+    <rect x="431" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="524.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">22</tspan>　呼吸符号</text>
+    <rect x="628" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="721.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">23</tspan>　卫生间标识</text>
+    <rect x="825" y="928" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="919" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">24</tspan>　马桶、水箱与座圈</text>
+    <rect x="1023" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1116.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">25</tspan>　纸卷立架</text>
+    <rect x="1220" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1313.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">26</tspan>　卷纸与挂架</text>
+    <rect x="1417" y="928" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1511" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">27</tspan>　纸巾</text>
+    <rect x="1615" y="928" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1708.5" y="1126" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">28</tspan>　浴帘与挂环</text>
+    <rect x="36" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">29</tspan>　灶台与炉架</text>
+    <rect x="258" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">30</tspan>　蓬松厨师帽</text>
+    <rect x="480" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">31</tspan>　平底锅</text>
+    <rect x="702" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">32</tspan>　木柄锅铲</text>
+    <rect x="924" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">33</tspan>　太阳煎蛋</text>
+    <rect x="1146" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1252" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">34</tspan>　扫帚木杆</text>
+    <rect x="1368" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">35</tspan>　软鬃扫帚头</text>
+    <rect x="1590" y="1159" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="1357" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">36</tspan>　簸箕</text>
+    <rect x="36" y="1390" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="129.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">37</tspan>　藤编收纳筐</text>
+    <rect x="233" y="1390" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="327" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">38</tspan>　小积木</text>
+    <rect x="431" y="1390" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="524.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">39</tspan>　精装书</text>
+    <rect x="628" y="1390" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="721.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">40</tspan>　洒水壶</text>
+    <rect x="825" y="1390" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="919" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">41</tspan>　陶土花盆</text>
+    <rect x="1023" y="1390" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1116.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">42</tspan>　小花与嫩叶</text>
+    <rect x="1220" y="1390" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1313.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">43</tspan>　水滴</text>
+    <rect x="1417" y="1390" width="385" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1609.5" y="1588" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">44</tspan>　洗衣盆</text>
+    <rect x="36" y="1621" width="385" height="221" rx="15" fill="#fffdf7"/>
+    <text x="228.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">45</tspan>　泡澡木桶</text>
+    <rect x="431" y="1621" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="524.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">46</tspan>　泡沫与水花</text>
+    <rect x="628" y="1621" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="721.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">47</tspan>　泡泡</text>
+    <rect x="825" y="1621" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="919" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">48</tspan>　热气</text>
+    <rect x="1023" y="1621" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1116.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">49</tspan>　搓衣板</text>
+    <rect x="1220" y="1621" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1313.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">50</tspan>　湿衣物</text>
+    <rect x="1417" y="1621" width="188" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1511" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">51</tspan>　圆面矮凳</text>
+    <rect x="1615" y="1621" width="187" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1708.5" y="1819" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#99632b" font-weight="600">52</tspan>　搓洗泡沫</text>
+    <rect x="36" y="1872" width="8" height="27" rx="4" fill="#396787"/>
+    <text x="59" y="1896" font-size="26" fill="#396787" font-weight="700">兴趣与专注</text>
+    <rect x="210" y="1884" width="1407" height="2" rx="1" fill="#d4dfd1"/>
+    <text x="1804" y="1893" font-size="19" fill="#396787" font-weight="500" text-anchor="end">53 – 74　·　22 件</text>
+    <rect x="36" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">53</tspan>　金边圆眼镜</text>
+    <rect x="258" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">54</tspan>　打开的书</text>
+    <rect x="480" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">55</tspan>　翻动的书页</text>
+    <rect x="702" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">56</tspan>　笔记本屏盖与转轴</text>
+    <rect x="924" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">57</tspan>　笔记本键盘底座</text>
+    <rect x="1146" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1252" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">58</tspan>　小灯泡</text>
+    <rect x="1368" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">59</tspan>　吹泡泡棒</text>
+    <rect x="1590" y="1919" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="2117" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">60</tspan>　泡泡水</text>
+    <rect x="36" y="2150" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="253" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">61</tspan>　手柄前棱与肩键</text>
+    <rect x="480" y="2150" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="697" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">62</tspan>　蜜橘软垫</text>
+    <rect x="924" y="2150" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">63</tspan>　像素爱心</text>
+    <rect x="1146" y="2150" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1252" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">64</tspan>　耳机头梁</text>
+    <rect x="1368" y="2150" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">65</tspan>　包耳耳罩</text>
+    <rect x="1590" y="2150" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="2348" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">66</tspan>　八分音符</text>
+    <rect x="36" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">67</tspan>　小画架与海景</text>
+    <rect x="258" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">68</tspan>　水彩调色盘</text>
+    <rect x="480" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">69</tspan>　水彩笔</text>
+    <rect x="702" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">70</tspan>　复古相机</text>
+    <rect x="924" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">71</tspan>　即影相纸</text>
+    <rect x="1146" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1252" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">72</tspan>　黄铜望远镜</text>
+    <rect x="1368" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">73</tspan>　三脚架</text>
+    <rect x="1590" y="2381" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="2579" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#396787" font-weight="600">74</tspan>　弯月星光</text>
+    <rect x="36" y="2632" width="8" height="27" rx="4" fill="#9b5140"/>
+    <text x="59" y="2656" font-size="26" fill="#9b5140" font-weight="700">运动</text>
+    <rect x="132" y="2644" width="1485" height="2" rx="1" fill="#d4dfd1"/>
+    <text x="1804" y="2653" font-size="19" fill="#9b5140" font-weight="500" text-anchor="end">75 – 88　·　14 件</text>
+    <rect x="36" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">75</tspan>　包胶哑铃</text>
+    <rect x="258" y="2679" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="475" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">76</tspan>　运动发带</text>
+    <rect x="702" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">77</tspan>　飘带结</text>
+    <rect x="924" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">78</tspan>　跳绳手柄</text>
+    <rect x="1146" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1252" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">79</tspan>　橙色篮球</text>
+    <rect x="1368" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1474" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">80</tspan>　小篮板和后沿</text>
+    <rect x="1590" y="2679" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="2877" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">81</tspan>　篮圈前沿和球网</text>
+    <rect x="36" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="142" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">82</tspan>　拼皮足球</text>
+    <rect x="258" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="364" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">83</tspan>　练习球门</text>
+    <rect x="480" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="586" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">84</tspan>　羽毛球拍</text>
+    <rect x="702" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="808" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">85</tspan>　羽毛球</text>
+    <rect x="924" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1030" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">86</tspan>　泳池与水纹</text>
+    <rect x="1146" y="2910" width="434" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1363" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">87</tspan>　短腿低座自行车</text>
+    <rect x="1590" y="2910" width="212" height="221" rx="15" fill="#fffdf7"/>
+    <text x="1696" y="3108" font-size="16.5" fill="#163f3b" font-weight="500" text-anchor="middle"><tspan fill="#9b5140" font-weight="600">88</tspan>　轮圈与辐条</text>
+  </g>
+  <g id="scene-butterfly" data-prop="butterfly" data-title="落日蝶" transform="translate(142 261) scale(2.45) translate(0.285 2.802)" inkscape:groupmode="layer" inkscape:label="01 落日蝶">
+    <path fill="url(#honey)" stroke="#754039" stroke-width="3.7" d="M0 -3C-25 -41 -41 -20 -18 0C-40 13 -14 32 0 6C16 30 38 14 20 -1C41 -24 19 -39 0 -3Z"/>
+    <path fill="#e96442" opacity="1" d="M-25 -18Q-24 -8 -7 -2L-15 -12ZM27 -19L12 -11L6 -2Q25 -6 27 -19ZM-19 7Q-16 19 -6 5ZM19 6Q17 18 6 5Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-26 -19Q-24 -23 -20 -22M22 -22L25 -21"/>
+    <path fill="none" stroke="#183b3b" stroke-width="3" opacity="1" d="M1 8L0 -5M0 -5Q0 -13 7 -14M0 -5Q-1 -13 -7 -14"/>
+  </g>
+  <g id="scene-table" data-prop="table" data-title="榉木矮桌" transform="translate(364 261) scale(0.481) translate(0.241 -40.75)" inkscape:groupmode="layer" inkscape:label="02 榉木矮桌">
+    <path fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" d="M-153 19L-149 97Q-139 104 -129 97L-125 19Z"/>
+    <path fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" d="M125 19L129 97Q139 104 149 97L153 19Z"/>
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" x="-170" y="10" width="340" height="31" rx="7"/>
+    <path fill="#9f603d" opacity="0.46" d="M-169 28Q0 39 166 26V38H-168Z"/>
+    <path fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" d="M-155 -19H155L179 1Q185 12 176 18Q0 25 -176 18Q-186 11 -179 1Z"/>
+    <path fill="url(#sugar)" stroke="#784c33" stroke-width="2.2" d="M-155 -19H155L179 1Q20 6 -179 1Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-160 8Q-102 12 -60 9M124 10H161"/>
+    <path fill="none" stroke="#9b553d" stroke-width="2.8" opacity="0.7" d="M-117 29Q-83 31 -69 27M37 32L105 30M-142 57L-141 76M143 47L141 90"/>
+  </g>
+  <g id="scene-paper" data-prop="paper" data-title="揉皱的纸团" transform="translate(586 261) scale(2.45) translate(-0.5 0.5)" inkscape:groupmode="layer" inkscape:label="03 揉皱的纸团">
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.6" d="M-24 -9L-13 -21L2 -19L14 -24L23 -8L21 6L25 15L8 23L-12 22L-23 14Z"/>
+    <path fill="#be925e" opacity="0.66" d="M-21 -8L-5 -1L-13 11L1 20L-19 13ZM3 -17L12 -7L-8 -9ZM4 3L21 0L14 9L10 17Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-15 -13L-10 -16M-5 9L3 1"/>
+  </g>
+  <g id="scene-heart" data-prop="heart" data-title="莓糖爱心" transform="translate(808 261) scale(2.45) translate(0.423 -1.839)" inkscape:groupmode="layer" inkscape:label="04 莓糖爱心">
+    <path fill="url(#petal)" stroke="#934740" stroke-width="4" d="M0 29C-11 22 -38 5 -31 -15Q-22 -34 0 -16Q15 -33 27 -19C42 0 14 21 0 29Z"/>
+    <path fill="#de5158" opacity="0.48" d="M-28 -1Q-10 17 13 12L0 26Q-22 12 -28 -1Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-24 -9Q-23 -19 -15 -18M10 -16L14 -18"/>
+  </g>
+  <g id="scene-deck" data-prop="deck" data-title="靠枕与帆布躺椅" transform="translate(1141 261) scale(0.355) translate(-298.232 -360.875)" inkscape:groupmode="layer" inkscape:label="05 靠枕与帆布躺椅">
+    <g data-detail="frame" inkscape:groupmode="layer" inkscape:label="远侧支腿与承重布">
+      <path d="M107 224L517 533M565 354L164 542" fill="none" stroke="#173938" stroke-width="24"/>
+      <path d="M107 224L517 533M565 354L164 542" fill="none" stroke="#a36446" stroke-width="14"/>
+      <path d="M-14 277L92 179Q110 166 127 180L341 396L570 358L614 448L366 486L265 491L-13 304Z" fill="url(#linen)" stroke="#143b39" stroke-width="5"/>
+      <path d="M0 268L23 245L283 435Q321 465 401 447L599 412L609 434L395 468Q313 486 278 456Z" fill="#e98156"/>
+      <path d="M51 219L70 201L317 403L583 377L593 397L322 430Z" fill="#d26248"/>
+      <path d="M-19 268L97 167Q105 162 115 177L-2 282Z" fill="url(#timber)" stroke="#163b3b" stroke-width="5"/>
+    </g>
+    <g data-detail="pillow" inkscape:groupmode="layer" inkscape:label="头枕与座面">
+      <path d="M-19 279Q-31 255 -10 243L24 227Q48 215 78 232L184 310Q201 321 184 351L158 374Q141 397 116 380L2 310Q-12 299 -19 279Z" fill="url(#milk)" stroke="#1a3d3e" stroke-width="5"/>
+      <path d="M-15 262Q-13 278 2 287L118 361Q140 377 155 357L182 327Q193 337 180 354L153 378Q136 390 113 376L5 311Q-15 295 -15 262Z" fill="#eca25d"/>
+      <path d="M-4 256Q25 225 47 237M-8 286L28 312M54 328L88 352" stroke="#fffef2" fill="none" stroke-width="5"/>
+      <path d="M12 255Q35 248 43 261M23 291L39 296L28 286M99 346L111 346L104 338" stroke="#bc744d" stroke-width="3" fill="none"/>
+      <path d="M-7 318Q-23 302 -7 286L19 271L200 357Q258 394 290 408C337 428 450 394 562 380L588 391L618 428Q626 463 599 471L353 505Q264 523 212 485Z" fill="url(#linen)" stroke="#123a39" stroke-width="6"/>
+      <path d="M-8 313C37 357 160 440 208 472Q264 515 345 498L593 461Q613 457 617 435Q614 458 599 470L342 508Q252 524 201 481Z" fill="#d8784f"/>
+      <path d="M15 291L230 443Q270 468 337 462L608 421M431 419L581 397" fill="none" stroke="#eb8861" stroke-width="12"/>
+      <path d="M3 305L220 462Q271 495 339 484L606 444M416 432L583 405" fill="none" stroke="#fff7d5" stroke-width="6"/>
+      <path d="M126 359Q177 391 206 432L181 421L194 444Q143 410 94 391ZM350 466Q413 404 581 423Q538 468 350 466Z" fill="#995441" opacity=".23"/>
+      <path d="M303 483Q396 459 435 457L403 462L436 469L385 470L373 475Z" fill="#c17954" opacity=".68"/>
+    </g>
+    <g data-front="rail" inkscape:groupmode="layer" inkscape:label="近侧木架与铰链">
+      <path d="M-13 320L211 489Q262 525 355 508L608 469M144 442L484 556M539 479L91 556" stroke="#123736" stroke-width="24" fill="none"/>
+      <path d="M-13 320L211 489Q262 525 355 508L608 469M144 442L484 556M539 479L91 556" stroke="#d48c54" stroke-width="14" fill="none"/>
+      <path d="M-12 316L116 411M378 500L602 465M516 480L121 547M377 516L464 546" stroke="#ffe39f" stroke-width="4" fill="none"/>
+      <path d="M379 532L447 551M14 346L62 382M470 494L539 483" stroke="#8e5739" stroke-width="3" fill="none"/>
+      <g fill="url(#hinge)" stroke="#123736" stroke-width="4">
+        <circle cx="349" cy="511" r="13"/><circle cx="531" cy="481" r="9"/><circle cx="142" cy="440" r="9"/>
+      </g>
+      <path d="M342 511L353 507M529 479H533" stroke="#fff" stroke-width="3"/>
+    </g>
+  </g>
+  <g id="scene-fan" data-prop="fan" data-title="竹柄荷叶团扇" transform="translate(1474 261) scale(0.796) translate(-0.209 60.883)" inkscape:groupmode="layer" inkscape:label="06 竹柄荷叶团扇">
+    <rect fill="url(#brass)" stroke="#643e28" stroke-width="4" x="-6" y="-68" width="12" height="97" rx="6"/>
+    <path fill="url(#sugar)" stroke="#734938" stroke-width="5" d="M0 -37C-25 -32 -63 -55 -64 -93Q-63 -156 -3 -150Q54 -157 64 -100C69 -61 28 -33 0 -37Z"/>
+    <path fill="none" stroke="#bb8166" stroke-width="2" opacity="1" d="M0 -44Q-53 -47 -56 -98Q-54 -145 -2 -142Q51 -147 56 -100Q57 -53 0 -44Z"/>
+    <path fill="#62aea0" opacity="0.72" d="M-54 -90Q-35 -130 -6 -100L-21 -95Q0 -66 -49 -78ZM27 -76Q27 -105 51 -102Q58 -82 34 -67Z"/>
+    <path fill="none" stroke="#28756d" stroke-width="2" opacity="1" d="M-36 -91Q-8 -83 1 -42M41 -93Q25 -68 5 -48M19 -100Q18 -68 5 -44"/>
+    <path fill="url(#petal)" stroke="#9b4b41" stroke-width="2" d="M16 -97Q-5 -104 1 -119L12 -113L17 -130L23 -114L34 -120Q37 -99 16 -97Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M15 -45Q43 -53 48 -68"/>
+  </g>
+  <g id="scene-speck" data-prop="speck" data-title="星芒" transform="translate(1696 261) scale(2.45) translate(0 0)" inkscape:groupmode="layer" inkscape:label="07 星芒">
+    <g transform="rotate(6)"><path fill="url(#honey)" stroke="#97622d" stroke-width="2.4" d="M0 -17Q1 -1 13 0Q2 1 0 17Q-2 1 -13 0Q-1 -2 0 -17Z"/></g>
+  </g>
+  <g id="scene-pillow" data-prop="pillow" data-title="杏色云枕" transform="translate(129.5 1021) scale(0.3653) translate(-1.725 -1.763)" inkscape:groupmode="layer" inkscape:label="20 杏色云枕">
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="5" d="M-202 8Q-225 -30 -188 -42L-163 -32Q-17 -54 164 -32L197 -39Q221 -30 203 1Q229 44 195 44L157 36Q7 56 -160 38L-199 45Q-221 34 -202 8Z"/>
+    <path fill="#d99364" opacity="0.38" d="M-202 5Q-148 26 -18 17Q95 3 202 3L200 23Q162 26 144 22Q11 46 -175 22L-203 34Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="6" opacity="0.85" d="M-182 -21Q-80 -37 42 -27"/>
+    <path fill="none" stroke="#ae6e58" stroke-width="3" opacity="1" d="M-197 -29L-170 -14M194 35L173 19M-181 22L-200 31"/>
+  </g>
+  <g id="scene-quilt" data-prop="quilt" data-title="星月绗缝被" transform="translate(327 1021) scale(0.3484) translate(0.5 3.917)" inkscape:groupmode="layer" inkscape:label="21 星月绗缝被">
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="4.6" d="M-224 -1Q-207 -54 -119 -49Q-10 -27 119 -48Q191 -60 219 -16L223 28Q219 44 195 40Q148 50 108 39Q52 53 6 43Q-34 52 -86 41Q-131 53 -180 41Q-224 52 -224 29Z"/>
+    <path fill="#383f6a" opacity="0.45" d="M-215 22Q-174 34 -168 18Q-110 36 -86 19Q-46 36 6 21Q90 35 112 23Q164 33 215 17L214 32Q181 35 159 40L98 33L7 41L-85 33L-153 42L-214 37Z"/>
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4" d="M-221 -20Q-206 -52 -122 -55Q-47 -35 108 -53Q205 -62 220 -15L210 -3Q146 -22 87 -13Q-4 -1 -105 -15Q-151 -28 -212 -4Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-202 -27Q-151 -45 -125 -41Q-12 -20 98 -37"/>
+    <g transform="translate(-176 11) scale(0.58)"><path fill="url(#honey)" stroke="#74432c" stroke-width="2" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <g transform="translate(-112 8)"><path fill="#fff2b1" opacity="1" d="M-1 -13Q-9 14 14 5C6 23 -23 9 -11 -8Q-7 -13 -1 -13Z"/></g>
+    <g transform="translate(-58 11) scale(0.58)"><path fill="url(#honey)" stroke="#74432c" stroke-width="2" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <g transform="translate(0 8)"><path fill="#fff2b1" opacity="1" d="M-1 -13Q-9 14 14 5C6 23 -23 9 -11 -8Q-7 -13 -1 -13Z"/></g>
+    <g transform="translate(62 11) scale(0.58)"><path fill="url(#honey)" stroke="#74432c" stroke-width="2" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <g transform="translate(124 8)"><path fill="#fff2b1" opacity="1" d="M-1 -13Q-9 14 14 5C6 23 -23 9 -11 -8Q-7 -13 -1 -13Z"/></g>
+    <g transform="translate(180 11) scale(0.58)"><path fill="url(#honey)" stroke="#74432c" stroke-width="2" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+  </g>
+  <g id="scene-sleepy" data-prop="sleepy" data-title="呼吸符号" transform="translate(524.5 1021) scale(2.1778) translate(0 0)" inkscape:groupmode="layer" inkscape:label="22 呼吸符号">
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="3" d="M-24 -23L24 -26L25 -15L-6 11L21 9L22 23L-24 26L-25 14L5 -13L-23 -10Z"/>
+  </g>
+  <g id="scene-door" data-prop="door" data-title="卫生间标识" transform="translate(721.5 1021) scale(1.1316) translate(0 -1)" inkscape:groupmode="layer" inkscape:label="23 卫生间标识">
+    <g transform="translate(0 -80)">
+    <rect fill="url(#surf)" stroke="#604839" stroke-width="4" x="-66" y="44" width="132" height="74" rx="26"/>
+    <path fill="none" stroke="#fff4b8" stroke-width="2" opacity="0.62" d="M-52 104H49"/>
+    <g transform="translate(-27 80)"><ellipse fill="#fff9db" cx="0" cy="-14" rx="9" ry="9"/><path fill="none" stroke="#fff9db" stroke-width="7" opacity="1" d="M-8 18V-1H8V18M0 -2V11"/></g>
+    <path fill="none" stroke="#fff9db" stroke-width="3" opacity="1" d="M0 58V100"/>
+    <g transform="translate(27 80)"><ellipse fill="#fff9db" cx="0" cy="-14" rx="9" ry="9"/><path fill="#fff9db" opacity="1" d="M-4 -2H4L14 14H4V20H-4V14H-14Z"/></g>
+    </g>
+  </g>
+  <g id="scene-commode" data-prop="commode" data-title="马桶、水箱与座圈" transform="translate(919 1021) scale(0.4231) translate(19 154.4)" inkscape:groupmode="layer" inkscape:label="24 马桶、水箱与座圈">
+    <g data-detail="tank" inkscape:groupmode="layer" inkscape:label="水箱与冲水钮">
+      <path fill="url(#china)" stroke="#183b3b" stroke-width="5" d="M-194 -254L-82 -259L-72 -119Q-105 -99 -181 -124Z"/>
+      <path fill="#87adac" opacity=".58" d="M-189 -236L-169 -229L-164 -145L-178 -135Z"/>
+      <rect x="-201" y="-271" width="127" height="24" rx="9" fill="url(#china)" stroke="#183b3b" stroke-width="5"/>
+      <rect x="-174" y="-281" width="41" height="11" rx="5" fill="url(#hinge)" stroke="#183b3b" stroke-width="4"/>
+      <path d="M-197 -259H-141M-156 -229L-151 -187" fill="none" stroke="#fffff7" stroke-width="5"/>
+      <path d="M-88 -134L-129 -277Q-135 -300 -116 -305Q-102 -309 -97 -293L-50 -145Z" fill="url(#water)" stroke="#183b3b" stroke-width="5"/>
+      <path d="M-114 -285L-92 -211" stroke="#f6ffef" stroke-width="5"/>
+    </g>
+    <g data-detail="pedestal" inkscape:groupmode="layer" inkscape:label="瓷盆与落地底座">
+      <path d="M-168 -134Q-146 -61 -144 -28L-152 -13Q-155 -3 -140 -3H54Q69 -4 63 -17L54 -37Q129 -43 153 -120Z" fill="url(#china)" stroke="#183b3b" stroke-width="5"/>
+      <path d="M-157 -96Q-91 -35 27 -29L39 -16L-111 -19Q-126 -16 -128 -35L-137 -61L-145 -51Z" fill="#729c9d" opacity=".46"/>
+      <path d="M-129 -121Q-117 -46 28 -48Q140 -42 154 -118Z" fill="url(#china)" stroke="#183b3b" stroke-width="5"/>
+      <path d="M-118 -110Q-6 -74 130 -102Q101 -78 71 -79L83 -87L28 -80Z" fill="#85a8a2" opacity=".51"/>
+      <path d="M-131 -11H-42M72 -64Q112 -66 126 -86" fill="none" stroke="#fffef3" stroke-width="6"/>
+      <ellipse cx="14" cy="-133" rx="149" ry="24" fill="url(#foamBlue)" stroke="#153e3c" stroke-width="5"/>
+      <ellipse cx="14" cy="-132" rx="112" ry="15" fill="#598681"/>
+    </g>
+    <g data-front="rim" inkscape:groupmode="layer" inkscape:label="承重座圈前沿">
+      <path d="M-133 -132C-117 -109 112 -104 163 -135L161 -118C119 -88 -103 -85 -131 -114Z" fill="url(#water)" stroke="#183b3b" stroke-width="5"/>
+      <path d="M-117 -122C-70 -105 94 -103 145 -123M-66 -104H-14" stroke="#f9ffee" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+  <g id="scene-paperStand" data-prop="paperStand" data-title="纸卷立架" transform="translate(1116.5 1021) scale(0.5733) translate(5.5 108.5)" inkscape:groupmode="layer" inkscape:label="25 纸卷立架">
+    <ellipse cy="-6" rx="56" ry="9" fill="#2a634f" opacity=".15"/>
+    <path d="M-43 -18Q-15 -33 24 -23Q53 -17 42 -6Q12 3 -42 -5Z" fill="url(#hinge)" stroke="#183b3b" stroke-width="5"/>
+    <path d="M8 -14L9 -185Q8 -203 -10 -203H-57V-217H-3Q25 -215 24 -189L23 -13Q14 -8 8 -14Z" fill="url(#wrap)" stroke="#183b3b" stroke-width="5"/>
+    <path d="M16 -182V-39M-32 -13H-8" stroke="#fff3bc" stroke-width="4"/>
+    <circle cx="-57" cy="-210" r="10" fill="url(#hinge)" stroke="#183b3b" stroke-width="4"/>
+  </g>
+  <g id="scene-roll" data-prop="roll" data-title="卷纸与挂架" transform="translate(1313.5 1021) scale(1.8987) translate(0.872 -1)" inkscape:groupmode="layer" inkscape:label="26 卷纸与挂架">
+    <rect fill="url(#tin)" stroke="#183b3b" stroke-width="4.6" x="-8" y="-25" width="44" height="51" rx="6"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.7" d="M-18 -24H16C47 -21 44 25 17 27H-18Z"/>
+    <ellipse fill="url(#sugar)" stroke="#183b3b" stroke-width="3.8" cx="-20" cy="1" rx="20" ry="25"/>
+    <ellipse fill="url(#peachwood)" stroke="#6c4b35" stroke-width="3" cx="-21" cy="2" rx="7" ry="10"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-9 -17L17 -16"/>
+    <path fill="none" stroke="#ccaa85" stroke-width="2" opacity="1" d="M-4 18H27"/>
+  </g>
+  <g id="scene-tissue" data-prop="tissue" data-title="纸巾" transform="translate(1511 1021) scale(1.7582) translate(0.333 -35.5)" inkscape:groupmode="layer" inkscape:label="27 纸巾">
+    <path fill="url(#sugar)" stroke="#5b7778" stroke-width="3.3" d="M-16 0Q-12 26 -18 65L-8 70L-1 63L12 71Q20 28 16 0"/>
+    <path fill="none" stroke="#c2aa8b" stroke-width="2" opacity="1" d="M-10 29H-6M-2 29H2M6 29H10"/>
+  </g>
+  <g id="scene-curtain" data-prop="curtain" data-title="浴帘与挂环" transform="translate(1708.5 1021) scale(0.2071) translate(-155 -292.5)" inkscape:groupmode="layer" inkscape:label="28 浴帘与挂环">
+    <path fill="url(#linen)" stroke="#183b3b" stroke-width="6" d="M1 14Q46 2 78 15Q117 4 155 15Q185 5 224 15Q260 4 298 14L309 580Q286 608 231 591Q197 609 156 594Q115 609 81 592Q54 606 1 584Z"/>
+    <path fill="#568f99" opacity=".43" d="M75 22Q56 348 61 580L81 593Q75 281 83 45ZM151 19Q127 267 133 602L156 593Q148 522 158 26ZM223 16Q198 484 211 595L231 591L232 132Z"/>
+    <path d="M14 59Q147 73 285 59M21 544Q164 564 284 547" fill="none" stroke="#fff3cb" stroke-width="13"/>
+    <path d="M20 75Q133 88 289 77M23 526Q161 548 288 532" fill="none" stroke="#e28254" stroke-width="7"/>
+    <path fill="none" stroke="#fff6ce" stroke-opacity=".84" stroke-width="6" d="M36 138Q25 367 34 418M105 90Q92 302 101 341M188 416L184 516M270 132L278 471"/>
+    <path fill="none" stroke="#27505b" stroke-width="4" d="M77 18Q69 100 71 211M154 26L146 195M224 19L219 229M81 589L79 457M156 591L150 463M232 590L230 420"/>
+    <g stroke="#193a3b" stroke-width="6" fill="none">
+      <path d="M21 27V-6Q33 -28 45 -6V23M97 27V-6Q109 -28 121 -6V23M171 24V-6Q183 -28 195 -6V24M249 24V-6Q261 -28 273 -6V24"/>
+      <path stroke="#f7cb72" stroke-width="3" d="M21 27V-6Q33 -28 45 -6V23M97 27V-6Q109 -28 121 -6V23M171 24V-6Q183 -28 195 -6V24M249 24V-6Q261 -28 273 -6V24"/>
+    </g>
+  </g>
+  <g id="scene-bagCoral" data-prop="bagCoral" data-title="装面包的购物袋" transform="translate(208.5 492) scale(0.886) translate(0.5 -61.566)" inkscape:groupmode="layer" inkscape:label="08 装面包的购物袋">
+    <path fill="none" stroke="#383333" stroke-width="9" opacity="1" d="M-39 54Q-8 -42 34 49"/>
+    <path fill="none" stroke="#ffd598" stroke-width="4" opacity="1" d="M-39 54Q-8 -42 34 49"/>
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" d="M-43 43L49 38L63 125L46 140H-57L-56 54Z"/>
+    <g transform="translate(16 25) rotate(29)"><rect fill="url(#peachwood)" stroke="#74482d" stroke-width="4" x="-16" y="-39" width="32" height="75" rx="15"/><path fill="none" stroke="#fff3c3" stroke-width="5" opacity="1" d="M-10 -19L2 -27M-12 -4L5 -13M-13 12L3 4"/></g>
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.8" d="M-55 48L38 43L44 140L-64 137Z"/>
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="3.8" d="M38 43L49 38L63 125L44 140Z"/>
+    <path fill="none" stroke="#513932" stroke-width="6" opacity="1" d="M-31 56Q-29 -23 18 11Q29 20 24 53"/>
+    <path fill="none" stroke="#ffe2a7" stroke-width="2.5" opacity="1" d="M-31 56Q-29 -23 18 11Q29 20 24 53"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-45 56L-49 124M-37 130H-4"/>
+    <g transform="translate(-7 98) scale(0.95)"><path fill="#fff0c8" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+    <path fill="none" stroke="#164450" stroke-width="3" opacity="0.22" d="M-56 123H37"/>
+  </g>
+  <g id="scene-bagMint" data-prop="bagMint" data-title="装水果的购物袋" transform="translate(563.5 492) scale(0.992) translate(0.5 -70.385)" inkscape:groupmode="layer" inkscape:label="09 装水果的购物袋">
+    <path fill="none" stroke="#383333" stroke-width="9" opacity="1" d="M-39 54Q-8 -42 34 49"/>
+    <path fill="none" stroke="#ffd598" stroke-width="4" opacity="1" d="M-39 54Q-8 -42 34 49"/>
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" d="M-43 43L49 38L63 125L46 140H-57L-56 54Z"/>
+    <g transform="translate(23 35)"><path fill="url(#fern)" stroke="#183b3b" stroke-width="3" d="M-8 3C-16 -18 9 -14 6 4Q30 -11 25 8Z"/><ellipse fill="url(#berry)" stroke="#183b3b" stroke-width="3" cx="-21" cy="3" rx="21" ry="19"/></g>
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4.8" d="M-55 48L38 43L44 140L-64 137Z"/>
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="3.8" d="M38 43L49 38L63 125L44 140Z"/>
+    <path fill="none" stroke="#513932" stroke-width="6" opacity="1" d="M-31 56Q-29 -23 18 11Q29 20 24 53"/>
+    <path fill="none" stroke="#ffe2a7" stroke-width="2.5" opacity="1" d="M-31 56Q-29 -23 18 11Q29 20 24 53"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-45 56L-49 124M-37 130H-4"/>
+    <g transform="translate(-7 98) scale(0.95)"><path fill="#fff0c8" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+    <path fill="none" stroke="#164450" stroke-width="3" opacity="0.22" d="M-56 123H37"/>
+  </g>
+  <g id="scene-tub" data-prop="tub" data-title="泡澡木桶" transform="translate(228.5 1714) scale(0.5529) translate(0.5 117.392)" inkscape:groupmode="layer" inkscape:label="45 泡澡木桶">
+    <path fill="url(#timber)" stroke="#183b3b" stroke-width="6" d="M-196 -175Q-191 -234 0 -232Q193 -233 197 -175L155 -52H-132Z"/>
+    <ellipse cx="1" cy="-174" rx="188" ry="48" fill="url(#water)" stroke="#775541" stroke-width="5"/>
+    <g data-front="staves">
+      <path fill="url(#timber)" stroke="#183b3b" stroke-width="6" d="M-197 -180Q-200 -124 -1 -127Q190 -123 197 -180L176 -29Q171 0 -2 -3Q-172 -3 -177 -31Z"/>
+      <path d="M-163 -146L-147 -17M-111 -134L-99 -9M-54 -127L-51 -4M6 -124V-4M66 -126L62 -6M122 -136L110 -11M166 -149L151 -16" stroke="#8f4e32" stroke-width="3.4" fill="none"/>
+      <path d="M-156 -128L-143 -51M-104 -99L-100 -49M-49 -83L-47 -35M11 -116L12 -49M70 -117L66 -54M134 -112L120 -55" stroke="#ffdb92" stroke-width="4.5" fill="none"/>
+      <path d="M-191 -142Q-179 -101 -2 -101Q176 -100 190 -142L188 -121Q172 -81 -1 -81Q-174 -80 -188 -121ZM-182 -74Q-167 -44 0 -43Q166 -43 182 -74L179 -54Q160 -25 0 -25Q-155 -24 -180 -54Z" fill="url(#hinge)" stroke="#193b3a" stroke-width="4"/>
+      <path d="M-182 -133Q-136 -103 -43 -106M39 -32L59 -34" fill="none" stroke="#f9fbce" stroke-width="3.4"/>
+      <path d="M-198 -177C-187 -133 172 -126 197 -177" fill="none" stroke="#ffe1a0" stroke-width="7"/>
+      <g transform="translate(104 -69) rotate(-6)">
+        <circle r="35" fill="url(#linen)" stroke="#183b3b" stroke-width="4"/>
+        <path d="M-19 9C-21 23 22 23 20 9M-13 2Q-20 -3 -13 -8Q-8 -11 -13 -16M0 0Q-6 -4 0 -12Q6 -17 0 -21M13 2Q7 -3 13 -9Q17 -11 13 -16" fill="none" stroke="#e5694e" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+  <g id="scene-foam" data-prop="foam" data-title="泡沫与水花" transform="translate(524.5 1714) scale(0.3973) translate(-2.043 13.487)" inkscape:groupmode="layer" inkscape:label="46 泡沫与水花">
+    <path fill="url(#foamBlue)" stroke="#548e8f" stroke-width="3" d="M-190 -14C-196 -31 -174 -41 -161 -32Q-134 -72 -106 -43Q-75 -57 -65 -29Q-48 -39 -34 -26C-12 -55 12 -43 14 -28Q41 -51 63 -28Q82 -43 101 -36Q112 -62 135 -54Q163 -57 169 -32Q204 -33 193 1Q206 22 177 31Q174 60 144 49Q121 57 113 34Q79 42 65 25Q49 47 20 32Q-5 54 -27 28Q-52 42 -69 27Q-93 47 -125 30C-130 58 -167 48 -165 22Q-202 21 -190 -14Z"/>
+    <path d="M-165 -27Q-131 -60 -119 -30M-94 2Q-86 -15 -70 -7M111 -30Q132 -55 153 -28M2 12Q9 -14 26 2M64 -1Q90 -27 108 -4M154 7Q167 -9 177 0" stroke="#ffffed" stroke-width="6" fill="none"/>
+    <path d="M-157 16Q-153 39 -133 26M-126 -15Q-120 4 -104 -1M-54 5Q-37 10 -35 4M86 17Q99 34 112 20M132 26Q142 44 155 29" fill="none" stroke="#79babc" stroke-width="4"/>
+    <g fill="#eefef6" stroke="#67a9b0" stroke-width="3">
+      <circle cx="-103" cy="-60" r="13"/><circle cx="151" cy="-70" r="9"/><circle cx="56" cy="-50" r="7"/><circle cx="-166" cy="38" r="9"/>
+    </g>
+  </g>
+  <g id="scene-bubble" data-prop="bubble" data-title="泡泡" transform="translate(721.5 1714) scale(1.6969) translate(0 0)" inkscape:groupmode="layer" inkscape:label="47 泡泡">
+    <ellipse fill="url(#soap)" stroke="#4c99a7" stroke-width="3" cx="0" cy="0" rx="36" ry="36"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="5" opacity="0.85" d="M-28 -8Q-23 -24 -7 -28"/>
+    <path fill="none" stroke="#ffa697" stroke-width="4" opacity="0.86" d="M5 31Q21 26 26 16"/>
+    <g transform="translate(24 -21) scale(0.92)"><path fill="#fff7cb" opacity="1" d="M0 -14Q2 -2 12 0Q2 1 0 14Q-2 1 -12 0Q-2 -2 0 -14Z"/></g>
+    <ellipse fill="#fffee9" cx="-11" cy="-11" rx="4" ry="5"/>
+  </g>
+  <g id="scene-steam" data-prop="steam" data-title="热气" transform="translate(919 1714) scale(2.1422) translate(0.533 25)" inkscape:groupmode="layer" inkscape:label="48 热气">
+    <path fill="none" stroke="#327b75" stroke-width="9" opacity="0.42" d="M0 1C18 -19 -20 -25 2 -51"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="5" opacity="0.9" d="M-1 1C17 -19 -21 -25 1 -51"/>
+  </g>
+  <g id="scene-cup" data-prop="cup" data-title="柠檬水杯" transform="translate(919 492) scale(1.148) translate(0 0)" inkscape:groupmode="layer" inkscape:label="10 柠檬水杯">
+    <path fill="url(#glass)" stroke="#183b3b" stroke-width="4" d="M-45 -52L-36 46Q-34 62 1 62Q31 62 36 49L46 -52Z"/>
+    <path fill="url(#surf)" stroke="#479ba4" stroke-width="1.4" d="M-39 -15Q-10 -21 39 -14L33 45Q0 59 -32 47Z"/>
+    <ellipse fill="#afeddf" stroke="#fbffeb" stroke-width="1.2" cx="-4" cy="-14" rx="38" ry="8"/>
+    <g transform="translate(10 13) rotate(-15)"><ellipse fill="url(#honey)" stroke="#ad6f2f" stroke-width="2.2" cx="0" cy="0" rx="19" ry="19"/><g transform="rotate(0)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g><g transform="rotate(60)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g><g transform="rotate(120)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g><g transform="rotate(180)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g><g transform="rotate(240)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g><g transform="rotate(300)"><path fill="none" stroke="#fff7c7" stroke-width="2" opacity="1" d="M0 0V-15"/></g></g>
+    <ellipse fill="url(#sugar)" stroke="#183b3b" stroke-width="4" cx="0" cy="-50" rx="47" ry="12"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-33 -31L-27 26M-22 42L-15 46M34 -28L32 -18"/>
+  </g>
+  <g id="scene-straw" data-prop="straw" data-title="弯吸管" transform="translate(1274.5 492) scale(1.4) translate(6.5 20.5)" inkscape:groupmode="layer" inkscape:label="11 弯吸管">
+    <path fill="none" stroke="#183b3b" stroke-width="12" opacity="1" d="M0 26V-53L-13 -67"/>
+    <path fill="none" stroke="#ff9769" stroke-width="6" opacity="1" d="M0 26V-53L-13 -67"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="1.7" opacity="0.85" d="M-2 -32V-47"/>
+  </g>
+  <g id="scene-ice" data-prop="ice" data-title="冰块" transform="translate(1629.5 492) scale(2.45) translate(0.23 -1.509)" inkscape:groupmode="layer" inkscape:label="12 冰块">
+    <g transform="rotate(-18)"><rect fill="url(#glass)" stroke="#e7ffff" stroke-width="2" x="-20" y="-12" width="21" height="21" rx="5"/><path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-14 -8H-7"/></g>
+    <g transform="translate(10 0) rotate(22)"><rect fill="url(#tin)" stroke="#ebffff" stroke-width="1.5" x="-8" y="-8" width="18" height="18" rx="4"/></g>
+  </g>
+  <g id="scene-dining" data-prop="dining" data-title="高腿餐桌与餐垫" transform="translate(142 723) scale(0.376) translate(-0.095 -51)" inkscape:groupmode="layer" inkscape:label="13 高腿餐桌与餐垫">
+    <ellipse cy="155" rx="217" ry="8" fill="#234d43" opacity=".14"/>
+    <g stroke="#10393a" stroke-width="5" fill="url(#timber)">
+      <path d="M-176 -25H-151L-156 130L-176 131ZM176 -25H151L156 130L176 131Z"/>
+      <path d="M-201 9H-173L-186 154Q-196 159 -208 153ZM201 9H173L186 154Q196 159 208 153Z"/>
+      <path d="M-233 0L-226 24Q-225 32 -202 33L199 33Q225 33 230 24L233 0Z"/>
+      <path d="M-229 -6L-192 -54Q-185 -61 -154 -61H166Q189 -61 197 -49L231 -5Q240 15 212 18H-208Q-243 17 -229 -6Z" fill="url(#wrap)"/>
+    </g>
+    <path d="M-186 -42L-213 -6Q-217 4 -177 4M204 7L213 4M-182 25H-116M126 25H195M185 52L191 129M-194 46L-198 113M-199 126L-200 143" stroke="#ffe2a1" stroke-width="4" fill="none"/>
+    <path d="M-112 -48H80L100 5H-138Z" fill="#85bfab" stroke="#376c60" stroke-width="3"/>
+    <path d="M-118 -37H83M-125 -7H91M-132 -1H95" stroke="#fff7da" stroke-width="3" stroke-dasharray="6 6"/>
+    <g data-detail="side-dish" transform="translate(156 -23)">
+      <path d="M-43 -4Q-38 18 -4 17Q34 18 43 -4Z" fill="url(#china)" stroke="#163938" stroke-width="4"/>
+      <ellipse cy="-4" rx="43" ry="9" fill="#ffefcc" stroke="#163938" stroke-width="4"/>
+      <path d="M-27 -8Q-33 -19 -18 -18Q-13 -28 -4 -17L5 -7Q18 -18 26 -10Q22 2 -1 0Q-19 1 -27 -8Z" stroke="#526035" stroke-width="3" fill="#9ec55c"/>
+      <circle r="10" cx="12" cy="-14" fill="#f87651" stroke="#8a4131" stroke-width="3"/>
+      <path d="M9 -18L13 -19" stroke="#ffefb2" stroke-width="3"/>
+    </g>
+  </g>
+  <g id="scene-diningChair" data-prop="diningChair" data-title="餐椅" transform="translate(364 723) scale(0.473) translate(0 155.75)" inkscape:groupmode="layer" inkscape:label="14 餐椅">
+    <g stroke="#183b3b" stroke-width="6" fill="url(#timber)">
+      <path d="M-141 -273Q-150 -290 -129 -298Q1 -318 129 -298Q150 -290 141 -273L132 -100H110L116 -258Q0 -269 -116 -258L-110 -100H-132Z"/>
+      <path d="M-121 -237Q0 -260 121 -237V-185Q0 -203 -121 -185Z"/>
+      <path d="M-122 -102H-94L-104 -6Q-118 -1 -132 -6ZM122 -102H94L104 -6Q118 -1 132 -6Z"/>
+      <path d="M-138 -115H138L127 -82H-127Z"/>
+      <path d="M-137 -112Q-140 -135 -96 -138H99Q133 -136 137 -112Q137 -95 0 -94T-137 -112Z" fill="url(#cushion)"/>
+    </g>
+    <path d="M-124 -282L-120 -260M126 -276L121 -227M-100 -127H-20" fill="none" stroke="#ffe9ac" stroke-width="5"/>
+  </g>
+  <g id="scene-bowl" data-prop="bowl" data-title="青花鱼纹饭碗" transform="translate(586 723) scale(0.959) translate(0 -5.769)" inkscape:groupmode="layer" inkscape:label="15 青花鱼纹饭碗">
+    <rect fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" x="-39" y="48" width="78" height="21" rx="7"/>
+    <ellipse fill="url(#sugar)" stroke="#183b3b" stroke-width="4" cx="0" cy="-15" rx="90" ry="22"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3" d="M-80 -20Q-81 -36 -65 -37Q-64 -48 -45 -45Q-31 -63 -14 -55Q7 -61 20 -52Q42 -53 49 -45Q70 -45 72 -33Q84 -31 82 -12L-66 -6Z"/>
+    <g transform="translate(-53 -27) rotate(0)"><rect fill="url(#berry)" stroke="#855534" stroke-width="1.5" x="-7" y="-5" width="17" height="9" rx="3"/></g>
+    <g transform="translate(-23 -36) rotate(33)"><rect fill="url(#fern)" stroke="#855534" stroke-width="1.5" x="-7" y="-5" width="17" height="9" rx="3"/></g>
+    <g transform="translate(1 -45) rotate(66)"><rect fill="url(#berry)" stroke="#855534" stroke-width="1.5" x="-7" y="-5" width="17" height="9" rx="3"/></g>
+    <g transform="translate(36 -27) rotate(99)"><rect fill="url(#fern)" stroke="#855534" stroke-width="1.5" x="-7" y="-5" width="17" height="9" rx="3"/></g>
+    <g transform="translate(61 -36) rotate(132)"><rect fill="url(#berry)" stroke="#855534" stroke-width="1.5" x="-7" y="-5" width="17" height="9" rx="3"/></g>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="4.6" d="M-89 -14Q-76 60 0 60Q74 60 89 -14Q12 9 -89 -14Z"/>
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="2.5" d="M-88 -14Q0 10 88 -14L84 -2Q2 23 -84 -2Z"/>
+    <path fill="url(#ocean)" stroke="#375673" stroke-width="1.8" d="M-28 33Q-10 11 17 27L29 19L27 42L16 34Q-8 51 -28 33Z"/>
+    <ellipse fill="#fff6d8" cx="-13" cy="30" rx="3" ry="3"/>
+    <path fill="none" stroke="#476a89" stroke-width="3" opacity="1" d="M-58 41Q-4 67 55 42"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-69 5L-61 18"/>
+  </g>
+  <g id="scene-chop" data-prop="chop" data-title="木筷" transform="translate(808 723) scale(1.103) translate(34.5 4)" inkscape:groupmode="layer" inkscape:label="16 木筷">
+    <path fill="url(#peachwood)" stroke="#63372b" stroke-width="3" d="M-111 -23L38 7L36 15L-113 -18Z"/>
+    <path fill="url(#peachwood)" stroke="#63372b" stroke-width="3" d="M-111 -19L43 -21L44 -13L-111 -15Z"/>
+    <path fill="none" stroke="#e25331" stroke-width="3.5" opacity="1" d="M23 7L22 10M29 8L28 11M23 -20V-15M29 -20V-15"/>
+  </g>
+  <g id="scene-bite" data-prop="bite" data-title="米饭团" transform="translate(1030 723) scale(2.45) translate(0.375 0.4)" inkscape:groupmode="layer" inkscape:label="17 米饭团">
+    <path fill="url(#sugar)" stroke="#925331" stroke-width="3" d="M-22 1Q-20 -10 -12 -9Q-9 -19 3 -16Q8 -20 15 -9Q25 -8 19 3Q21 14 10 13Q4 20 -9 12Q-20 12 -22 1Z"/>
+    <path fill="none" stroke="#d3a472" stroke-width="3" opacity="1" d="M-11 -2L-7 3M8 6L14 3"/>
+  </g>
+  <g id="scene-hob" data-prop="hob" data-title="灶台与炉架" transform="translate(142 1252) scale(0.383) translate(0.365 -19)" inkscape:groupmode="layer" inkscape:label="29 灶台与炉架">
+    <ellipse cy="103" rx="219" ry="9" fill="#244b41" opacity=".15"/>
+    <g stroke="#133b39" stroke-width="5">
+      <path fill="url(#timber)" d="M-204 37H207V100Q207 106 197 106H-194Q-204 105 -204 98Z"/>
+      <rect x="-192" y="44" width="180" height="50" rx="6" fill="#abd1b5"/>
+      <rect x="12" y="44" width="182" height="50" rx="6" fill="#abd1b5"/>
+      <path d="M-69 71H-42M42 71H69" stroke="#f7eeae" stroke-width="8"/>
+      <path fill="url(#hinge)" d="M-225 10H224L222 43Q220 54 201 54H-201Q-225 53 -225 42Z"/>
+      <path fill="url(#china)" d="M-223 8L-197 -41Q-192 -47 -175 -47H172Q189 -47 196 -40L223 9Q232 20 208 22H-207Q-234 21 -223 8Z"/>
+      <ellipse cy="-7" rx="96" ry="21" fill="#385452"/>
+      <ellipse cy="-7" rx="76" ry="15" fill="#7d9190"/>
+      <path d="M-87 -10L-52 -6M52 -6L87 -10M-76 3L-52 -2M51 -1L77 4" fill="none" stroke-width="10"/>
+      <circle cx="-90" cy="37" r="11" fill="url(#wrap)" stroke-width="4"/>
+      <circle cx="94" cy="37" r="11" fill="url(#wrap)" stroke-width="4"/>
+    </g>
+    <path d="M-90 33L-88 39M97 33L94 39M-31 36H31" stroke="#28544f" stroke-width="4"/>
+    <path d="M-178 39H-135M144 39H185M-189 -32L-205 1M94 87H138" stroke="#fffedf" fill="none" stroke-width="4"/>
+    <g transform="translate(157 -24)" stroke="#1c403c" stroke-width="4">
+      <path fill="url(#linen)" d="M-17 -42H16L22 -8Q21 4 1 4Q-24 4 -22 -7Z"/>
+      <rect x="-18" y="-50" width="36" height="13" rx="5" fill="url(#cushion)"/>
+      <path d="M-13 -17L16 -20L13 -5H-13Z" fill="#db8761" stroke="none"/>
+    </g>
+    <g transform="translate(-166 14)" stroke="#183b3b" stroke-width="4">
+      <path fill="url(#linen)" d="M0 0L7 -13Q10 -18 22 -18H53Q66 -18 62 -5L56 65Q28 83 -5 64Z"/>
+      <path fill="none" d="M2 42Q26 54 55 44M2 54Q26 65 53 55" stroke="#e47857" stroke-width="6"/>
+      <path d="M8 -1L7 32M16 -3L14 17" stroke="#fffcec"/>
+    </g>
+  </g>
+  <g id="scene-toque" data-prop="toque" data-title="蓬松厨师帽" transform="translate(364 1252) scale(0.882) translate(1.141 48.245)" inkscape:groupmode="layer" inkscape:label="30 蓬松厨师帽">
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="5" d="M-73 -23C-121 -43 -96 -102 -51 -88C-27 -129 32 -116 45 -92C97 -104 117 -37 71 -23L66 5H-69Z"/>
+    <path fill="#c78957" opacity="0.28" d="M-93 -58Q-89 -32 -58 -42L-53 -67L-41 -39Q-5 -24 36 -41L45 -67L43 -40Q76 -28 96 -63L88 -32L63 -16L-65 -18Z"/>
+    <path fill="none" stroke="#ad865e" stroke-width="3" opacity="1" d="M-54 -34Q-45 -52 -58 -67M-19 -34L-25 -52M45 -31Q39 -53 56 -67"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-73 -75Q-65 -81 -58 -79M-37 -92Q-7 -110 15 -97"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="4" d="M-74 -29Q0 -39 74 -29L71 18Q0 4 -71 18Z"/>
+    <path fill="none" stroke="#d99152" stroke-width="3" opacity="1" d="M-62 8Q-6 -5 62 8"/>
+    <g transform="translate(0 -9) scale(0.52)"><path fill="#c97d43" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+  </g>
+  <g id="scene-pan" data-prop="pan" data-title="平底锅" transform="translate(586 1252) scale(0.592) translate(-94.937 -20.5)" inkscape:groupmode="layer" inkscape:label="31 平底锅">
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="4" d="M-42 -9L92 5L86 21L-46 11Q-60 -5 -42 -9Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.7" opacity="0.85" d="M-40 -2L32 5"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="3" x="44" y="2" width="51" height="19" rx="5"/>
+    <ellipse fill="url(#ink)" stroke="#183b3b" stroke-width="4.8" cx="153" cy="4" rx="89" ry="24"/>
+    <ellipse fill="#2b4242" stroke="#738b82" stroke-width="2" cx="154" cy="4" rx="73" ry="14"/>
+    <g data-front="lip" data-title="锅身与近侧锅沿" inkscape:groupmode="layer" inkscape:label="锅身与近侧锅沿">
+      <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" d="M64 4C65 49 91 61 155 61Q240 59 242 4C242 17 202 28 153 28S64 17 64 4Z"/>
+      <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M84 30Q99 47 125 47M202 43L215 37"/>
+    </g>
+  </g>
+  <g id="scene-spatula" data-prop="spatula" data-title="木柄锅铲" transform="translate(808 1252) scale(0.978) translate(-52.5 0)" inkscape:groupmode="layer" inkscape:label="32 木柄锅铲">
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="4" x="-36" y="-9" width="144" height="18" rx="9"/>
+    <path fill="url(#tin)" stroke="#183b3b" stroke-width="4" d="M80 -9Q118 -42 141 -23L141 23Q118 42 80 9Z"/>
+    <path fill="none" stroke="#476572" stroke-width="4" opacity="1" d="M106 -9L132 -13M104 0L132 0M106 9L132 13"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-28 -4L47 -4"/>
+  </g>
+  <g id="scene-egg" data-prop="egg" data-title="太阳煎蛋" transform="translate(1030 1252) scale(1.448) translate(-0.946 0.801)" inkscape:groupmode="layer" inkscape:label="33 太阳煎蛋">
+    <path fill="url(#sugar)" stroke="#984e2f" stroke-width="4" d="M-55 1Q-66 -20 -39 -24Q-21 -46 3 -34Q34 -35 37 -21Q67 -17 58 4Q61 23 31 27Q13 44 -17 31Q-54 32 -55 1Z"/>
+    <ellipse fill="url(#marble)" stroke="#cb6b26" stroke-width="2" cx="0" cy="-2" rx="25" ry="21"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-15 -7Q-12 -14 -3 -14"/>
+    <path fill="none" stroke="#74a558" stroke-width="3" opacity="1" d="M-38 7L-34 6M29 -16L34 -15M29 18L33 12"/>
+  </g>
+  <g id="scene-broom" data-prop="broom" data-title="扫帚木杆" transform="translate(1252 1252) scale(0.629) translate(0 103)" inkscape:groupmode="layer" inkscape:label="34 扫帚木杆">
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="3.8" x="-8" y="-218" width="16" height="230" rx="8"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="3.6" x="-10" y="-215" width="20" height="47" rx="8"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.6" opacity="0.85" d="M-4 -207V-184M-4 -150V-32"/>
+  </g>
+  <g id="scene-brushHead" data-prop="brushHead" data-title="软鬃扫帚头" transform="translate(1474 1252) scale(1.451) translate(6 -25.571)" inkscape:groupmode="layer" inkscape:label="35 软鬃扫帚头">
+    <path fill="url(#honey)" stroke="#183b3b" stroke-width="4" d="M-31 1Q-38 34 -65 55Q-25 67 53 51Q40 28 34 4Z"/>
+    <path fill="none" stroke="#ac602e" stroke-width="3" opacity="1" d="M-23 12Q-31 40 -42 52M-3 21L-18 59M17 20L27 53M34 39L40 52"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-11 20L-19 39M23 24L27 33"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="4" x="-39" y="-9" width="78" height="26" rx="9"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-28 -2H12"/>
+  </g>
+  <g id="scene-tray" data-prop="tray" data-title="簸箕" transform="translate(1696 1252) scale(1.13) translate(1 16.5)" inkscape:groupmode="layer" inkscape:label="36 簸箕">
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" d="M-64 -52Q-22 -72 33 -52L73 14L68 29L-74 29L-74 12Z"/>
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="3" d="M-54 -34L27 -35L60 11L-65 14Z"/>
+    <rect fill="url(#surf)" stroke="#183b3b" stroke-width="3.8" x="-77" y="12" width="152" height="16" rx="6"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-64 18L39 17M-52 -49L-26 -53"/>
+  </g>
+  <g id="scene-basketBin" data-prop="basketBin" data-title="藤编收纳筐" transform="translate(129.5 1483) scale(0.6764) translate(0 -27.016)" inkscape:groupmode="layer" inkscape:label="37 藤编收纳筐">
+    <path fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" d="M-110 -19L-95 76Q-82 93 80 78L106 -18Z"/>
+    <path fill="none" stroke="#a25c39" stroke-width="2.7" opacity="0.48" d="M-94 8q45 5 186 -2"/><path fill="none" stroke="#a25c39" stroke-width="2.7" opacity="0.48" d="M-94 22q45 5 186 -2"/><path fill="none" stroke="#a25c39" stroke-width="2.7" opacity="0.48" d="M-94 36q45 5 186 -2"/><path fill="none" stroke="#a25c39" stroke-width="2.7" opacity="0.48" d="M-94 50q45 5 186 -2"/><path fill="none" stroke="#a25c39" stroke-width="2.7" opacity="0.48" d="M-94 64q45 5 186 -2"/>
+    <path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M-79 0l6 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M-60 0l6 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M-41 0l6 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M-22 0l6 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M-3 0l-5 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M16 0l-5 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M35 0l-5 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M54 0l-5 75"/><path fill="none" stroke="#fff4c8" stroke-width="3.4" opacity="0.44" d="M73 0l-5 75"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="4" x="-114" y="-31" width="228" height="35" rx="12"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-97 -23H79"/>
+    <rect fill="url(#ink)" stroke="#183b3b" stroke-width="3" x="-35" y="-13" width="70" height="18" rx="8"/>
+  </g>
+  <g id="scene-cube" data-prop="cube" data-title="小积木" transform="translate(327 1483) scale(1.8507) translate(0 -2)" inkscape:groupmode="layer" inkscape:label="38 小积木">
+    <path fill="url(#honey)" stroke="#183b3b" stroke-width="4.6" d="M-30 -22L15 -31L31 -19L27 26L-13 35L-31 22Z"/>
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="3.7" d="M-13 -11L31 -19L27 27L-13 35Z"/>
+    <path fill="none" stroke="#183b3b" stroke-width="3" opacity="1" d="M-30 -22L-13 -11V34"/>
+    <g transform="translate(9 9) scale(0.57)"><path fill="url(#sugar)" stroke="#74432c" stroke-width="1.5" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+  </g>
+  <g id="scene-closedBook" data-prop="closedBook" data-title="精装书" transform="translate(524.5 1483) scale(1.1404) translate(0 0)" inkscape:groupmode="layer" inkscape:label="39 精装书">
+    <rect fill="url(#surf)" stroke="#183b3b" stroke-width="4" x="-67" y="-19" width="134" height="38" rx="7"/>
+    <rect fill="url(#sugar)" stroke="#183b3b" stroke-width="2.8" x="-57" y="-12" width="121" height="24" rx="4"/>
+    <path fill="none" stroke="#c5905d" stroke-width="2" opacity="1" d="M-43 1L52 0"/>
+    <path fill="url(#berry)" stroke="#935341" stroke-width="1.8" d="M19 -13H34V10L27 5L19 10Z"/>
+  </g>
+  <g id="scene-box" data-prop="box" data-title="打包纸箱" transform="translate(1363 723) scale(0.831) translate(0 0)" inkscape:groupmode="layer" inkscape:label="18 打包纸箱">
+    <path fill="url(#peachwood)" stroke="#183b3b" stroke-width="5" d="M-115 -67L-69 -86L113 -79L115 58L75 86L-115 76Z"/>
+    <path fill="#b77247" stroke="#183b3b" stroke-width="3.8" d="M73 -61L113 -79L115 58L75 86Z"/>
+    <path data-detail="carton-lid" fill="url(#sugar)" stroke="#183b3b" stroke-width="3" d="M-115 -67L-69 -86L113 -79L74 -60Z"/>
+    <path fill="#ffe9b2" opacity="0.9" d="M-42 -84L-10 -82L-44 -64L-45 -18L-51 -24L-58 -19L-66 -26L-72 -20L-73 -65Z"/>
+    <path fill="none" stroke="#945132" stroke-width="2.5" opacity="0.64" d="M-80 -76L74 -70M-94 58L40 65"/>
+    <g data-detail="carton-print" inkscape:groupmode="layer" inkscape:label="纸箱贴纸与搬运标记">
+      <g transform="translate(20 17) rotate(4)"><rect fill="url(#sugar)" stroke="#a56637" stroke-width="2.4" x="-28" y="-27" width="56" height="55" rx="5"/><g transform="translate(0 4) scale(0.67)"><path fill="#a5653d" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g></g>
+    <path fill="none" stroke="#79412d" stroke-width="4" opacity="1" d="M-87 41V8M-97 18L-87 8L-77 18M-64 42V9M-74 19L-64 9L-54 19M-98 49H-53"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-106 -54V26M-90 -58H-79M-23 -53L49 -50"/>
+    </g>
+  </g>
+  <g id="scene-cartonSide" data-prop="cartonSide" data-title="纸箱侧板" transform="translate(1696 723) scale(1.075) translate(0 0)" inkscape:groupmode="layer" inkscape:label="19 纸箱侧板">
+    <path fill="url(#cardboard)" d="M-58 -67H58V67H-58Z"/>
+    <path fill="#933d27" opacity=".37" d="M-57 33L-49 -58L-43 55L58 40V67H-57Z"/>
+    <path fill="#ebad71" opacity=".7" d="M-12 -67H17L15 -33L10 -37L3 -32L-2 -38L-13 -35Z"/>
+    <rect fill="#673829" stroke="#793c2a" stroke-width="2.3" x="-25" y="-22" width="50" height="13" rx="6"/>
+    <path fill="none" stroke="#f5cc87" stroke-width="2.5" d="M-20 -7H18M-49 -57V-28M20 54H47"/>
+    <path fill="#ffd59a" opacity=".86" d="M-41 18H-8V54H-41Z"/>
+    <path fill="none" stroke="#965133" stroke-width="2.8" d="M-24 43V27L-32 33M-24 27L-16 33M-34 47H-14"/>
+    <path fill="none" stroke="#6a392d" stroke-width="2.8" d="M2 30V45M7 30V45M13 30V45M22 30V45M26 30V45M32 30V45M38 30V45M43 30V45"/>
+  </g>
+  <g id="scene-can" data-prop="can" data-title="洒水壶" transform="translate(721.5 1483) scale(0.5991) translate(64.328 -23.546)" inkscape:groupmode="layer" inkscape:label="40 洒水壶">
+    <path fill="none" stroke="#183b3b" stroke-width="20" opacity="1" d="M-44 26C-43 -49 50 -39 51 6L42 23"/>
+    <path fill="none" stroke="#ef9951" stroke-width="11" opacity="1" d="M-44 26C-43 -49 50 -39 51 6L42 23"/>
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" d="M-32 62L-149 1L-141 -10L-44 20Z"/>
+    <path fill="url(#brass)" stroke="#183b3b" stroke-width="3.7" d="M-138 -17L-161 -30L-176 -3L-145 -2Z"/>
+    <g transform="rotate(23 -163 -17)"><ellipse fill="url(#tin)" stroke="#183b3b" stroke-width="3.3" cx="-165" cy="-14" rx="12" ry="22"/><path fill="none" stroke="#183b3b" stroke-width="3.7" opacity="1" d="M-170 -23L-169 -22M-169 -15L-168 -14M-169 -7L-168 -6"/></g>
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" d="M-59 13Q-55 4 -39 6H39Q57 6 57 24V70Q53 88 7 87H-18Q-59 87 -60 72Z"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="3.7" x="-57" y="3" width="110" height="17" rx="7"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-46 29V59M-44 70L-32 74M-123 -1L-92 15"/>
+    <g transform="translate(3 57) scale(0.94)"><path fill="#fff0c8" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+  </g>
+  <g id="scene-pot" data-prop="pot" data-title="陶土花盆" transform="translate(919 1483) scale(1.2836) translate(0 -1)" inkscape:groupmode="layer" inkscape:label="41 陶土花盆">
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" d="M-52 -29L-37 37Q-15 49 37 37L53 -29Z"/>
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="4.6" x="-59" y="-34" width="118" height="26" rx="10"/>
+    <ellipse fill="#785344" stroke="#522f28" stroke-width="3" cx="0" cy="-31" rx="54" ry="10"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-42 -19H4M-34 0L-30 19"/>
+    <g transform="translate(2 17) scale(0.64)"><path fill="#fff0c8" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+  </g>
+  <g id="scene-sprout" data-prop="sprout" data-title="小花与嫩叶" transform="translate(1116.5 1483) scale(0.8711) translate(1 70.5)" inkscape:groupmode="layer" inkscape:label="42 小花与嫩叶">
+    <path fill="none" stroke="#183b3b" stroke-width="9" opacity="1" d="M2 0Q13 -63 -7 -99"/>
+    <path fill="none" stroke="#75ad58" stroke-width="4" opacity="1" d="M2 0Q13 -63 -7 -99"/>
+    <path fill="url(#fern)" stroke="#183b3b" stroke-width="4" d="M5 -28Q-48 -17 -58 -68Q-4 -75 5 -28Z"/>
+    <path fill="url(#fern)" stroke="#183b3b" stroke-width="4" d="M5 -45Q11 -84 56 -77Q53 -38 5 -45Z"/>
+    <path fill="none" stroke="#477d4d" stroke-width="2.7" opacity="1" d="M-39 -58L2 -30M7 -45L45 -68"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.8" opacity="0.85" d="M13 -65L30 -72"/>
+    <g transform="translate(-7 -105)"><g transform="rotate(0)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><g transform="rotate(60)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><g transform="rotate(120)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><g transform="rotate(180)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><g transform="rotate(240)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><g transform="rotate(300)"><ellipse fill="url(#petal)" stroke="#9c443e" stroke-width="2.2" cx="0" cy="-19" rx="13" ry="17"/></g><ellipse fill="url(#honey)" stroke="#86492d" stroke-width="3.4" cx="0" cy="0" rx="17" ry="16"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -5L-4 -8"/></g>
+  </g>
+  <g id="scene-drop" data-prop="drop" data-title="水滴" transform="translate(1313.5 1483) scale(2.1778) translate(0 1.125)" inkscape:groupmode="layer" inkscape:label="43 水滴">
+    <path fill="url(#glass)" stroke="#37687a" stroke-width="2.4" d="M0 -15C-34 22 34 22 0 -15Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.8" opacity="0.85" d="M-4 1L-3 6"/>
+  </g>
+  <g id="scene-basin" data-prop="basin" data-title="洗衣盆" transform="translate(1609.5 1483) scale(0.8907) translate(0 72.625)" inkscape:groupmode="layer" inkscape:label="44 洗衣盆">
+    <path d="M-141 -106C-132 -156 132 -156 141 -106L109 -43H-109Z" fill="url(#linen)" stroke="#193839" stroke-width="5"/>
+    <ellipse cy="-101" rx="136" ry="29" fill="url(#water)" stroke="#47999d" stroke-width="3"/>
+    <g data-front="bowl">
+      <path d="M-139 -102C-126 -63 134 -66 140 -104L111 -21C85 5 -71 4 -111 -20Z" fill="url(#linen)" stroke="#193839" stroke-width="5"/>
+      <path d="M-145 -106C-137 -67 130 -67 145 -107L144 -90C122 -49 -129 -49 -145 -90Z" fill="url(#cushion)" stroke="#193839" stroke-width="4.4"/>
+      <path d="M-122 -88Q-72 -71 -21 -72M78 -76L99 -81M-93 -53L-87 -35" fill="none" stroke="#fffad0" stroke-width="4"/>
+      <path d="M50 -25Q92 -25 114 -44Q98 -16 63 -14L34 -13Z" fill="#2d766d" opacity=".5"/>
+      <path d="M-49 -39Q-44 -27 -36 -37Q-24 -46 -19 -37Q-14 -27 -6 -36Q4 -46 11 -37Q19 -28 27 -36Q37 -45 42 -37Q51 -28 55 -37" fill="none" stroke="#e27350" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="scene-washboard" data-prop="washboard" data-title="搓衣板" transform="translate(1116.5 1714) rotate(19) scale(0.4507) translate(3 -3)" inkscape:groupmode="layer" inkscape:label="49 搓衣板">
+    <path d="M-61 -110L-70 -99V107Q-70 125 -56 126H43Q51 125 61 113L-34 -106Z" stroke="#183b3b" stroke-width="5" fill="#90563d"/>
+    <rect x="-64" y="-120" width="128" height="234" rx="14" fill="url(#timber)" stroke="#183b3b" stroke-width="5"/>
+    <rect x="-28" y="-106" width="56" height="15" rx="7" fill="#69442e" stroke="#4b402e" stroke-width="3"/>
+    <rect x="-52" y="-78" width="104" height="173" rx="6" fill="#ab623e"/>
+    <path d="M-40 -68H40M-40 -52H40M-40 -36H40M-40 -20H40M-40 -4H40M-40 12H40M-40 28H40M-40 44H40M-40 60H40M-40 76H40" fill="none" stroke="#efaf61" stroke-width="11"/>
+    <path d="M-43 -71H37M-40 -55H-6M-40 -39H26M-40 -23H8M-40 -7H32M-40 9H29M-40 25H22M-40 41H35M-40 57H10" fill="none" stroke="#ffe19e" stroke-width="3.7"/>
+    <path d="M-58 -91V-33M-58 -3V19M57 -46V-65M-49 -89L-39 -90M32 -110H46" stroke="#fff1bb" stroke-width="2.7" fill="none"/>
+    <path d="M-48 96Q-23 93 5 104L-8 97L46 97" stroke="#904738" stroke-width="2.7" fill="none"/>
+  </g>
+  <g id="scene-laundry" data-prop="laundry" data-title="湿衣物" transform="translate(1313.5 1714) rotate(-8) scale(0.9893) translate(-0.615 -12.326)" inkscape:groupmode="layer" inkscape:label="50 湿衣物">
+    <path fill="url(#laundry)" stroke="#183b3b" stroke-width="4.4" d="M-64 -15Q-65 -36 -39 -32Q-14 -49 13 -37Q45 -46 63 -23C79 -9 56 5 57 23Q49 56 23 39L16 60Q-11 75 -44 56Q-57 43 -55 28Q-74 21 -64 -15Z"/>
+    <path d="M-57 -23Q-26 -17 -27 -30M-39 20Q-8 4 -5 -24M-25 48Q7 31 20 7M34 39L30 12M14 -24Q41 -11 55 -21" fill="none" stroke="#944c49" stroke-width="4"/>
+    <path d="M-57 -5Q-28 6 -4 -14M12 -33Q31 -39 45 -29M-41 31Q-32 52 -7 55" fill="none" stroke="#fff0b9" stroke-width="5"/>
+    <path d="M-3 -1L4 -13L11 -2L25 1L15 9L17 19L4 16L-8 20L-6 8L-17 1Z" fill="#ffeebe"/>
+  </g>
+  <g id="scene-stool" data-prop="stool" data-title="圆面矮凳" transform="translate(1511 1714) scale(0.9209) translate(0 -33.348)" inkscape:groupmode="layer" inkscape:label="51 圆面矮凳">
+    <g fill="url(#timber)" stroke="#183b3b" stroke-width="4.7">
+      <path d="M-9 6H12L9 76Q1 80 -8 76Z"/>
+      <path d="M-60 40H62V55H-60Z"/>
+      <path d="M-67 8H-42L-56 90Q-64 95 -76 90Z"/>
+      <path d="M40 8H63L73 90Q64 95 54 90Z"/>
+      <path d="M-79 -4Q-3 -22 79 -4L78 14C69 35 -69 36 -78 14Z"/>
+    </g>
+    <path fill="#763b2d" opacity=".45" d="M-67 19L-45 23L-48 42L-65 31ZM46 23L64 18L65 34L49 38ZM-78 4L-28 12Q30 16 78 4L76 14Q42 31 -72 18Z"/>
+    <path fill="url(#wrap)" stroke="#183b3b" stroke-width="4.9" d="M-83 -2C-82 -31 79 -36 83 -3V7C71 27 -68 27 -83 6Z"/>
+    <path fill="#ffebaf" d="M-75 -8Q-20 -37 72 -10C54 8 -49 13 -75 -8Z"/>
+    <path fill="none" stroke="#fff8d7" stroke-width="3.2" d="M-75 -4Q-60 10 2 9M50 6L72 1M-62 44L-67 79M58 58L60 73"/>
+    <path fill="none" stroke="#8e5538" stroke-width="2.5" d="M-56 54L-58 71M51 39L56 53M-14 47H30"/>
+  </g>
+  <g id="scene-suds" data-prop="suds" data-title="搓洗泡沫" transform="translate(1708.5 1714) scale(1.0222) translate(-0.773 2.25)" inkscape:groupmode="layer" inkscape:label="52 搓洗泡沫">
+    <path d="M-71 9Q-80 -3 -67 -7Q-62 -17 -51 -10Q-41 -5 -45 3Q-31 0 -33 11Q-42 18 -71 9ZM28 14Q22 6 33 3Q34 -8 46 -5Q53 -15 66 -8Q81 -7 74 7Q57 18 28 14Z" fill="url(#foamBlue)" stroke="#609c9b" stroke-width="2.4"/>
+    <g fill="url(#foamBlue)" stroke="#52999b" stroke-width="2">
+      <circle cx="55" cy="-19" r="6"/><circle cx="-48" cy="-22" r="4"/><circle cx="24" cy="17" r="4.5"/>
+    </g>
+    <path d="M-62 -6Q-54 -10 -52 -4M42 2L47 1M60 -5Q68 -4 66 0M-48 6L-45 6" fill="none" stroke="#fffef8" stroke-width="3"/>
+  </g>
+  <g id="scene-glasses" data-prop="glasses" data-title="金边圆眼镜" transform="translate(142 2012) scale(0.626) translate(0 0)" inkscape:groupmode="layer" inkscape:label="53 金边圆眼镜">
+    <path fill="none" stroke="#452e29" stroke-width="6" opacity="1" d="M-137 -15L-118 -8M-13 -6Q0 -23 13 -6M118 -8L137 -16"/>
+    <g transform="translate(-64 0)"><ellipse fill="none" stroke="#583834" stroke-width="8.7" cx="0" cy="0" rx="50" ry="48"/><ellipse fill="none" stroke="#e9ad58" stroke-width="4.3" cx="0" cy="0" rx="50" ry="48"/><path fill="none" stroke="#fff9dc" stroke-width="3.6" opacity="0.85" d="M-39 -27Q-25 -44 1 -45"/><path fill="#fff" opacity="0.18" d="M-42 8Q-46 -16 -28 -31L-17 -33L-40 17ZM30 -34L44 -13L19 30L6 39Z"/></g>
+    <g transform="translate(64 0)"><ellipse fill="none" stroke="#583834" stroke-width="8.7" cx="0" cy="0" rx="50" ry="48"/><ellipse fill="none" stroke="#e9ad58" stroke-width="4.3" cx="0" cy="0" rx="50" ry="48"/><path fill="none" stroke="#fff9dc" stroke-width="3.6" opacity="0.85" d="M-39 -27Q-25 -44 1 -45"/><path fill="#fff" opacity="0.18" d="M-42 8Q-46 -16 -28 -31L-17 -33L-40 17ZM30 -34L44 -13L19 30L6 39Z"/></g>
+  </g>
+  <g id="scene-book" data-prop="book" data-title="打开的书" transform="translate(364 2012) scale(0.689) translate(0 -4.63)" inkscape:groupmode="layer" inkscape:label="54 打开的书">
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="5" d="M0 -48L-126 -74L-121 59L-17 87Q2 100 21 86L122 58L126 -76Z"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.5" d="M-2 -56Q-41 -84 -119 -83L-113 49Q-54 53 0 81Q51 53 112 48L120 -84Q38 -81 -2 -56Z"/>
+    <path fill="#cba66c" opacity="0.55" d="M0 -53Q-8 -40 -5 73L-92 46Q-37 62 0 79Q39 57 103 47L9 67L11 -58Z"/>
+    <path fill="none" stroke="#917460" stroke-width="2.7" opacity="1" d="M0 -55V80"/>
+    <g transform="scale(-1 1)"><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -38q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -23q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -8q23 -11 57 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 7q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 22q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 37q23 -11 57 -20"/></g>
+    <g transform="scale(1 1)"><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -38q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -23q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 -8q23 -11 57 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 7q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 22q23 -11 81 -20"/><path fill="none" stroke="#996f54" stroke-width="3" opacity="0.65" d="M17 37q23 -11 57 -20"/></g>
+    <path fill="url(#berry)" stroke="#924731" stroke-width="2.4" d="M49 -74L75 -79L72 -23L60 -30L47 -17Z"/>
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="4" d="M-126 -59L-11 -24Q0 -18 11 -24L126 -59L122 59L18 87Q0 98 -16 87L-121 56Z"/>
+    <path fill="none" stroke="#efd69f" stroke-width="2.6" opacity="1" d="M-114 -43L-22 -14L-19 76L-110 50ZM24 -13L112 -43L109 51L20 76Z"/>
+    <path fill="none" stroke="#334965" stroke-width="3" opacity="1" d="M-10 -20V83M9 -19V85"/>
+    <g transform="translate(-64 14) scale(1.32)"><path fill="url(#honey)" stroke="#74432c" stroke-width="3" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <g transform="translate(-34 -6) scale(0.7)"><path fill="#fff7cb" opacity="1" d="M0 -14Q2 -2 12 0Q2 1 0 14Q-2 1 -12 0Q-2 -2 0 -14Z"/></g>
+    <g transform="translate(-92 24) scale(0.62)"><path fill="#fff7cb" opacity="1" d="M0 -14Q2 -2 12 0Q2 1 0 14Q-2 1 -12 0Q-2 -2 0 -14Z"/></g>
+    <g transform="translate(66 21) scale(1.22)"><path fill="#f7e8b7" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+  </g>
+  <g id="scene-page" data-prop="page" data-title="翻动的书页" transform="translate(586 2012) scale(0.899) translate(-55 10.17)" inkscape:groupmode="layer" inkscape:label="55 翻动的书页">
+    <path fill="url(#sugar)" stroke="#7f523e" stroke-width="3.2" d="M0 -51Q39 -94 110 -90L104 43Q61 39 0 70Z"/>
+    <path fill="none" stroke="#a88160" stroke-width="3" opacity="0.6" d="M13 -41q29 -24 76 -25"/><path fill="none" stroke="#a88160" stroke-width="3" opacity="0.6" d="M13 -25q29 -24 76 -25"/><path fill="none" stroke="#a88160" stroke-width="3" opacity="0.6" d="M13 -9q29 -24 76 -25"/><path fill="none" stroke="#a88160" stroke-width="3" opacity="0.6" d="M13 7q29 -24 76 -25"/><path fill="none" stroke="#a88160" stroke-width="3" opacity="0.6" d="M13 23q29 -24 76 -25"/>
+  </g>
+  <g id="scene-laptop" data-prop="laptop" data-title="笔记本屏盖与转轴" transform="translate(808 2012) scale(0.892) translate(-19.971 67.913)" inkscape:groupmode="layer" inkscape:label="56 笔记本屏盖与转轴">
+    <g data-detail="lid">
+      <path fill="url(#ink)" stroke="#183b3b" stroke-width="4.5" d="M-46 -7L-16 -137Q-14 -149 -3 -148L82 -135Q92 -133 88 -121L53 3Q52 9 46 10L-44 -4Z"/>
+      <path fill="url(#ocean)" stroke="#91bfc6" stroke-width="2" d="M-39 -15L-11 -135Q-10 -142 -3 -141L75 -129Q80 -128 78 -122L45 -2Z"/>
+      <path fill="#caf1e9" opacity=".16" d="M-7 -136L22 -132L-21 -77ZM47 -133L72 -129L-29 -13L-38 -15L-30 -50ZM74 -105L68 -83L9 -7L-7 -9Z"/>
+      <path fill="none" stroke="#fff9dc" stroke-width="2.45" opacity=".86" d="M-5 -136L21 -132M-9 -127L-16 -96"/>
+      <path fill="none" stroke="#63818e" stroke-width="3" d="M85 -126L50 3"/>
+      <g transform="matrix(.59 .091 -.174 .81 19 -70)">
+        <ellipse fill="url(#ink)" stroke="#709099" stroke-width="2.6" cx="0" cy="-5" rx="36" ry="36"/>
+        <g transform="translate(0 -1) scale(1)"><path fill="#ffe19a" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+      </g>
+      <path fill="none" stroke="#395766" stroke-width="2.3" d="M-34 -8L24 1"/>
+    </g>
+    <g data-detail="hinge">
+      <path fill="url(#tin)" stroke="#183b3b" stroke-width="3" d="M-43 -12L46 2Q51 4 48 10Q47 13 43 12L-46 -2Q-50 -3 -49 -8Q-48 -13 -43 -12Z"/>
+      <path fill="none" stroke="#d9f9ed" stroke-width="2.3" d="M-39 -9L-22 -6M26 1L42 4"/>
+      <path fill="none" stroke="#23404b" stroke-width="2.6" d="M-18 -7L-20 1M22 -1L20 7"/>
+    </g>
+  </g>
+  <g id="scene-keyboard" data-prop="keyboard" data-title="笔记本键盘底座" transform="translate(1030 2012) scale(0.831) translate(54.056 -10.75)" inkscape:groupmode="layer" inkscape:label="57 笔记本键盘底座">
+    <path fill="url(#tin)" stroke="#183b3b" stroke-width="4" d="M-153 7Q-153 5 -147 4L-45 -7L45 7V13Q44 17 40 18L-58 28Q-64 29 -70 28L-146 17Q-154 15 -153 7Z"/>
+    <path fill="#c2d9d9" stroke="#183b3b" stroke-width="2.8" d="M-151 6L-45 -7L45 7L-60 20Q-64 21 -70 20Z"/>
+    <g data-detail="keys" transform="matrix(.56 .087 -.712 .089 -49 -6)">
+      <rect fill="#223c47" x="7" y="7" width="144" height="97" rx="8"/>
+      <path fill="none" stroke="#a1b7c3" stroke-width="15" stroke-dasharray="14 4" stroke-linecap="butt" d="M12 21H149M12 43H149M12 65H149M12 88H149"/>
+      <path fill="none" stroke="#e5f3df" stroke-width="15" stroke-linecap="butt" d="M42 88H115"/>
+      <rect fill="#aec5c9" stroke="#668c92" stroke-width="3" x="49" y="111" width="64" height="31" rx="6"/>
+    </g>
+    <path fill="none" stroke="#405664" stroke-width="3.3" d="M-20 19L-8 18M3 16L15 15"/>
+    <path fill="none" stroke="#d7f4e1" stroke-width="2.4" d="M-141 12L-114 16M-57 23L-37 21"/>
+  </g>
+  <g id="scene-idea" data-prop="idea" data-title="小灯泡" transform="translate(1252 2012) scale(1.413) translate(0.5 8)" inkscape:groupmode="layer" inkscape:label="58 小灯泡">
+    <path fill="url(#honey)" stroke="#794b31" stroke-width="4" d="M-13 24C-12 6 -33 4 -29 -22C-22 -59 26 -54 29 -19C32 3 13 8 12 24Z"/>
+    <path fill="none" stroke="#ca6d2a" stroke-width="3" opacity="1" d="M-7 27L-13 -7L0 1L12 -7L7 26"/>
+    <rect fill="url(#tin)" stroke="#183b3b" stroke-width="3.8" x="-15" y="22" width="30" height="20" rx="7"/>
+    <path fill="none" stroke="#183b3b" stroke-width="3" opacity="1" d="M-9 33H8"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-17 -18Q-15 -30 -6 -32"/>
+    <path fill="none" stroke="#e99a2c" stroke-width="4" opacity="1" d="M-36 7L-41 12M35 7L40 12M0 -51V-58"/>
+  </g>
+  <g id="scene-wand" data-prop="wand" data-title="吹泡泡棒" transform="translate(1474 2012) scale(1.029) translate(0 47)" inkscape:groupmode="layer" inkscape:label="59 吹泡泡棒">
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="3.4" x="-7" y="-71" width="14" height="91" rx="6"/>
+    <ellipse fill="url(#soap)" stroke="#7c342b" stroke-width="8.8" cx="0" cy="-91" rx="21" ry="23"/>
+    <ellipse fill="none" stroke="#ff8e61" stroke-width="4.2" cx="0" cy="-91" rx="21" ry="23"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-13 -104L-9 -108"/>
+  </g>
+  <g id="scene-tube" data-prop="tube" data-title="泡泡水" transform="translate(1696 2012) scale(1.522) translate(0 -7)" inkscape:groupmode="layer" inkscape:label="60 泡泡水">
+    <rect fill="url(#surf)" stroke="#183b3b" stroke-width="4.6" x="-29" y="-28" width="58" height="81" rx="14"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="3.4" x="-30" y="-39" width="60" height="24" rx="9"/>
+    <rect fill="url(#sugar)" stroke="#183b3b" stroke-width="2.6" x="-27" y="-1" width="54" height="34" rx="5"/>
+    <g transform="translate(1 16) scale(0.62)"><path fill="url(#honey)" stroke="#74432c" stroke-width="3" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-21 -31H1M-20 39L-16 43"/>
+  </g>
+  <g id="scene-gamepad" data-prop="gamepad" data-title="手柄前棱与肩键" transform="translate(253 2243) scale(1.65) translate(0 -0.266)" inkscape:groupmode="layer" inkscape:label="61 手柄前棱与肩键">
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="5" d="M-103 -3Q-101 -29 -76 -30L-43 -29Q-32 -25 -19 -25H19Q32 -25 43 -29L76 -30Q101 -29 103 -3L101 12Q95 42 74 41C52 40 51 17 26 17H-26C-51 17 -52 40 -74 41Q-95 42 -101 12Z"/>
+    <path fill="#162e39" d="M-90 -12Q-87 -30 -73 -30H-47L-34 -23H34L47 -30H73Q87 -30 90 -12L82 9Q54 7 45 11H-45Q-54 7 -82 9Z"/>
+    <g data-detail="shoulder-L">
+      <path fill="url(#ink)" stroke="#183b3b" stroke-width="4" d="M-93 -21Q-96 -35 -78 -39Q-66 -42 -53 -39L-45 -32L-43 -19Z"/>
+      <path fill="url(#tin)" stroke="#183b3b" stroke-width="3.8" d="M-97 -7Q-98 -25 -82 -28Q-63 -32 -44 -28L-37 -19L-40 -9Q-64 -12 -97 -7Z"/>
+      <path fill="none" stroke="#ecffef" stroke-width="2.7" d="M-88 -21Q-79 -26 -59 -25"/>
+    </g>
+    <g data-detail="shoulder-R">
+      <path fill="url(#ink)" stroke="#183b3b" stroke-width="4" d="M93 -21Q96 -35 78 -39Q66 -42 53 -39L45 -32L43 -19Z"/>
+      <path fill="url(#tin)" stroke="#183b3b" stroke-width="3.8" d="M97 -7Q98 -25 82 -28Q63 -32 44 -28L37 -19L40 -9Q64 -12 97 -7Z"/>
+      <path fill="none" stroke="#ecffef" stroke-width="2.7" d="M52 -24Q71 -27 77 -24"/>
+    </g>
+    <path fill="url(#tin)" stroke="#183b3b" stroke-width="3.7" d="M-42 -22Q-36 -25 -25 -24H25Q36 -25 42 -22L48 -11Q63 -13 83 -10L93 -1C75 -5 64 8 53 14Q43 10 33 10H-33Q-43 10 -53 14C-64 8 -75 -5 -93 -1L-83 -10Q-63 -13 -48 -11Z"/>
+    <path fill="#19373c" d="M-52 1Q-32 -2 0 -2T52 1L44 12H-44Z"/>
+    <path fill="#7bf9df" d="M-41 3Q0 0 41 3L36 7H-36Z"/>
+    <path fill="none" stroke="#ddfff1" stroke-width="2.6" d="M-34 -20H-12M23 -20H31"/>
+    <rect fill="#142732" stroke="#678795" stroke-width="1.5" x="-12" y="-16" width="24" height="9" rx="4.5"/>
+    <path fill="none" stroke="#94b5ba" stroke-width="1.8" d="M-6 -11H6"/>
+    <path fill="none" stroke="#61808b" stroke-width="3.2" d="M-84 29Q-75 36 -66 29M60 22Q74 38 84 27"/>
+  </g>
+  <g id="scene-pouf" data-prop="pouf" data-title="蜜橘软垫" transform="translate(697 2243) scale(0.839) translate(-1.376 23.795)" inkscape:groupmode="layer" inkscape:label="62 蜜橘软垫">
+    <path fill="url(#cushion)" stroke="#173635" stroke-width="5.4" d="M-187 -36C-193 -80 -162 -112 -121 -108Q-93 -106 -77 -91C-39 -100 22 -99 73 -90C143 -136 192 -90 186 -30C207 -8 196 37 165 47C118 66 -112 65 -158 49Q-210 32 -187 -36Z"/>
+    <path fill="#ae4231" opacity=".47" d="M-154 -56Q-123 -87 -69 -87L83 -86Q127 -85 152 -60L163 -22Q97 10 56 4L-102 5L-164 -16Z"/>
+    <path fill="#f79860" d="M-183 -37C-158 -81 -107 -57 -98 -39C-68 -12 -17 -20 31 -21Q104 -20 116 -54Q158 -77 182 -28Q149 14 49 14C-94 13 -163 18 -183 -37Z"/>
+    <path fill="#ffc580" opacity=".8" d="M-186 -24Q-179 -58 -144 -57L-151 -54Q-126 -58 -108 -33L-130 -40L-126 -35Q-160 -47 -186 -24ZM129 -48Q158 -69 179 -31L169 -38Q156 -44 142 -40L145 -45Z"/>
+    <path fill="#ab3f37" opacity=".45" d="M-193 4Q-185 28 -132 37Q-5 52 144 32Q181 25 192 1Q194 36 158 46Q-9 73 -164 44Q-188 36 -193 4Z"/>
+    <path fill="none" stroke="#a23e31" stroke-width="4" d="M-184 -36Q-160 6 -81 5Q57 16 114 3Q164 -2 185 -31"/>
+    <path fill="none" stroke="#ffe5ac" stroke-width="3.2" d="M-185 -33Q-161 11 -81 10Q57 21 114 8Q162 3 185 -27"/>
+    <path fill="none" stroke="#ffcf89" stroke-width="3" stroke-dasharray="6 9" d="M-187 -19Q-158 22 -82 20Q59 31 116 18Q168 14 187 -16"/>
+    <path fill="#a54731" opacity=".61" d="M-171 -82Q-155 -68 -146 -66Q-177 -72 -176 -78ZM-181 -61Q-151 -64 -140 -59Q-162 -60 -181 -55ZM161 -88L139 -63L148 -67Q155 -76 161 -88ZM180 -65Q162 -66 152 -59L155 -64Z"/>
+    <path fill="none" stroke="#fff3bf" stroke-width="5" opacity=".88" d="M-174 -76Q-157 -104 -123 -101M112 -101Q145 -110 164 -85M-182 -11L-176 -2M163 19L174 11"/>
+    <path fill="#7b3932" opacity=".48" d="M-136 50Q-155 31 -152 18L-147 25L-149 18Q-145 40 -120 51ZM137 49Q151 37 153 16L148 23L150 13Q145 31 122 50Z"/>
+    <path fill="url(#wrap)" stroke="#864129" stroke-width="2.8" d="M-17 22Q1 19 17 22L18 46Q0 51 -18 46Z"/>
+    <path fill="#fff3d4" d="M0 24L3 31L12 32L6 38L7 45L0 41L-7 45L-5 38L-11 32L-3 31Z"/>
+  </g>
+  <g id="scene-pixel" data-prop="pixel" data-title="像素爱心" transform="translate(1030 2243) scale(2.45) translate(0 -1)" inkscape:groupmode="layer" inkscape:label="63 像素爱心">
+    <path fill="url(#berry)" stroke="#57283d" stroke-width="4" d="M-28 -16H-21V-23H-7V-16H7V-23H21V-16H28V4H21V11H14V18H7V25H-7V18H-14V11H-21V4H-28Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="5" opacity="0.85" d="M-17 -11H-10"/>
+  </g>
+  <g id="scene-band" data-prop="band" data-title="耳机头梁" transform="translate(1252 2243) scale(0.475) translate(0.406 60.5)" inkscape:groupmode="layer" inkscape:label="64 耳机头梁">
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="6" d="M-182 12Q-197 -128 0 -133Q189 -133 182 12L158 10Q156 -106 0 -108Q-158 -103 -158 10Z"/>
+    <path fill="none" stroke="#f6ad5a" stroke-width="7" opacity="1" d="M-174 -12Q-178 -123 0 -124Q164 -123 174 -20"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-147 -72Q-115 -116 -13 -121"/>
+  </g>
+  <g id="scene-phone" data-prop="phone" data-title="包耳耳罩" transform="translate(1474 2243) scale(1.246) translate(3.5 0.5)" inkscape:groupmode="layer" inkscape:label="65 包耳耳罩">
+    <rect fill="url(#ink)" stroke="#183b3b" stroke-width="5" x="-28" y="-57" width="59" height="113" rx="24"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="4.4" x="-38" y="-49" width="49" height="98" rx="19"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="4" opacity="0.85" d="M-26 -31V-13M-21 -39L-15 -41"/>
+    <ellipse fill="url(#honey)" stroke="#183b3b" stroke-width="3.7" cx="-12" cy="1" rx="17" ry="29"/>
+    <path fill="none" stroke="#9a522d" stroke-width="2.6" opacity="1" d="M-17 -9L-17 14L-5 12V-13Z"/>
+  </g>
+  <g id="scene-note" data-prop="note" data-title="八分音符" transform="translate(1696 2243) scale(2.131) translate(1.569 1.01)" inkscape:groupmode="layer" inkscape:label="66 八分音符">
+    <path fill="url(#honey)" stroke="#673b36" stroke-width="3" d="M-16 12V-24L26 -34L26 14C22 31 0 23 8 11Q13 5 20 8V-17L-9 -11V22C-14 39 -36 32 -27 18Q-23 12 -16 12Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-9 -19L5 -22"/>
+  </g>
+  <g id="scene-easel" data-prop="easel" data-title="小画架与海景" transform="translate(142 2474) scale(0.482) translate(0 20.5)" inkscape:groupmode="layer" inkscape:label="67 小画架与海景">
+    <path fill="none" stroke="#183b3b" stroke-width="24" opacity="1" d="M-82 120L-14 -161M82 120L14 -161M-1 -135L4 102"/>
+    <path fill="none" stroke="#bb7544" stroke-width="15" opacity="1" d="M-82 120L-14 -161M82 120L14 -161M-1 -135L4 102"/>
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="5" x="-105" y="-131" width="210" height="182" rx="6"/>
+    <rect fill="url(#sugar)" stroke="#804934" stroke-width="2.6" x="-95" y="-122" width="190" height="162" rx="3"/>
+    <path fill="url(#glass)" stroke="#eccd96" stroke-width="1" d="M-86 -109H85V30H-86Z"/>
+    <ellipse fill="url(#honey)" cx="-43" cy="-62" rx="24" ry="24"/>
+    <path fill="#639e82" opacity="1" d="M-86 -14Q-40 -44 -4 -12L32 -26L85 3V29H-85Z"/>
+    <path fill="#3d8fa4" opacity="1" d="M-86 -4Q-41 0 85 2V29H-86Z"/>
+    <path fill="none" stroke="#ffeeb7" stroke-width="3" opacity="1" d="M-56 7H-29M-35 16H-20M22 21H65"/>
+    <rect fill="url(#peachwood)" stroke="#183b3b" stroke-width="4" x="-112" y="39" width="224" height="22" rx="6"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-94 46H27"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="2.6" x="-17" y="-142" width="34" height="21" rx="5"/>
+  </g>
+  <g id="scene-palette" data-prop="palette" data-title="水彩调色盘" transform="translate(364 2474) scale(1.14) translate(-0.069 2.198)" inkscape:groupmode="layer" inkscape:label="68 水彩调色盘">
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="4.6" d="M-24 50C-90 45 -96 -41 -20 -54Q48 -65 70 -15C90 18 49 30 34 12Q20 -1 16 17Q22 59 -24 50Z"/>
+    <ellipse fill="url(#ink)" stroke="#183b3b" stroke-width="3" cx="0" cy="20" rx="11" ry="13"/>
+    <g transform="rotate(-72)"><ellipse fill="#f47b50" stroke="#84513c" stroke-width="1.6" cx="0" cy="-37" rx="11" ry="9"/><path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-5 -39L-2 -41"/></g>
+    <g transform="rotate(-35)"><ellipse fill="#fbbe39" stroke="#84513c" stroke-width="1.6" cx="0" cy="-37" rx="11" ry="9"/><path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-5 -39L-2 -41"/></g>
+    <g transform="rotate(2)"><ellipse fill="#79b566" stroke="#84513c" stroke-width="1.6" cx="0" cy="-37" rx="11" ry="9"/><path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-5 -39L-2 -41"/></g>
+    <g transform="rotate(39)"><ellipse fill="#45b3b6" stroke="#84513c" stroke-width="1.6" cx="0" cy="-37" rx="11" ry="9"/><path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-5 -39L-2 -41"/></g>
+    <g transform="rotate(76)"><ellipse fill="#7770be" stroke="#84513c" stroke-width="1.6" cx="0" cy="-37" rx="11" ry="9"/><path fill="none" stroke="#fff9dc" stroke-width="2" opacity="0.85" d="M-5 -39L-2 -41"/></g>
+  </g>
+  <g id="scene-paintbrush" data-prop="paintbrush" data-title="水彩笔" transform="translate(586 2474) scale(1.044) translate(-46 0.34)" inkscape:groupmode="layer" inkscape:label="69 水彩笔">
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="3.1" x="-37" y="-7" width="129" height="14" rx="7"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="3.4" x="74" y="-9" width="24" height="18" rx="3"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.5" d="M100 -8Q116 -17 129 -1Q118 16 100 8Z"/>
+    <path fill="#f36f50" opacity="1" d="M110 -8L115 -5L116 -8L126 -1L118 7L111 8Z"/>
+  </g>
+  <g id="scene-cam" data-prop="cam" data-title="复古相机" transform="translate(808 2474) scale(0.898) translate(0 9)" inkscape:groupmode="layer" inkscape:label="70 复古相机">
+    <rect fill="url(#ink)" stroke="#183b3b" stroke-width="5" x="-94" y="-54" width="188" height="112" rx="17"/>
+    <rect fill="url(#tin)" stroke="#183b3b" stroke-width="4.5" x="-36" y="-76" width="72" height="36" rx="9"/>
+    <rect fill="url(#lens)" stroke="#183b3b" stroke-width="2.5" x="-22" y="-69" width="44" height="13" rx="4"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="3.6" x="-85" y="-67" width="32" height="20" rx="5"/>
+    <rect fill="url(#tin)" stroke="#183b3b" stroke-width="4" x="-96" y="-53" width="192" height="35" rx="9"/>
+    <rect fill="url(#sugar)" stroke="#183b3b" stroke-width="2.5" x="45" y="-43" width="34" height="15" rx="5"/>
+    <ellipse fill="url(#berry)" stroke="#183b3b" stroke-width="1.5" cx="-66" cy="-36" rx="6" ry="6"/>
+    <ellipse fill="url(#ink)" stroke="#183b3b" stroke-width="4.3" cx="0" cy="3" rx="54" ry="54"/>
+    <ellipse fill="url(#brass)" stroke="#183b3b" stroke-width="3.6" cx="0" cy="1" rx="46" ry="46"/>
+    <ellipse fill="url(#lens)" stroke="#183b3b" stroke-width="3" cx="0" cy="0" rx="39" ry="39"/>
+    <ellipse fill="#ffffff" opacity=".76" cx="-11" cy="-15" rx="10" ry="8"/>
+    <ellipse fill="#ffffff" cx="6" cy="-7" rx="4" ry="4"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.1" opacity="0.55" d="M14 29Q28 21 29 9"/>
+    <path fill="none" stroke="#79a19d" stroke-width="3" opacity="0.64" d="M-76 -8V39M-66 -7V38"/>
+  </g>
+  <g id="scene-print" data-prop="print" data-title="即影相纸" transform="translate(1030 2474) scale(1.15) translate(0 0)" inkscape:groupmode="layer" inkscape:label="71 即影相纸">
+    <rect fill="url(#sugar)" stroke="#183b3b" stroke-width="3.8" x="-48" y="-62" width="96" height="124" rx="4"/>
+    <rect fill="url(#glass)" stroke="#183b3b" stroke-width="2.2" x="-39" y="-53" width="78" height="80" rx="1"/>
+    <ellipse fill="url(#honey)" cx="-17" cy="-32" rx="14" ry="14"/>
+    <path fill="#3e8877" opacity="1" d="M-38 4L-3 -23L9 -9L28 -19L38 -6V26H-38Z"/>
+    <g transform="translate(0 46) scale(0.49)"><path fill="#9e6a55" opacity="1" d="M-17 10Q-18 4 -11 -1Q0 -18 11 -1Q25 10 14 16Q9 19 1 15Q-18 22 -17 10ZM-26 -6C-32 -18 -20 -23 -15 -12C-11 -2 -22 2 -26 -6ZM-12 -18C-16 -29 -3 -33 -1 -20C0 -9 -10 -8 -12 -18ZM3 -20C6 -32 20 -28 14 -15C10 -6 0 -11 3 -20ZM17 -11C22 -20 33 -16 28 -6C23 4 12 0 17 -11Z"/></g>
+  </g>
+  <g id="scene-scope" data-prop="scope" data-title="黄铜望远镜" transform="translate(1252 2474) scale(1.014) translate(65 0)" inkscape:groupmode="layer" inkscape:label="72 黄铜望远镜">
+    <path fill="url(#ocean)" stroke="#183b3b" stroke-width="4.6" d="M-136 -43L-90 -39L-83 -26L-13 -20L-13 22L-88 25L-94 38L-136 41Z"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="4" x="-17" y="-16" width="37" height="32" rx="6"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="4" x="-129" y="-44" width="21" height="87" rx="5"/>
+    <rect fill="url(#brass)" stroke="#183b3b" stroke-width="3.8" x="-92" y="-37" width="14" height="75" rx="5"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="3" x="-50" y="-25" width="13" height="51" rx="4"/>
+    <ellipse fill="url(#tin)" stroke="#183b3b" stroke-width="3.5" cx="-132" cy="0" rx="17" ry="44"/>
+    <ellipse fill="url(#lens)" stroke="#183b3b" stroke-width="2.7" cx="-138" cy="0" rx="12" ry="37"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-142 -21L-144 -5M-71 -16L-55 -15"/>
+    <g transform="translate(-66 2) scale(0.49)"><path fill="url(#honey)" stroke="#74432c" stroke-width="3" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+  </g>
+  <g id="scene-tripod" data-prop="tripod" data-title="三脚架" transform="translate(1474 2474) scale(0.421) translate(0 -144.5)" inkscape:groupmode="layer" inkscape:label="73 三脚架">
+    <path fill="none" stroke="#183b3b" stroke-width="18" opacity="1" d="M-88 310L0 0L88 310M0 0V267"/>
+    <path fill="none" stroke="#cc863b" stroke-width="10" opacity="1" d="M-88 310L0 0L88 310M0 0V267"/>
+    <path fill="none" stroke="#183b3b" stroke-width="10" opacity="1" d="M-53 180H53"/>
+    <rect fill="url(#ink)" stroke="#183b3b" stroke-width="4" x="-19" y="-13" width="38" height="58" rx="10"/>
+    <ellipse fill="url(#honey)" stroke="#183b3b" stroke-width="4" cx="0" cy="0" rx="21" ry="21"/>
+    <ellipse fill="url(#tin)" stroke="#183b3b" stroke-width="3" cx="0" cy="0" rx="9" ry="9"/>
+  </g>
+  <g id="scene-moon" data-prop="moon" data-title="弯月星光" transform="translate(1696 2474) scale(0.98) translate(-8.394 4.428)" inkscape:groupmode="layer" inkscape:label="74 弯月星光">
+    <path fill="url(#honey)" stroke="#8c5129" stroke-width="4.5" d="M11 -70C-19 -51 -7 32 71 24C37 88 -51 79 -67 18Q-79 -57 11 -70Z"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="5" opacity="0.85" d="M-54 -12Q-46 -48 -9 -58"/>
+    <g transform="translate(44 -29) scale(1.07)"><path fill="url(#honey)" stroke="#74432c" stroke-width="3" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+    <g transform="translate(69 -58) scale(1.35)"><path fill="#f5ae45" opacity="1" d="M0 -14Q2 -2 12 0Q2 1 0 14Q-2 1 -12 0Q-2 -2 0 -14Z"/></g>
+  </g>
+  <g id="scene-weight" data-prop="weight" data-title="包胶哑铃" transform="translate(142 2772) scale(1.191) translate(0 0)" inkscape:groupmode="layer" inkscape:label="75 包胶哑铃">
+    <rect fill="url(#tin)" stroke="#183b3b" stroke-width="4" x="-62" y="-11" width="124" height="22" rx="7"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-29 -5H31"/>
+    <g data-front="rims" data-title="哑铃两侧配重片" inkscape:groupmode="layer" inkscape:label="哑铃两侧配重片">
+      <g transform="scale(-1 1)"><rect fill="url(#ink)" stroke="#183b3b" stroke-width="4.6" x="44" y="-34" width="28" height="68" rx="11"/><rect fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" x="27" y="-44" width="32" height="88" rx="10"/><path fill="none" stroke="#fff9dc" stroke-width="3.2" opacity="0.85" d="M35 -32V23M42 -35H46"/><path fill="#922f26" opacity="0.6" d="M31 25Q42 34 55 28V40H32Z"/></g>
+      <g transform="scale(1 1)"><rect fill="url(#ink)" stroke="#183b3b" stroke-width="4.6" x="44" y="-34" width="28" height="68" rx="11"/><rect fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" x="27" y="-44" width="32" height="88" rx="10"/><path fill="none" stroke="#fff9dc" stroke-width="3.2" opacity="0.85" d="M35 -32V23M42 -35H46"/><path fill="#922f26" opacity="0.6" d="M31 25Q42 34 55 28V40H32Z"/></g>
+    </g>
+  </g>
+  <g id="scene-sweat" data-prop="sweat" data-title="运动发带" transform="translate(475 2772) scale(1.65) translate(0.262 -3.167)" inkscape:groupmode="layer" inkscape:label="76 运动发带">
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.4" d="M-111 -4C-105 -20 -68 -15 -27 -15C20 -15 79 -21 102 -15Q117 -9 108 16C85 5 32 18 -1 16C-56 19 -101 13 -107 24Q-114 16 -111 -4Z"/>
+    <path fill="#ab4941" opacity="0.48" d="M-111 1Q-100 -10 -82 -10L-74 13Q-93 12 -106 21Z"/>
+    <path fill="#8f4136" opacity="0.35" d="M78 -15Q109 -15 109 -6L108 15Q97 10 85 12Z"/>
+    <path fill="none" stroke="#fff2d6" stroke-width="5.8" opacity="1" d="M-106 -3Q-70 -11 -29 -7Q38 -7 88 -10Q102 -9 106 -5"/>
+    <path fill="none" stroke="#953f35" stroke-width="2.7" opacity="0.63" d="M-94 10Q-60 6 -28 12M86 5L104 6"/>
+    <g transform="translate(48 0) scale(0.627)"><path fill="url(#honey)" stroke="#74432c" stroke-width="3" d="M0 -22Q5 -22 9 -9Q27 -10 21 -3L12 5Q18 23 11 20L0 14L-12 20Q-19 22 -13 6L-22 -4Q-26 -11 -8 -10Q-3 -23 0 -22Z"/><path fill="none" stroke="#fff9dc" stroke-width="3" opacity="0.85" d="M-9 -6L-5 -7L0 -17"/></g>
+  </g>
+  <g id="scene-ribbon" data-prop="ribbon" data-title="飘带结" transform="translate(808 2772) scale(1.692) translate(34 -10.776)" inkscape:groupmode="layer" inkscape:label="77 飘带结">
+    <path fill="url(#berry)" stroke="#183b3b" stroke-width="4.6" d="M-8 -10Q-46 -29 -84 -19L-63 -6L-77 9Q-46 2 -11 8Q-40 11 -58 39L-34 33L-29 44Q-5 15 8 8Z"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="4" x="-15" y="-14" width="31" height="31" rx="10"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-20 -1L-55 -10M-24 20L-32 25"/>
+  </g>
+  <g id="scene-handle" data-prop="handle" data-title="跳绳手柄" transform="translate(1030 2772) scale(1.894) translate(0 0)" inkscape:groupmode="layer" inkscape:label="78 跳绳手柄">
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="3.6" x="-10" y="-37" width="20" height="74" rx="10"/>
+    <rect fill="url(#honey)" stroke="#183b3b" stroke-width="3.6" x="-13" y="-37" width="26" height="19" rx="7"/>
+    <rect fill="url(#surf)" stroke="#183b3b" stroke-width="3.6" x="-12" y="17" width="24" height="17" rx="6"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.8" opacity="0.85" d="M-4 -10V7"/>
+  </g>
+  <g id="scene-basketball" data-prop="basketball" data-title="橙色篮球" transform="translate(1252 2772) scale(1.485) translate(0 0)" inkscape:groupmode="layer" inkscape:label="79 橙色篮球">
+    <ellipse fill="url(#marble)" stroke="#183b3b" stroke-width="5" cx="0" cy="0" rx="47" ry="47"/>
+    <path fill="none" stroke="#533538" stroke-width="3.4" opacity="1" d="M-47 -6Q-27 6 -3 4Q24 2 47 -6M-7 -46Q5 3 -3 46M-34 -32Q-4 -10 -31 35M27 -38Q3 -3 34 31"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.6" opacity="0.85" d="M-16 -35L-24 -30M-36 -16L-39 -9"/>
+  </g>
+  <g id="scene-board" data-prop="board" data-title="小篮板和后沿" transform="translate(1474 2772) scale(0.876) translate(0.023 63.143)" inkscape:groupmode="layer" inkscape:label="80 小篮板和后沿">
+    <path fill="url(#surf)" stroke="#183b3b" stroke-width="5" d="M-95 -100Q-96 -122 -75 -124Q-8 -128 73 -125Q95 -123 95 -102L94 -27Q94 -10 75 -10L-76 -9Q-94 -11 -94 -28Z"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.1" d="M-85 -98Q-85 -113 -70 -114Q15 -117 72 -115Q84 -114 84 -100L84 -33Q84 -21 71 -21H-72Q-84 -21 -84 -33Z"/>
+    <path fill="none" stroke="#d15c41" stroke-width="6" d="M-42 -23L-43 -76Q-43 -81 -37 -81L37 -82Q43 -82 43 -76L43 -23"/>
+    <path fill="#fffdf2" opacity=".81" d="M-78 -81L-47 -109H-14L-77 -51ZM60 -45L78 -61L77 -36L66 -28H60Z"/>
+    <path fill="url(#tin)" stroke="#183b3b" stroke-width="3.5" d="M-17 -25H18L13 -6H-10Z"/>
+    <path fill="#183b3b" fill-opacity=".08" stroke="#183b3b" stroke-width="12" d="M-63 0C-60 -16 60 -17 63 0"/>
+    <path fill="none" stroke="#e35637" stroke-width="5.5" d="M-63 0C-60 -16 60 -17 63 0"/>
+  </g>
+  <g id="scene-net" data-prop="net" data-title="篮圈前沿和球网" transform="translate(1696 2772) scale(1.264) translate(0 -35.525)" inkscape:groupmode="layer" inkscape:label="81 篮圈前沿和球网">
+    <path fill="none" stroke="#255a60" opacity=".93" stroke-width="5.3" d="M-60 2Q-48 33 -41 68M60 2Q48 33 41 68M-59 6L-4 67M-31 7L21 66M-1 8L42 57M30 5L49 30M59 5L3 67M30 7L-23 65M0 7L-42 55M-30 6L-50 29M-41 66Q-33 71 -24 65Q-10 75 1 67Q14 76 22 65Q36 72 41 67"/>
+    <path fill="none" stroke="#fff3cd" stroke-width="2.6" d="M-60 2Q-48 33 -41 68M60 2Q48 33 41 68M-59 6L-4 67M-31 7L21 66M-1 8L42 57M30 5L49 30M59 5L3 67M30 7L-23 65M0 7L-42 55M-30 6L-50 29M-41 66Q-33 71 -24 65Q-10 75 1 67Q14 76 22 65Q36 72 41 67"/>
+    <path fill="none" stroke="#183b3b" stroke-width="14" d="M-63 0C-56 15 51 15 63 0"/>
+    <path fill="none" stroke="#ee6747" stroke-width="8" d="M-63 0C-56 15 51 15 63 0"/>
+    <path fill="none" stroke="#ffca8b" stroke-width="3" d="M-56 3Q-42 9 -15 9M40 7L51 4"/>
+  </g>
+  <g id="scene-football" data-prop="football" data-title="拼皮足球" transform="translate(142 3003) scale(1.455) translate(0 0)" inkscape:groupmode="layer" inkscape:label="82 拼皮足球">
+    <ellipse fill="url(#sugar)" stroke="#183b3b" stroke-width="5" cx="0" cy="0" rx="48" ry="48"/>
+    <path fill="url(#ink)" stroke="#183b3b" stroke-width="2.5" d="M-5 -19L15 -8L10 13L-11 17L-22 -5Z"/>
+    <path fill="#234858" opacity="1" d="M-26 -39L-6 -46L10 -44L0 -37L-13 -34ZM-43 -15L-38 -11L-33 7L-44 15L-47 -1ZM31 -34L45 -15L43 -8L31 -10L24 -26ZM30 11L45 10L37 28L24 37L17 26ZM-33 27L-17 25L-5 38L-15 44Q-25 40 -33 27Z"/>
+    <path fill="none" stroke="#183b3b" stroke-width="2.6" opacity="1" d="M-6 -18L-9 -36M14 -9L31 -13M9 13L24 26M-11 15L-21 28M-20 -4L-38 -6M-36 -11L-23 -38M3 -40L26 -29M39 -11V12M24 33L-7 41M-30 30L-39 11"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.6" opacity="0.85" d="M-29 -24L-21 -31"/>
+  </g>
+  <g id="scene-goal" data-prop="goal" data-title="练习球门" transform="translate(364 3003) scale(0.681) translate(-0.5 106)" inkscape:groupmode="layer" inkscape:label="83 练习球门">
+    <path fill="#bee3df" fill-opacity=".32" d="M-77 -46L-66 -207L30 -185L78 -5L-43 -40Z"/>
+    <g fill="none" stroke="#729a9f" stroke-width="3">
+      <path d="M-61 -167L34 -143L58 -132M-63 -133L19 -108L65 -91M-68 -98L17 -73L71 -49M-71 -67L15 -40L76 -8M-43 -197L-50 -40M-17 -192L-24 -31M7 -187L3 -23M37 -147L45 -15M31 -176L55 -11"/>
+    </g>
+    <g fill="none" stroke="#203f44" stroke-width="14">
+      <path d="M-71 -44L-66 -207L49 -177L78 -6L-71 -44L-40 -5H78M-40 -5L-35 -178L-66 -207M-35 -178H49"/>
+      <path stroke="#fff5da" stroke-width="8" d="M-71 -44L-66 -207L49 -177L78 -6L-71 -44L-40 -5H78M-40 -5L-35 -178L-66 -207M-35 -178H49"/>
+      <path stroke="#f06c46" stroke-width="8" d="M-38 -58L-38 -36M-36 -141L-37 -109M-69 -101L-69 -83M-66 -185L-67 -162M-21 -178H2M32 -178H49"/>
+    </g>
+  </g>
+  <g id="scene-racquet" data-prop="racquet" data-title="羽毛球拍" transform="translate(586 3003) scale(0.538) translate(0 88.5)" inkscape:groupmode="layer" inkscape:label="84 羽毛球拍">
+    <path fill="none" stroke="#183b3b" stroke-width="12" opacity="1" d="M0 34V-110"/>
+    <path fill="none" stroke="#eec878" stroke-width="6" opacity="1" d="M0 34V-110"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="4" x="-11" y="-33" width="22" height="75" rx="7"/>
+    <path fill="none" stroke="#ffe2a1" stroke-width="2.4" opacity="1" d="M-8 -17L7 -24M-9 -2L9 -9M-8 13L8 7M-8 28L9 20"/>
+    <ellipse fill="#ddfff6" stroke="#1e3a40" stroke-width="4" fill-opacity=".46" cx="0" cy="-154" rx="51" ry="65"/>
+    <path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-33 -198v88"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-22 -207v106"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-11 -212v116"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M0 -214v120"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M11 -212v116"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M22 -207v106"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M33 -198v88"/>
+    <path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-28 -202h56"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-38 -190h76"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-43 -178h86"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-46 -166h92"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-47 -154h94"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-46 -142h92"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-43 -130h86"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-38 -118h76"/><path fill="none" stroke="#468087" stroke-width="1.8" opacity="0.9" d="M-28 -106h56"/>
+    <ellipse fill="none" stroke="#e8724e" stroke-width="7" cx="0" cy="-154" rx="49" ry="62"/>
+    <ellipse fill="none" stroke="#173d40" stroke-width="2.6" cx="0" cy="-154" rx="45" ry="58"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="3.5" opacity="0.85" d="M-43 -173Q-38 -197 -10 -213"/>
+  </g>
+  <g id="scene-shuttle" data-prop="shuttle" data-title="羽毛球" transform="translate(808 3003) scale(1.787) translate(0 2.864)" inkscape:groupmode="layer" inkscape:label="85 羽毛球">
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="3.7" d="M-12 17L-32 -34Q-25 -47 -16 -36Q-10 -48 0 -36Q9 -45 16 -35Q28 -43 32 -32L12 17Z"/>
+    <path fill="none" stroke="#bea779" stroke-width="2.1" opacity="1" d="M-15 -34L-7 13M0 -36V6M15 -35L8 11M-22 -13Q-1 -18 22 -12"/>
+    <path fill="url(#sugar)" stroke="#183b3b" stroke-width="4" d="M-15 8Q-19 33 -3 36Q18 39 15 9Z"/>
+    <rect fill="url(#berry)" stroke="#183b3b" stroke-width="3" x="-17" y="5" width="34" height="10" rx="4"/>
+  </g>
+  <g id="scene-wake" data-prop="wake" data-title="泳池与水纹" transform="translate(1030 3003) scale(0.278) translate(3.2 -19.049)" inkscape:groupmode="layer" inkscape:label="86 泳池与水纹">
+    <path d="M-304 5C-335 -31 -251 -48 -214 -43Q-172 -71 -78 -55Q-8 -83 63 -56Q156 -68 191 -49C269 -59 337 -17 302 15Q335 63 222 76Q145 116 38 101Q-100 119 -193 86Q-281 91 -294 50Q-336 31 -304 5Z" fill="url(#water)" stroke="#68abbe" stroke-width="4"/>
+    <path fill="none" stroke="#e0ffff" stroke-width="6" d="M-254 -15Q-219 -31 -179 -19M130 -27Q143 -39 171 -29M-179 -39L-149 -45M-105 -25Q-36 -56 45 -34M216 8Q263 -4 279 10"/>
+    <g data-front="wave">
+      <path d="M-293 33Q-271 46 -251 25Q-275 7 -252 -7Q-237 -13 -211 13Q-215 -30 -196 -25Q-186 -23 -172 -6C-131 10 -115 -17 -84 -6C-55 7 -44 6 -9 -5Q18 -17 56 -1Q90 -18 109 9Q124 -1 163 6C179 -17 219 -2 231 16Q270 11 280 27Q295 46 268 60Q244 96 160 86Q64 116 -13 91Q-118 114 -198 82Q-286 85 -293 33Z" fill="url(#water)"/>
+      <path fill="none" stroke="#3b95ab" stroke-width="4" d="M-281 37Q-268 39 -251 25Q-275 7 -252 -7Q-237 -13 -211 13Q-215 -30 -196 -25Q-186 -23 -172 -6C-131 10 -115 -17 -84 -6C-55 7 -44 6 -9 -5Q18 -17 56 -1Q90 -18 109 9Q124 -1 163 6C179 -17 219 -2 231 16"/>
+      <path fill="none" stroke="#f5ffef" stroke-width="7" d="M-257 3Q-246 -1 -227 15M-203 -15Q-200 10 -166 13M-152 9Q-101 -3 -87 4M-42 12Q-13 8 -2 3M55 18Q75 -2 101 11M152 18Q207 -10 218 20M-92 56Q-78 44 -44 53M106 70Q153 77 173 63M-248 56L-200 57"/>
+      <path d="M-207 34Q-174 43 -121 29M-135 82Q-83 93 -48 82M7 44Q40 56 91 37M166 35Q195 43 225 34M240 53L254 51" fill="none" stroke="#4496af" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="scene-cycle" data-prop="cycle" data-title="短腿低座自行车" transform="translate(1363 3003) scale(0.615) translate(-3.5 88.5)" inkscape:groupmode="layer" inkscape:label="87 短腿低座自行车">
+    <g fill="none" data-detail="frame">
+      <path d="M-147 5L-61 -51L10 -47L-147 5M10 -47Q33 -36 55 -60L108 -119M158 6L98 -154" stroke="#183b3b" stroke-width="21"/>
+      <path d="M-147 5L-61 -51L10 -47L-147 5M10 -47Q33 -36 55 -60L108 -119M158 6L98 -154" stroke="#ec6847" stroke-width="12"/>
+      <path d="M-136 -6L-68 -50M42 -52Q60 -65 99 -113M139 -41L110 -121" stroke="#ffd184" stroke-width="3.2"/>
+      <path d="M-209 -56Q-152 -106 -93 -62M90 -48Q143 -111 216 -57" stroke="#183b3b" stroke-width="15"/>
+      <path d="M-209 -56Q-152 -106 -93 -62M90 -48Q143 -111 216 -57" stroke="#fabc52" stroke-width="7"/>
+      <path d="M99 -150L115 -181L156 -193M-47 -45L-60 -70" stroke="#183b3b" stroke-width="17"/>
+      <path d="M99 -150L115 -181L156 -193M-47 -45L-60 -70" stroke="#b3c9c9" stroke-width="8"/>
+      <path d="M143 -189L169 -197M87 -172L122 -183" stroke="#173c3e" stroke-width="22"/>
+      <path d="M143 -189L169 -197M87 -172L122 -183" stroke="#945448" stroke-width="12"/>
+    </g>
+    <g data-detail="saddle" transform="translate(-5 18)" inkscape:groupmode="layer" inkscape:label="下沉鞍座">
+      <path fill="#6e423b" stroke="#183b3b" stroke-width="5" d="M-119 -82Q-126 -101 -106 -102C-89 -102 -78 -94 -55 -94L-16 -95Q-2 -92 -8 -83L-58 -70Q-111 -62 -119 -82Z"/>
+      <path fill="#b86d4f" d="M-117 -92Q-106 -105 -74 -93Q-46 -89 -12 -92L-17 -88Q-85 -72 -117 -92Z"/>
+      <path d="M-109 -94L-86 -90M-84 -79Q-60 -79 -43 -84" fill="none" stroke="#ffbb82" stroke-width="3.6"/>
+    </g>
+    <g data-detail="chaincase" inkscape:groupmode="layer" inkscape:label="短曲柄与链罩">
+      <path fill="url(#hinge)" stroke="#183b3b" stroke-width="5" d="M-152 -9L2 -66Q30 -73 32 -47Q32 -31 16 -26L-144 20Q-167 17 -163 1Q-162 -5 -152 -9Z"/>
+      <path d="M-131 -6L-15 -48" stroke="#e1f3e2" fill="none" stroke-width="4"/>
+      <path d="M-124 8L-43 -17M-73 -17L-30 -31" stroke="#4d7571" fill="none" stroke-width="3.4"/>
+      <circle cx="-147" cy="5" r="8" fill="url(#hinge)" stroke="#183b3b" stroke-width="4"/>
+      <circle cx="10" cy="-47" r="21" fill="url(#cushion)" stroke="#183b3b" stroke-width="5"/>
+      <circle cx="10" cy="-47" r="9" fill="url(#hinge)" stroke="#183b3b" stroke-width="4"/>
+    </g>
+    <path d="M107 -126L133 -133" stroke="#183b3b" stroke-width="12"/>
+    <path d="M107 -126L133 -133" stroke="#bfccd1" stroke-width="5"/>
+    <path fill="url(#milk)" stroke="#183b3b" stroke-width="4" d="M121 -143L146 -153Q162 -142 161 -119L128 -119Z"/>
+    <path d="M138 -143L150 -130" stroke="#fffaf0" stroke-width="4"/>
+    <g data-front="handle" data-title="近侧车把端帽" inkscape:groupmode="layer" inkscape:label="近侧车把端帽">
+      <path d="M87 -172L94 -174" stroke="#183b3b" stroke-width="21"/>
+      <path d="M87 -172L94 -174" stroke="#c97949" stroke-width="13"/>
+      <circle cx="87" cy="-172" r="7.6" fill="#693e35" stroke="#183b3b" stroke-width="3.2"/>
+      <path d="M83 -173Q84 -176 88 -176" fill="none" stroke="#ffd391" stroke-width="2.9"/>
+    </g>
+  </g>
+  <g id="scene-wheel" data-prop="wheel" data-title="轮圈与辐条" transform="translate(1696 3003) scale(0.855) translate(0 0.5)" inkscape:groupmode="layer" inkscape:label="88 轮圈与辐条">
+    <circle r="77" fill="none" stroke="#143638" stroke-width="17"/>
+    <circle r="70" fill="none" stroke="#c6e0d5" stroke-width="5"/>
+    <circle r="66" fill="none" stroke="#366060" stroke-width="2.6"/>
+    <path d="M0 -66V66M-66 0H66M-33 -57L33 57M-57 -33L57 33M-57 33L57 -33M-33 57L33 -57" stroke="#497070" stroke-width="3"/>
+    <path d="M-64 -47Q-43 -76 -11 -78M68 40L59 52" fill="none" stroke="#41666d" stroke-width="4"/>
+    <rect x="-9" y="-69" width="18" height="8" rx="3" fill="#eaaa3e" stroke="#183b3b" stroke-width="2"/>
+    <circle r="13" fill="url(#hinge)" stroke="#183b3b" stroke-width="4"/>
+    <circle r="5" fill="#fbd598" stroke="#183b3b" stroke-width="2"/>
+  </g>
+</svg>

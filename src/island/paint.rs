@@ -44,35 +44,6 @@ pub(super) unsafe fn font(d: u32, size: i32, weight: i32, face: &str) -> HFONT {
         wide(face).as_ptr(),
     )
 }
-// The parameter list mirrors the underlying Win32 call; grouping it into a
-// struct would only add indirection at every call site.
-#[allow(clippy::too_many_arguments)]
-pub(super) unsafe fn text(
-    dc: HDC,
-    d: u32,
-    x: i32,
-    y: i32,
-    value: &str,
-    size: i32,
-    color: u32,
-    face: &str,
-    weight: i32,
-) {
-    let f = font(d, size, weight, face);
-    let old = SelectObject(dc, f);
-    SetTextColor(dc, color);
-    SetBkMode(dc, TRANSPARENT as i32);
-    let s = wide(value);
-    TextOutW(
-        dc,
-        scale(x, d),
-        scale(y, d),
-        s.as_ptr(),
-        (s.len() - 1) as i32,
-    );
-    SelectObject(dc, old);
-    DeleteObject(f);
-}
 pub(super) unsafe fn rounded(dc: HDC, rect: RECT, radius: i32, fill: u32, border: u32) {
     let old_brush = SelectObject(dc, GetStockObject(DC_BRUSH));
     let old_pen = SelectObject(dc, GetStockObject(DC_PEN));
@@ -90,34 +61,6 @@ pub(super) unsafe fn rounded(dc: HDC, rect: RECT, radius: i32, fill: u32, border
     SelectObject(dc, old_pen);
     SelectObject(dc, old_brush);
 }
-// The parameter list mirrors the underlying Win32 call; grouping it into a
-// struct would only add indirection at every call site.
-#[allow(clippy::too_many_arguments)]
-pub(super) unsafe fn line(
-    dc: HDC,
-    d: u32,
-    x: i32,
-    y: i32,
-    width: i32,
-    value: &str,
-    size: i32,
-    color: u32,
-) {
-    let f = font(d, size, 400, "Microsoft YaHei UI");
-    let old = SelectObject(dc, f);
-    SetTextColor(dc, color);
-    SetBkMode(dc, TRANSPARENT as i32);
-    let mut bounds = rect(d, x, y, width, size + 5);
-    DrawTextW(
-        dc,
-        wide(value).as_ptr(),
-        -1,
-        &mut bounds,
-        DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX,
-    );
-    SelectObject(dc, old);
-    DeleteObject(f);
-}
 pub(super) fn rect(d: u32, x: i32, y: i32, w: i32, h: i32) -> RECT {
     RECT {
         left: scale(x, d),
@@ -126,104 +69,264 @@ pub(super) fn rect(d: u32, x: i32, y: i32, w: i32, h: i32) -> RECT {
         bottom: scale(y + h, d),
     }
 }
-pub(super) unsafe fn notification_hit(hwnd: HWND, point: POINT) -> bool {
-    let d = dpi(hwnd);
-    let t = settings::clock();
-    let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
-    let unread = crate::notify::notifications::snapshot().unread;
-    let columns = information::layout(
-        d,
-        &calendar,
-        &weather::view(),
-        unread,
-        super::pet_free(),
-        super::pet_slot(),
-    );
-    let p = crate::shell::silhouette::padding(d);
-    point.x >= p + scale(columns.unread_x, d)
-        && point.x < p + scale(columns.unread_x + columns.unread_width, d)
-        && point.y >= p
-        && point.y < p + scale(super::BODY_HEIGHT, d)
+// 固定木窗只合成一次，门帘共用同一张可复用画布，按可见进度与风相位失效。
+pub(super) unsafe fn draw_perch(dc: HDC, d: u32, open: f32, seconds: f32) {
+    #[derive(Default)]
+    struct Window {
+        side: i32,
+        color: u32,
+        wood: Vec<u8>,
+        bitmap: Vec<u8>,
+        cloth: Option<super::curtain::Cloth>,
+        key: Option<(u8, u8)>,
+    }
+    thread_local! {static CACHE:std::cell::RefCell<Window>=std::cell::RefCell::default();}
+    let side = scale(crate::pet::TUCK_SIDE, d);
+    let color = bg();
+    CACHE.with_borrow_mut(|cache| {
+        if cache.side != side || cache.color != color {
+            cache.side = side;
+            cache.color = color;
+            cache.key = None;
+            cache.wood = crate::pet::character::window_pixels(side as u32).unwrap_or_else(|err| {
+                eprintln!("绘制主岛小窗失败 {err}");
+                Vec::new()
+            });
+            cache.cloth = Some(super::curtain::Cloth::new(side as u32));
+            let [r, g, b] = crate::config::theme::channels(color);
+            for pixel in cache.wood.as_chunks_mut::<4>().0 {
+                let clear = 255 - u16::from(pixel[3]);
+                for (component, background) in pixel[..3].iter_mut().zip([b, g, r]) {
+                    *component = component
+                        .saturating_add(((u16::from(background) * clear + 127) / 255) as u8);
+                }
+                pixel[3] = 255;
+            }
+        }
+        if cache.wood.is_empty() {
+            return;
+        }
+        let pull = (open.clamp(0., 1.) * 40.).round() as u8;
+        let phase = if pull >= 36 {
+            0
+        } else {
+            ((seconds * 15.).round() as u32 % 60) as u8
+        };
+        let key = (pull, phase);
+        if cache.key != Some(key) {
+            cache.bitmap.clone_from(&cache.wood);
+            if let Some(cloth) = &cache.cloth {
+                cloth.draw(
+                    &mut cache.bitmap,
+                    pull as f32 / 40.,
+                    std::f32::consts::TAU * phase as f32 / 60.,
+                );
+            }
+            cache.key = Some(key);
+        }
+        crate::icons::island_icons::blit(
+            dc,
+            scale(crate::pet::TUCK_X, d),
+            scale(crate::pet::TUCK_Y, d),
+            side,
+            &cache.bitmap,
+        );
+    });
 }
-/// 主岛天气区域（图标与文字）的命中判定。
-pub(super) unsafe fn weather_hit(hwnd: HWND, point: POINT) -> bool {
-    let d = dpi(hwnd);
-    let t = settings::clock();
-    let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
-    let unread = crate::notify::notifications::snapshot().unread;
-    let columns = information::layout(
-        d,
-        &calendar,
-        &weather::view(),
-        unread,
-        super::pet_free(),
-        super::pet_slot(),
-    );
-    let p = crate::shell::silhouette::padding(d);
-    columns.weather_width > 0
-        && point.x >= p + scale(columns.weather_x, d)
-        && point.x < p + scale(columns.weather_x + columns.weather_width, d)
-        && point.y >= p
-        && point.y < p + scale(super::BODY_HEIGHT, d)
+
+// 只为 UI 线程保留当前这一块画布。绘制期间从槽中取出，原生窗口重入时不会借用同一张位图。
+thread_local! {static BOARD:std::cell::Cell<Option<Canvas>>=const{std::cell::Cell::new(None)};}
+pub(super) fn release_board() {
+    BOARD.set(None);
 }
+struct Backing {
+    d: u32,
+    color: u32,
+    closed: bool,
+    timer: bool,
+    calendar: std::sync::Arc<calendar::CalendarInfo>,
+    weather: std::sync::Arc<weather::View>,
+    unread: usize,
+    clipboard: bool,
+    pixels: Vec<u8>,
+}
+struct Canvas {
+    dc: HDC,
+    bmp: HBITMAP,
+    old: HGDIOBJ,
+    bits: *mut u8,
+    width: i32,
+    height: i32,
+    back: Option<Backing>,
+}
+impl Drop for Canvas {
+    fn drop(&mut self) {
+        unsafe {
+            SelectObject(self.dc, self.old);
+            DeleteObject(self.bmp);
+            DeleteDC(self.dc);
+        }
+    }
+}
+impl Canvas {
+    unsafe fn new(dest: HDC, area: RECT) -> Option<Self> {
+        let dc = CreateCompatibleDC(dest);
+        if dc.is_null() {
+            return None;
+        }
+        let info = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: area.right,
+                biHeight: -area.bottom,
+                biPlanes: 1,
+                biBitCount: 32,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let mut bits = null_mut();
+        let bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
+        if bmp.is_null() || bits.is_null() {
+            if !bmp.is_null() {
+                DeleteObject(bmp);
+            }
+            DeleteDC(dc);
+            return None;
+        }
+        let old = SelectObject(dc, bmp);
+        if old.is_null() {
+            DeleteObject(bmp);
+            DeleteDC(dc);
+            return None;
+        }
+        Some(Self {
+            dc,
+            bmp,
+            old,
+            bits: bits.cast(),
+            width: area.right,
+            height: area.bottom,
+            back: None,
+        })
+    }
+    unsafe fn render(&mut self, d: u32, area: RECT) {
+        use std::sync::Arc;
+        let dc = self.dc;
+        let size = self.width as usize * self.height as usize * 4;
+        let state = super::home::view();
+        let closed = state.closed();
+        let color = bg();
+        let inset = crate::shell::silhouette::padding(d);
+        let seconds = crate::icons::seconds_now();
+        if closed && !super::time_cards::ringing() {
+            // 这一帧只有木窗。不枚举时区，不查询消息和剪贴板，也不修改背景缓存。
+            self.clear(area, color);
+            SetViewportOrgEx(dc, inset, inset, null_mut());
+            draw_perch(dc, d, state.curtain, seconds);
+        } else {
+            let t = settings::clock();
+            let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
+            let weather = weather::view();
+            let unread = crate::notify::notifications::snapshot().unread;
+            let clipboard = crate::services::clipboard::has_history();
+            let timer = super::time_cards::countdown().is_some();
+            let layer = information::Board {
+                d,
+                calendar: &calendar,
+                weather: &weather,
+                unread,
+                clipboard_active: clipboard,
+            };
+            let reusable = self.back.as_ref().filter(|b| {
+                !state.moving()
+                    && b.d == d
+                    && b.color == color
+                    && closed == b.closed
+                    && b.timer == timer
+                    && b.unread == unread
+                    && b.clipboard == clipboard
+                    && Arc::ptr_eq(&b.calendar, &calendar)
+                    && Arc::ptr_eq(&b.weather, &weather)
+            });
+            if let Some(b) = reusable {
+                GdiFlush();
+                std::ptr::copy_nonoverlapping(b.pixels.as_ptr(), self.bits, size);
+                SetViewportOrgEx(dc, inset, inset, null_mut());
+            } else {
+                self.clear(area, color);
+                SetViewportOrgEx(dc, inset, inset, null_mut());
+                layer.still(dc);
+                if !state.moving() {
+                    GdiFlush();
+                    let mut pixels = self.back.take().map(|b| b.pixels).unwrap_or_default();
+                    pixels.clear();
+                    pixels.extend_from_slice(std::slice::from_raw_parts(self.bits, size));
+                    self.back = Some(Backing {
+                        d,
+                        color,
+                        closed,
+                        timer,
+                        calendar: calendar.clone(),
+                        weather: weather.clone(),
+                        unread,
+                        clipboard,
+                        pixels,
+                    });
+                }
+            }
+            layer.animate(dc, &t, seconds);
+        }
+        SetViewportOrgEx(dc, 0, 0, null_mut());
+    }
+    unsafe fn clear(&self, area: RECT, color: u32) {
+        SetDCBrushColor(self.dc, color);
+        FillRect(self.dc, &area, GetStockObject(DC_BRUSH));
+    }
+    unsafe fn present(&mut self, dest: HDC, r: RECT, d: u32, area: RECT) {
+        use crate::shell::material;
+        if material::active() {
+            GdiFlush();
+            let pixels = std::slice::from_raw_parts_mut(
+                self.bits,
+                self.width as usize * self.height as usize * 4,
+            );
+            material::finish_gdi(pixels);
+            if material::present_ui(pixels, self.width, self.height) {
+                return;
+            }
+            // 材质回退时以普通不透明颜色重画，不能把预乘后的半透明像素传给 BitBlt。
+            self.render(d, area);
+        }
+        BitBlt(
+            dest,
+            r.left,
+            r.top,
+            r.right - r.left,
+            r.bottom - r.top,
+            self.dc,
+            r.left,
+            r.top,
+            SRCCOPY,
+        );
+    }
+}
+
 pub(super) unsafe fn paint(hwnd: HWND) {
     let mut ps = PAINTSTRUCT::default();
     let dest = BeginPaint(hwnd, &mut ps);
     let mut area = RECT::default();
     GetClientRect(hwnd, &mut area);
-    let dc = CreateCompatibleDC(dest);
-    let info = BITMAPINFO {
-        bmiHeader: BITMAPINFOHEADER {
-            biSize: size_of::<BITMAPINFOHEADER>() as u32,
-            biWidth: area.right,
-            biHeight: -area.bottom,
-            biPlanes: 1,
-            biBitCount: 32,
-            ..Default::default()
-        },
-        ..Default::default()
-    };
-    let mut bits = null_mut();
-    let bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
-    if bmp.is_null() {
-        DeleteDC(dc);
-        EndPaint(hwnd, &ps);
-        return;
+    if !dest.is_null() && area.right > 0 && area.bottom > 0 {
+        let buffer = BOARD
+            .take()
+            .filter(|c| c.width == area.right && c.height == area.bottom);
+        if let Some(mut c) = buffer.or_else(|| Canvas::new(dest, area)) {
+            let d = dpi(hwnd);
+            c.render(d, area);
+            c.present(dest, ps.rcPaint, d, area);
+            BOARD.set(Some(c));
+        }
     }
-    let old = SelectObject(dc, bmp);
-    let d = dpi(hwnd);
-    let brush = CreateSolidBrush(bg());
-    FillRect(dc, &area, brush);
-    DeleteObject(brush);
-    let t = settings::clock();
-    let calendar = calendar::for_date(t.wYear, t.wMonth, t.wDay);
-    let weather = weather::view();
-    let free = super::pet_free();
-    let slot = super::pet_slot();
-    let unread = crate::notify::notifications::snapshot().unread;
-    let inset = crate::shell::silhouette::padding(d);
-    SetViewportOrgEx(dc, inset, inset, null_mut());
-    information::draw(dc, d, &t, &calendar, &weather, unread, free, slot);
-    SetViewportOrgEx(dc, 0, 0, null_mut());
-    GdiFlush();
-    let pixels =
-        std::slice::from_raw_parts_mut(bits as *mut u8, (area.right * area.bottom * 4) as usize);
-    crate::shell::material::finish_gdi(pixels);
-    if !crate::shell::material::present_ui(pixels, area.right, area.bottom) {
-        BitBlt(
-            dest,
-            ps.rcPaint.left,
-            ps.rcPaint.top,
-            ps.rcPaint.right - ps.rcPaint.left,
-            ps.rcPaint.bottom - ps.rcPaint.top,
-            dc,
-            ps.rcPaint.left,
-            ps.rcPaint.top,
-            SRCCOPY,
-        );
-    }
-    SelectObject(dc, old);
-    DeleteObject(bmp);
-    DeleteDC(dc);
     EndPaint(hwnd, &ps);
 }

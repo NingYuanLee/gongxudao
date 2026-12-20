@@ -627,7 +627,10 @@ impl Window {
             return;
         }
         let snapshot = battery_badge::snapshot();
-        if snapshot.devices.is_empty() || IsWindowVisible(self.owner) == 0 {
+        if !super::home::view().expanded()
+            || snapshot.devices.is_empty()
+            || IsWindowVisible(self.owner) == 0
+        {
             self.hide();
             return;
         }

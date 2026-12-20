@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="1050" height="820" viewBox="0 0 1050 820" data-body="marks" stroke-linecap="round" stroke-linejoin="round">
+<title>序仔 · 泪珠与表情线 · 部件原画与动作姿态</title>
+<desc>眼角泪滴、蹙眉和惊讶的提示笔触。 原画用于动作装配，姿态用于对照。图注和底纸可单独隐藏。</desc>
+<defs><linearGradient x1="0" y1="0" x2="0" y2="1" id="pigment-56"><stop offset="0" stop-color="#ffffff" /><stop offset="0.3333333333333333" stop-color="#9bded9" /><stop offset="0.6666666666666666" stop-color="#c3eeea" /><stop offset="1" stop-color="#6fc3c4" /></linearGradient><linearGradient x1="0" y1="0" x2="0" y2="1" id="mx70" data-example=""><stop offset="0" stop-color="#ffffff" /><stop offset="0.3333333333333333" stop-color="#9bded9" /><stop offset="0.6666666666666666" stop-color="#c3eeea" /><stop offset="1" stop-color="#6fc3c4" /></linearGradient></defs>
+<g id="paper" inkscape:groupmode="layer" inkscape:label="底纸">
+<rect x="0" y="0" width="1050" height="820" rx="0" fill="#f3f4ed"/>
+<rect x="46" y="213" width="310" height="226" rx="13" fill="#fffefa"/>
+<rect x="370" y="213" width="310" height="226" rx="13" fill="#fffefa"/>
+<rect x="694" y="213" width="310" height="226" rx="13" fill="#fffefa"/>
+<rect x="46" y="525" width="310" height="226" rx="13" fill="#fffefa"/>
+<rect x="370" y="525" width="310" height="226" rx="13" fill="#fffefa"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="图注与编号" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="46" y="33" width="34" height="4" rx="2" fill="#cf774c"/>
+<text x="92" y="41" font-size="16" fill="#24685c" font-weight="600" text-anchor="start">序仔    /    身体部件    /    五官</text>
+<text x="46" y="99" font-size="39" fill="#103e39" font-weight="700" text-anchor="start">泪珠与表情线</text>
+<text x="46" y="134" font-size="16" fill="#526e69" font-weight="500" text-anchor="start">眼角泪滴、蹙眉和惊讶的提示笔触。</text>
+<text x="1004" y="43" font-size="18" fill="#24685c" font-weight="600" text-anchor="end">09   /   18</text>
+<text x="1004" y="99" font-size="19" fill="#24685c" font-weight="600" text-anchor="end">3 格原画     2 格姿态</text>
+<rect x="46" y="167" width="27" height="27" rx="7" fill="#24685c"/>
+<text x="59.5" y="187" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="85" y="189" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">部件原画</text>
+<text x="199" y="188" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">同一画法只收一格，左右按画面方向标注</text>
+<text x="1004" y="188" font-size="16" fill="#24685c" font-weight="600" text-anchor="end">3 格</text>
+<text x="60" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A01</text>
+<text x="201.0" y="408" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">怒 · 蹙眉</text>
+<text x="201.0" y="429" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情 · 心情</text>
+<text x="384" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A02</text>
+<text x="525.0" y="408" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">惊 · 惊叹线</text>
+<text x="525.0" y="429" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情 · 心情</text>
+<text x="708" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A03</text>
+<text x="849.0" y="408" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">表情 · 悲 · 泪珠</text>
+<text x="849.0" y="429" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情 · 心情</text>
+<rect x="46" y="479" width="27" height="27" rx="7" fill="#a55437"/>
+<text x="59.5" y="499" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="85" y="501" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">动作姿态</text>
+<text x="199" y="500" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">按实际动作取样，保留镜像、倾斜和关节弯曲</text>
+<text x="1004" y="500" font-size="16" fill="#a55437" font-weight="600" text-anchor="end">2 格</text>
+<text x="60" y="547" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B01</text>
+<text x="201.0" y="720" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">悲 · 右</text>
+<text x="201.0" y="741" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情</text>
+<text x="384" y="547" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B02</text>
+<text x="525.0" y="720" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">泪珠滑落 · 左</text>
+<text x="525.0" y="741" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情 · 悲  43.5%</text>
+<rect x="46" y="782" width="958" height="1" rx="0" fill="#c9d7ce"/>
+<text x="46" y="806" font-size="14" fill="#526e69" font-weight="500" text-anchor="start">分层 SVG    /    原画与姿态按格放大，尺寸不代表实际比例</text>
+<text x="1004" y="806" font-size="14" fill="#526e69" font-weight="600" text-anchor="end">序仔   ·   泪珠与表情线</text>
+</g>
+<g id="originals" inkscape:groupmode="layer" inkscape:label="A  部件原画">
+<g id="A01" data-name="怒 · 蹙眉" data-box="54 238 294 146" data-poses="2.2 3.2" data-frames="2.2.emotion.0 3.2.stamp.0" data-view="1 0 0 1 56 -28" transform="translate(201 311) scale(3.707587) translate(-358.430808 -180.755208) matrix(1 0 0 1 56 -28)" data-binds="m2.accent" inkscape:groupmode="layer" inkscape:label="A01  怒 · 蹙眉  /  表情 · 心情"><g id="art-m2-accent"><path d="M291 195Q300 210 312 201Q301 205 297 191ZM287 201Q298 211 284 215Q279 220 288 219Q304 214 287 201ZM292 225Q303 210 311 225L315 222Q300 202 292 225ZM322 217Q308 208 321 202Q303 202 317 219Z" fill="#e96644" opacity="1" stroke="none" stroke-width="0" /><path d="M295 194Q298 205 309 202M286 202Q296 211 284 217M293 225Q304 212 312 225M320 216Q311 207 321 202" fill="none" opacity="1" stroke="#bd4837" stroke-width="3" /></g></g>
+<g id="A02" data-name="惊 · 惊叹线" data-box="378 238 294 146" data-poses="2.5 3.5" data-frames="2.5.emotion.0 3.5.startle.0" data-view="1 0 0 1 78 -51" transform="translate(525 311) scale(1.63522) translate(-464.000000 -131.153847) matrix(1 0 0 1 78 -51)" data-binds="m5.accent" inkscape:groupmode="layer" inkscape:label="A02  惊 · 惊叹线  /  表情 · 心情"><g id="art-m5-accent"><path d="M361 174L378 144Q385 141 391 151L369 180Z" fill="#ffbe58" opacity="1" stroke="#6a4525" stroke-width="3" /><path d="M375 190L404 173Q410 176 411 185L380 198Z" fill="#ffbe58" opacity="1" stroke="#6a4525" stroke-width="3" /><path d="M381 208L408 209Q412 216 407 221L381 216Z" fill="#ffbe58" opacity="1" stroke="#6a4525" stroke-width="3" /></g></g>
+<g id="A03" data-name="表情 · 悲 · 泪珠" data-box="702 238 294 146" data-poses="2.7 3.7" data-frames="2.7.emotion.0 3.7.wipe.0" data-view="1 0 0 1 68 -36" transform="translate(849 311) scale(1.300988) translate(-202.656698 -293.363599) matrix(1 0 0 1 68 -36)" data-binds="m7.tearL m7.tearR" inkscape:groupmode="layer" inkscape:label="A03  表情 · 悲 · 泪珠  /  表情 · 心情"><g id="art-m7-tearL"><path d="M153 280C133 282 132 291 132 304C132 314 122 321 125 333C127 341 121 346 121 354C122 369 143 365 141 353C139 345 148 339 144 328Q141 319 148 308Q151 301 147 294Q165 288 153 280Z" fill="url(#pigment-56)" opacity="0.87" stroke="#508e8c" stroke-width="2" /><path d="M132 309C130 324 125 320 129 336L129 346Q136 335 133 326ZM138 301Q137 288 152 285Q139 282 136 292Z" fill="#ffffff" opacity="0.9" stroke="none" stroke-width="0" /><ellipse cx="145" cy="287" rx="15" ry="5" fill="#fffdf0" opacity="0.83" /><path d="M117 362Q104 376 116 379Q131 381 117 362Z" fill="url(#pigment-56)" opacity="0.98" stroke="#4c8e87" stroke-width="1.5" /><ellipse cx="115" cy="372" rx="2" ry="3" fill="#fff" opacity="1" /></g></g>
+</g>
+<g id="examples" inkscape:groupmode="layer" inkscape:label="B  动作姿态">
+<g id="B01" data-name="悲 · 右" data-box="54 550 294 146" data-poses="2.7" data-frames="2.7.emotion.0" data-view="-1 0 0 0.98 525 -34" transform="translate(201 623) scale(1.330698) translate(-390.335033 -289.003349) matrix(-1 0 0 0.98 525 -34)" data-frame="2.7.emotion.0" inkscape:groupmode="layer" inkscape:label="B01  悲 · 右  /  表情"><use xlink:href="#art-m7-tearL" /></g>
+<g id="B02" data-name="泪珠滑落 · 左" data-box="378 550 294 146" data-poses="2.7" data-frames="2.7.emotion.435" data-view="1 0 0 1 0 0" transform="translate(525 623) scale(1.071313) translate(-203.016468 -304.863922) matrix(1 0 0 1 0 0)" data-frame="2.7.emotion.435" inkscape:groupmode="layer" inkscape:label="B02  泪珠滑落 · 左  /  表情 · 悲  43.5%"><g><g transform="matrix(0.9398442 -0.0261611 0.0336477 1.2088032 65.2120972 -90.0169595)" inkscape:groupmode="layer" inkscape:label="眼角泪珠"><g><path d="M153 280C133 282 132 291 132 304C132 314 122 321 125 333C127 341 121 346 121 354C122 369 143 365 141 353C139 345 148 339 144 328Q141 319 148 308Q151 301 147 294Q165 288 153 280Z" fill="url(#mx70)" opacity="0.87" stroke="#508e8c" stroke-width="2" /><path d="M132 309C130 324 125 320 129 336L129 346Q136 335 133 326ZM138 301Q137 288 152 285Q139 282 136 292Z" fill="#ffffff" opacity="0.9" stroke="none" stroke-width="0" /><ellipse cx="145" cy="287" rx="15" ry="5" fill="#fffdf0" opacity="0.83" /><path d="M117 362Q104 376 116 379Q131 381 117 362Z" fill="url(#mx70)" opacity="0.98" stroke="#4c8e87" stroke-width="1.5" /><ellipse cx="115" cy="372" rx="2" ry="3" fill="#fff" opacity="1" /></g></g><path fill="#87cdce" stroke="#398484" stroke-width="1.9" d="M0 -9C-3 -4 -6 -1 -5 3Q0 11 5 3C6 0 4 -4 0 -9Z" transform="matrix(1 0 0 1 187.7745514 346.2062683)" opacity="0.9" data-label="泪滴" /></g></g>
+</g>
+</svg>

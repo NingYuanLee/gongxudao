@@ -9,3 +9,6 @@
 .gitattributes text eol=lf
 *.png binary
 *.webp binary
+assets/character/motion.bin binary
+assets/character/actions.json text eol=lf
+src/pet/character/*.js text eol=lf

@@ -27,7 +27,8 @@ foreach ($doc in $docs) {
     foreach ($m in [regex]::Matches($text, '\[[^\]]*\]\(([^)\s]+)\)')) {
         $target = $m.Groups[1].Value
         if ($target -match '^(https?:|mailto:|#)') { continue }
-        $path = $target.Split('#')[0]
+        # 动画审稿链接的查询参数和锚点由浏览器处理，只检查实际文件路径。
+        $path = ($target -split '[?#]', 2)[0]
         if ([string]::IsNullOrWhiteSpace($path)) { continue }
         if (-not (Test-Path -LiteralPath (Join-Path $doc.DirectoryName $path))) {
             $failures.Add("$rel -> 链接目标不存在：$target")

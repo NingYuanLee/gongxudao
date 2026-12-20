@@ -174,8 +174,6 @@ pub fn compile(output: &Path) {
         .join("gongxudao.ico")
         .to_string_lossy()
         .replace('\\', "/");
-    let rc_file = output.join("gongxudao-icon.rc");
-    let res = output.join("gongxudao-icon.res");
     let version = std::env::var("CARGO_PKG_VERSION").expect("package version");
     let mut parts = [0u16; 4];
     for (slot, part) in parts.iter_mut().zip(version.split('.')) {
@@ -183,39 +181,6 @@ pub fn compile(output: &Path) {
     }
     let numeric = parts.map(|p| p.to_string()).join(",");
     let display = parts.map(|p| p.to_string()).join(".");
-    let resource = format!(
-        r#"#pragma code_page(65001)
-LANGUAGE 0x09, 0x01
-1 ICON "{icon}"
-1 VERSIONINFO
-FILEVERSION {numeric}
-PRODUCTVERSION {numeric}
-FILEFLAGSMASK 0x3fL
-FILEFLAGS 0
-FILEOS 0x40004L
-FILETYPE 0x1L
-FILESUBTYPE 0
-BEGIN
-  BLOCK "StringFileInfo"
-  BEGIN
-    BLOCK "040904b0"
-    BEGIN
-      VALUE "FileDescription", "共序岛 · 桌面宠物与屏幕助手\0"
-      VALUE "FileVersion", "{display}\0"
-      VALUE "InternalName", "gongxudao\0"
-      VALUE "OriginalFilename", "gongxudao.exe\0"
-      VALUE "ProductName", "共序岛\0"
-      VALUE "ProductVersion", "{version}\0"
-    END
-  END
-  BLOCK "VarFileInfo"
-  BEGIN
-    VALUE "Translation", 0x0409, 1200
-  END
-END
-"#
-    );
-    std::fs::write(&rc_file, resource).expect("write application icon and version resource script");
     let compiler = std::env::var_os("RC")
         .map(std::path::PathBuf::from)
         .or_else(|| {
@@ -238,14 +203,59 @@ END
                 .find(|p| p.is_file())
         })
         .unwrap_or_else(|| "rc.exe".into());
-    let status = std::process::Command::new(compiler)
-        .arg("/nologo")
-        .arg("/c65001")
-        .arg("/fo")
-        .arg(&res)
-        .arg(&rc_file)
-        .status()
-        .expect("run Windows SDK resource compiler");
-    assert!(status.success(), "compile Windows icon resources");
-    println!("cargo:rustc-link-arg-bin=gongxudao={}", res.display());
+    for (stem, description, image) in [
+        (
+            "gongxudao",
+            "共序岛 · 序仔桌面伙伴",
+            format!(r#"1 ICON "{icon}""#),
+        ),
+        ("gxd", "共序岛 · 命令行工具", String::new()),
+    ] {
+        let rc_file = output.join(format!("{stem}-version.rc"));
+        let res = output.join(format!("{stem}-version.res"));
+        let resource = format!(
+            r#"#pragma code_page(65001)
+LANGUAGE 0x09, 0x01
+{image}
+1 VERSIONINFO
+FILEVERSION {numeric}
+PRODUCTVERSION {numeric}
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "{description}\0"
+      VALUE "FileVersion", "{display}\0"
+      VALUE "InternalName", "{stem}\0"
+      VALUE "OriginalFilename", "{stem}.exe\0"
+      VALUE "LegalCopyright", "Copyright (c) 2026 NingYuanLee\0"
+      VALUE "ProductName", "共序岛\0"
+      VALUE "ProductVersion", "{version}\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
+"#
+        );
+        std::fs::write(&rc_file, resource).expect("write Windows resources");
+        let status = std::process::Command::new(&compiler)
+            .arg("/nologo")
+            .arg("/c65001")
+            .arg("/fo")
+            .arg(&res)
+            .arg(&rc_file)
+            .status()
+            .expect("run Windows SDK resource compiler");
+        assert!(status.success(), "compile Windows resources for {stem}");
+        println!("cargo:rustc-link-arg-bin={stem}={}", res.display());
+    }
 }

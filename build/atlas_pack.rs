@@ -2,7 +2,7 @@ use std::io::{Cursor, Write};
 
 /// 格子尺寸不再写死：由图宽推出（4 列，每格 width/4），并写进打包头。图集因此可以逐张从 96
 /// 换到 256，运行时按头里的尺寸解包，不必和打包器同时切换。
-
+///
 /// Each independently compressed cel contains the exact premultiplied BGRA
 /// bytes used by the original renderer. Packing happens at build time only.
 pub fn pack_png(input: &[u8]) -> Result<Vec<u8>, String> {

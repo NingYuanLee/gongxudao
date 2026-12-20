@@ -169,31 +169,38 @@ fn side_lean_does_not_move_lower_legs_or_paws() {
 #[test]
 fn visible_rear_toes_stay_at_standing_contacts_while_grounding() {
     let art = BodyArt::load().unwrap();
+    let atlas = &art.grounded_bodies;
+    let side = (atlas.cell() + 2).max(192);
+    let k = atlas.cell() / 96;
     for (edge, left) in [(1, false), (4, true)] {
         for frame in 0..BETWEEN {
-            let pixels = unpack_turn(&art.grounded_bodies, edge * BETWEEN + frame, 4);
-            let xs = if left { 50..65 } else { 33..48 };
+            let pixels = unpack_turn(atlas, edge * BETWEEN + frame, 4);
+            let xs = if left { 50 * k..65 * k } else { 33 * k..48 * k };
             let mut bottom = 0;
-            for y in 78..95 {
+            for y in 78 * k..95 * k {
                 for x in xs.clone() {
-                    if pixels[(y * TILE + x) * 4 + 3] > 60 {
+                    if pixels[(y * side + x) * 4 + 3] > 60 {
                         bottom = bottom.max(y);
                     }
                 }
             }
             assert!(
-                (89..=91).contains(&bottom),
+                (89 * k..=91 * k).contains(&bottom),
                 "rear toe moved vertically: edge {edge}, frame {frame}, y {bottom}"
             );
             let mut toe = if left { usize::MAX } else { 0 };
-            for y in bottom.saturating_sub(2)..=bottom {
+            for y in bottom.saturating_sub(2 * k)..=bottom {
                 for x in xs.clone() {
-                    if pixels[(y * TILE + x) * 4 + 3] > 60 {
+                    if pixels[(y * side + x) * 4 + 3] > 60 {
                         toe = if left { toe.min(x) } else { toe.max(x) };
                     }
                 }
             }
-            let allowed = if left { 51..=53 } else { 45..=47 };
+            let allowed = if left {
+                51 * k..=53 * k
+            } else {
+                45 * k..=47 * k
+            };
             assert!(
                 allowed.contains(&toe),
                 "rear toe moved sideways: edge {edge}, frame {frame}, x {toe}"
@@ -276,6 +283,7 @@ fn grounded_side_arcs_use_all_thirty_new_frames_and_keep_endpoints() {
 #[test]
 fn lowering_finishes_with_the_held_limbs_and_decelerates_before_arrival() {
     let art = BodyArt::load().unwrap();
+    let k = art.grounded_bodies.cell() / 96;
     for (base, end) in [
         (BETWEEN, 5 * BETWEEN),
         (4 * BETWEEN, 5 * BETWEEN + 2),
@@ -295,7 +303,7 @@ fn lowering_finishes_with_the_held_limbs_and_decelerates_before_arrival() {
             .map(|(a, b)| a.abs_diff(*b) as u32)
             .sum();
         assert!(
-            difference < 100 * 255,
+            difference < 100 * 255 * (k * k) as u32,
             "strip {base} jumps into its final leg shape: {difference}"
         );
     }
@@ -323,15 +331,19 @@ fn always_exposed_support_paw_texels_stay_fixed_between_standing_and_grounded() 
     // be REVEALED by the moving near leg, not erased to freeze visibility.
     // examples/check_rear_leg_rig.py checks the complete fixed layer and
     // the synchronized occlusion independently of these composited cels.
+    let atlas = &art.grounded_bodies;
+    let side = (atlas.cell() + 2).max(192);
+    let k = atlas.cell() / 96;
     for (base, stand, end, x) in [
         (10 * BETWEEN + 4, 14 * BETWEEN + 4, 5 * BETWEEN, 55..61),
         (11 * BETWEEN + 4, 14 * BETWEEN + 5, 5 * BETWEEN + 2, 37..43),
     ] {
-        let reference = unpack_turn(&art.grounded_bodies, stand, 4);
+        let x = x.start * k..x.end * k;
+        let reference = unpack_turn(atlas, stand, 4);
         for index in (base..base + BETWEEN).chain(std::iter::once(end)) {
-            let pixels = unpack_turn(&art.grounded_bodies, index, 4);
-            for y in 86..91 {
-                let row = (y * TILE + x.start) * 4..(y * TILE + x.end) * 4;
+            let pixels = unpack_turn(atlas, index, 4);
+            for y in 86 * k..91 * k {
+                let row = (y * side + x.start) * 4..(y * side + x.end) * 4;
                 assert_eq!(
                     &pixels[row.clone()],
                     &reference[row],
@@ -400,16 +412,21 @@ fn side_standing_and_grounding_render_the_same_planted_paw() {
 #[test]
 fn upper_side_steps_hold_each_support_paw_until_weight_transfer() {
     let art = BodyArt::load().unwrap();
+    let atlas = &art.grounded_bodies;
+    let side = (atlas.cell() + 2).max(192);
+    let k = atlas.cell() / 96;
     for (base, near_x, far_x) in [
         (12 * BETWEEN + 4, 49..53, 37..45),
         (13 * BETWEEN + 4, 45..49, 53..61),
     ] {
+        let near_x = near_x.start * k..near_x.end * k;
+        let far_x = far_x.start * k..far_x.end * k;
         for (frames, xs) in [(0..15, near_x), (15..BETWEEN, far_x)] {
-            let reference = unpack_turn(&art.grounded_bodies, base + frames.start, 4);
+            let reference = unpack_turn(atlas, base + frames.start, 4);
             for frame in frames {
-                let pixels = unpack_turn(&art.grounded_bodies, base + frame, 4);
-                for y in 87..90 {
-                    let row = (y * TILE + xs.start) * 4..(y * TILE + xs.end) * 4;
+                let pixels = unpack_turn(atlas, base + frame, 4);
+                for y in 87 * k..90 * k {
+                    let row = (y * side + xs.start) * 4..(y * side + xs.end) * 4;
                     assert_eq!(
                         &pixels[row.clone()],
                         &reference[row],
@@ -425,15 +442,19 @@ fn upper_side_steps_hold_each_support_paw_until_weight_transfer() {
 #[test]
 fn outer_near_hind_paw_remains_visible_through_the_backward_swing() {
     let art = BodyArt::load().unwrap();
+    let atlas = &art.grounded_bodies;
+    let side = (atlas.cell() + 2).max(192);
+    let k = atlas.cell() / 96;
     // The gap can contain the newly revealed far paw. Check the moving
     // near paw itself instead of wrongly requiring that gap to be empty.
     for (base, xs) in [(10 * BETWEEN + 4, 31..47), (11 * BETWEEN + 4, 51..67)] {
+        let xs = xs.start * k..xs.end * k;
         for frame in 8..23 {
-            let pixels = unpack_turn(&art.grounded_bodies, base + frame, 4);
+            let pixels = unpack_turn(atlas, base + frame, 4);
             let mut paw_pixels = 0;
-            for y in 83..91 {
+            for y in 83 * k..91 * k {
                 for x in xs.clone() {
-                    let i = (y * TILE + x) * 4;
+                    let i = (y * side + x) * 4;
                     if pixels[i + 3] > 180 && pixels[i..i + 3].iter().all(|&c| c > 140) {
                         paw_pixels += 1;
                     }
@@ -451,7 +472,7 @@ fn outer_near_hind_paw_remains_visible_through_the_backward_swing() {
 #[test]
 fn grounded_neck_reaches_forward_and_down_without_jumps() {
     use crate::pet::animation::GroundPose;
-    for (edge, sign) in [(1, 1.), (4, -1.)] {
+    for (edge, sign) in [(1, 1.), (4, -1.), (12, 1.), (13, -1.)] {
         let start = ground_attachment(GroundPose { edge, progress: 0. });
         let mut previous = start;
         for i in 1..=100 {
@@ -461,10 +482,10 @@ fn grounded_neck_reaches_forward_and_down_without_jumps() {
             });
             assert!((current.0 - previous.0) * sign >= -0.001);
             assert!(current.1 >= previous.1 - 0.001);
-            assert!((current.0 - previous.0).abs() < 3. && (current.1 - previous.1).abs() < 3.);
+            assert!((current.0 - previous.0).abs() < 0.5 && (current.1 - previous.1).abs() < 0.4);
             previous = current;
         }
-        assert!((previous.0 - start.0) * sign > 25.);
+        assert!((previous.0 - start.0) * sign > if edge < 12 { 25. } else { 15. });
         assert!(previous.1 - start.1 > 20.);
     }
 }

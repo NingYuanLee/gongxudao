@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 480 332" width="1440" height="996" stroke-linejoin="round" stroke-linecap="round">
+  <title>共序岛 · 窗边来信</title>
+  <desc>日景、夜景和独立小图标。序仔在应用内由捧信动作装配，文字与控件另绘。</desc>
+  <defs>
+    <linearGradient id="sunwash" x1=".06" y1="0" x2=".7" y2=".92">
+      <stop offset="0" stop-color="#9bdbc2"/><stop offset=".43" stop-color="#cff0d1"/><stop offset=".83" stop-color="#ffedbd"/><stop offset="1" stop-color="#ffe3ab"/>
+    </linearGradient>
+    <linearGradient id="moonwash" x1=".2" y1="0" x2=".82" y2="1">
+      <stop offset="0" stop-color="#244f51"/><stop offset=".46" stop-color="#264347"/><stop offset="1" stop-color="#477578"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#fff7bb"/><stop offset="1" stop-color="#fff3aa" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x2=".21" y2="1"><stop offset="0" stop-color="#fff4a5"/><stop offset=".33" stop-color="#ffda6d"/><stop offset="1" stop-color="#df8941"/></linearGradient>
+    <linearGradient id="jade" x1=".21" y1=".18" x2=".84" y2="1"><stop offset="0" stop-color="#95d79e"/><stop offset="1" stop-color="#31876b"/></linearGradient>
+    <linearGradient id="red" x2=".31" y2="1"><stop offset="0" stop-color="#ffa375"/><stop offset=".55" stop-color="#f67557"/><stop offset="1" stop-color="#d74738"/></linearGradient>
+    <g id="hill">
+      <path d="M0 52Q8 48 24 52Q45 51 70 62Q79 63 89 68Q119 70 137 78Q171 80 222 60L231 60Q263 45 273 49Q287 51 300 56Q318 68 345 65Q390 55 415 61Q446 56 480 32V110H0Z" opacity=".37"/>
+      <path d="M0 48Q28 38 50 61Q88 80 148 88Q177 89 205 83Q225 82 251 78Q282 67 310 65L318 62Q328 64 342 59Q355 50 366 54Q391 48 420 61Q461 66 480 42V110H0Z" opacity=".52"/>
+      <path d="M0 59Q19 46 41 67L55 72Q103 97 155 92Q204 87 233 81Q263 77 301 86Q350 86 377 73Q416 64 453 49L480 53V111H0Z" opacity=".61"/>
+    </g>
+    <g id="larch">
+      <path d="M0 0L-1.4-7L-7-6L-3-12L-6.6-11L-2.7-18L-5-16L-2.4-24L-4.1-23L.1-34Q1-26 4-23H2.5L5.8-16L3-17Q4.5-12 7.3-10L3-11L7.4-5L1.3-7L1 0Z"/>
+      <path d="M0-31L-2.4-20L-.5-23L-1.8-15L1-17Z" fill="#fff2bc" opacity=".32"/>
+    </g>
+    <g id="forest">
+      <use href="#larch" transform="translate(7 73) scale(1.4)"/><use href="#larch" transform="translate(24 75) scale(.8)"/>
+      <use href="#larch" transform="translate(205 90) scale(.45)"/><use href="#larch" transform="translate(213 88) scale(.58)"/>
+      <use href="#larch" transform="translate(222 86) scale(.31)"/><use href="#larch" transform="translate(333 92) scale(.79)"/>
+      <use href="#larch" transform="translate(346 91) scale(.46)"/><use href="#larch" transform="translate(354 92) scale(.65)"/>
+      <use href="#larch" transform="translate(377 87) scale(.44)"/><use href="#larch" transform="translate(386 85) scale(1.08)"/>
+      <use href="#larch" transform="translate(396 85) scale(.78)"/><use href="#larch" transform="translate(410 86) scale(.62)"/>
+      <use href="#larch" transform="translate(427 79) scale(.67)"/><use href="#larch" transform="translate(443 83) scale(1.01)"/>
+      <use href="#larch" transform="translate(461 80) scale(.96)"/><use href="#larch" transform="translate(475 73) scale(1.25)"/>
+    </g>
+    <g id="star">
+      <path d="M0-8Q.8-1.3 6.4 0Q.8 1 0 8Q-1 1-6.4 0Q-1-1.3 0-8Z" fill="#fff4b6" stroke="#d49447" stroke-width=".85"/>
+    </g>
+    <g id="spray">
+      <path d="M-3 2Q12-1 25-10Q38-18 46-29" stroke="#275f4c" stroke-width="2" fill="none"/>
+      <path d="M8-3Q14-16 4-28Q-4-17 8-3ZM14-6Q22-14 15-29Q10-22 11-13ZM22-10Q31-19 28-31Q20-25 22-10ZM33-18Q32-31 43-36Q44-27 33-18ZM39-21Q49-29 56-27Q51-18 39-21ZM27-13Q38-9 48-16Q37-21 27-13ZM10-4Q20-6 30-1Q22 5 10-4Z" stroke="#205646" stroke-width="1.1" fill="url(#jade)"/>
+      <path d="M4-26Q6-13 9-6M16-25L14-12M41-33L35-23M33-13L43-15" stroke="#d9f1a4" stroke-width="1.1" fill="none" opacity=".8"/>
+    </g>
+    <g id="corners">
+      <use href="#spray" transform="translate(-3 11) scale(.65 -.84) rotate(7)"/>
+      <use href="#spray" transform="translate(9 0) scale(.68 -.76) rotate(24)"/>
+      <use href="#spray" transform="translate(485 60) scale(-1.2 -1.05) rotate(-4)"/>
+      <path d="M447 75C442 72 442 65 449 65C457 66 453 75 447 75Z" stroke="#8e5330" fill="#f48356"/>
+      <path d="M437 80C433 75 438 70 442 71C448 73 445 82 437 80Z" stroke="#986135" fill="#ffb85e"/>
+      <path d="M446 68L448 67M438 74L440 73" stroke="#ffefab" stroke-width="1.8"/>
+      <path d="M267 66Q273 60 279 66Q284 58 292 61M248 53Q252 50 256 53Q259 49 264 50" fill="none" stroke="#3c7161" stroke-width="1.55"/>
+    </g>
+    <path id="paper-edge" d="M0 87Q28 82 69 91Q110 98 156 91C182 88 201 85 235 89C264 97 299 95 318 96C347 94 379 86 406 87Q440 88 480 78V114H0Z"/>
+    <g id="meadow">
+      <path d="M0 69L5 77L7 69L12 82L18 76L18 83Q76 99 145 88L161 81L158 84Q207 74 251 85Q284 92 321 90Q365 91 419 74L415 78L436 74L451 65L460 67L480 52V102H0Z"/>
+      <path d="M114 89Q135 85 165 83M307 90Q326 89 333 87M371 83L381 81M242 87L251 88" stroke="#fff2bf" stroke-width="1.8" opacity=".76"/>
+    </g>
+    <g id="embers">
+      <use href="#star" transform="translate(106 18) scale(.84)"/><use href="#star" transform="translate(219 53) scale(.55)"/>
+      <use href="#star" transform="translate(252 73) scale(.52)"/><use href="#star" transform="translate(325 60) scale(.73)"/>
+      <path d="M103 73l3-1M113 75l1.1-1M227 23l2.2-1M302 64l1.3-1M462 57l1-2M318 76l2-.8M245 60l.6-1" fill="none" stroke="#fffac9" stroke-width="3"/>
+    </g>
+  </defs>
+  <g id="day" inkscape:groupmode="layer" inkscape:label="晨光与远山">
+    <rect width="480" height="112" fill="url(#sunwash)"/>
+    <ellipse cx="263" cy="39" rx="71" ry="55" fill="url(#halo)"/>
+    <circle cx="263" cy="38" r="17" fill="#ffca64"/>
+    <path d="M249 34Q254 20 270 24Q263 29 249 34Z" fill="#fff4ad"/>
+    <path d="M194 17Q214 15 222 18Q232 14 244 17L240 19Q250 20 253 21L214 21Q202 20 194 17ZM258 47Q278 44 293 46L310 47Q300 51 289 50Q270 52 258 47Z" fill="#fffef1" opacity=".74"/>
+    <path d="M0 17C30 6 87 12 129 5Q170 0 183 0H0ZM289 0Q274 17 257 14L226 8L219 9L202 0Z" fill="#fffae1" opacity=".2"/>
+    <use href="#hill" fill="#7bc49e"/><use href="#forest" fill="#45947a"/><use href="#meadow" fill="#70b891"/>
+    <use href="#corners"/><use href="#paper-edge" fill="#fcf8ed" stroke="#85ae86" stroke-width="1.4"/>
+    <ellipse cx="59" cy="103" rx="28" ry="3.6" fill="#839a69" opacity=".22"/>
+    <use href="#embers"/>
+    <path d="M142 96Q166 92 177 93M303 100Q320 102 347 96M407 92Q417 92 434 89" stroke="#d6c899" stroke-width="1.5" fill="none"/>
+  </g>
+  <g transform="translate(0 112)">
+    <g id="night" inkscape:groupmode="layer" inkscape:label="月下松林">
+      <rect width="480" height="112" fill="url(#moonwash)"/>
+      <ellipse cx="265" cy="34" rx="45" ry="44" fill="url(#halo)" opacity=".21"/>
+      <path d="M271 20C251 14 241 44 261 50Q277 54 283 39C264 46 257 26 271 20Z" fill="#ffe6a5" stroke="#fff6c6" stroke-width="1.3"/>
+      <path d="M190 58L191 58M248 17L250 16M280 15L282 15M212 32L213 32M299 55L300 56M232 44L233 43" stroke="#ffefa9" stroke-width="2.4"/>
+      <use href="#hill" fill="#29605c"/><use href="#forest" fill="#133d3d"/><use href="#meadow" fill="#2d6657"/>
+      <use href="#corners"/><use href="#paper-edge" fill="#1c3030" stroke="#669d82" stroke-width="1.4"/>
+      <ellipse cx="59" cy="103" rx="28" ry="3.6" fill="#0b1d1f" opacity=".46"/>
+      <use href="#embers"/>
+      <path d="M142 96Q166 92 177 93M303 100Q320 102 347 96M407 92Q417 92 434 89" stroke="#405c51" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="独立控件图标" transform="translate(0 236)">
+    <g id="quill">
+      <path d="M5 13Q4 8 10 8L23 9Q29 11 29 16L28 34L6 35Z" fill="#ffedbf" stroke="#476352" stroke-width="2.8"/>
+      <path d="M9 26L22 25M8 34Q3 32 3 38L25 37Q30 37 28 32L9 33Z" fill="#e6b876" stroke="#816347" stroke-width="2"/>
+      <path d="M16 24Q12 7 35 2L32 11L27 12L30 14Q26 20 16 24Z" fill="url(#jade)" stroke="#255a46" stroke-width="2.2"/>
+      <path d="M12 29Q17 20 26 12" fill="none" stroke="#15463a" stroke-width="2.4"/>
+    </g>
+    <g transform="translate(52 0)"><g id="gear">
+      <path d="M16 3L24 3L25 8L29 10L35 8L38 15L34 18L34 22L37 26L34 32L29 31L25 33L24 37L16 37L15 33L11 30L6 32L2 26L6 22L6 17L2 14L6 8L11 10L15 8Z" fill="#9bd6af" stroke="#20594c" stroke-width="3.3"/>
+      <path d="M19 13C10 14 12 28 21 27C30 26 29 12 19 13Z" fill="#ffedb0" stroke="#245a4e" stroke-width="3"/>
+    </g></g>
+    <g transform="translate(104 0)"><g id="close">
+      <path d="M8 9Q21 19 32 32M31 8Q20 22 9 31" fill="none" stroke="#285747" stroke-width="5" />
+    </g></g>
+    <g transform="translate(156 0)"><g id="plane">
+      <path d="M2 18Q17 11 36 4L28 35L19 26L13 34L12 23Z" fill="#fffbed" stroke="#164637" stroke-width="2.6"/>
+      <path d="M12 23L31 9L17 26L13 33Z" fill="#95e2bc" stroke="#306a51" stroke-width="1.8"/>
+      <path d="M19 26L27 33" stroke="#307258" stroke-width="1.3"/>
+    </g></g>
+    <g transform="translate(208 0)"><g id="stop">
+      <rect x="6" y="6" width="28" height="28" rx="7" fill="#fff8e3" stroke="#773d2b" stroke-width="2.4"/>
+    </g></g>
+    <g transform="translate(260 0)"><g id="tomato">
+      <path d="M17 10Q26 6 33 13C46 28 28 43 13 36C-4 29 2 6 17 10Z" fill="url(#red)" stroke="#8d4a37" stroke-width="2.7"/>
+      <path d="M18 9L13 5L20 6L24 1L24 7L30 7L24 11L27 16L20 12L14 15L16 10L10 10Z" fill="#78bd6a" stroke="#376c42" stroke-width="2.1"/>
+      <path d="M10 16Q7 18 8 22" stroke="#ffe8a3" stroke-width="3.5" fill="none"/>
+      <path d="M20 19L20 25L25 27" stroke="#fff5db" stroke-width="3.3" fill="none"/>
+    </g></g>
+    <g transform="translate(312 0)"><g id="paw" stroke="#225848" stroke-width="2.5" fill="#81c799">
+      <path d="M12 20Q20 11 28 21C41 33 32 40 22 34Q18 33 14 36C5 39 1 29 12 20Z"/>
+      <ellipse cx="6" cy="16" rx="4" ry="5.4" transform="rotate(-26 6 16)"/><ellipse cx="15" cy="8" rx="4" ry="6"/><ellipse cx="26" cy="9" rx="4" ry="6" transform="rotate(16 26 9)"/><ellipse cx="35" cy="17" rx="3.6" ry="5.3" transform="rotate(31 35 17)"/>
+      <path d="M15 25Q14 21 20 23Q24 20 25 24Q25 27 20 30Q16 28 15 25Z" fill="#fff5c7" stroke="none"/>
+    </g></g>
+    <g transform="translate(364 0)"><g id="calendar">
+      <path d="M4 12Q3 8 10 8L32 7Q36 7 36 12L36 33Q36 36 32 36L6 36Q4 36 4 33Z" fill="#fff1ca" stroke="#735a39" stroke-width="2.8"/>
+      <path d="M5 16L5 10L35 9L35 16Z" fill="#ee8855"/><path d="M4 16H35M12 4V11M28 4V11" stroke="#795234" stroke-width="3"/>
+      <path d="M15 30Q13 20 28 19Q28 29 15 30L13 32" fill="url(#jade)" stroke="#326e4f" stroke-width="2"/>
+    </g></g>
+    <g transform="translate(416 0)"><g id="heart">
+      <path d="M20 34C14 28 0 22 4 10Q8 0 20 11Q29 0 35 10C40 20 26 30 20 34Z" fill="url(#red)" stroke="#aa4d31" stroke-width="2.6"/>
+      <path d="M9 14Q9 11 12 11" stroke="#fff8c5" stroke-width="3.4" fill="none"/>
+    </g></g>
+  </g>
+  <g transform="translate(0 284)" inkscape:groupmode="layer" inkscape:label="叶印与金铃">
+    <g id="sprout">
+      <path d="M21 34Q22 19 13 15M21 26L31 12" fill="none" stroke="#38744c" stroke-width="3"/>
+      <path d="M19 22Q6 25 3 10Q19 9 19 22ZM22 20C19 9 26 4 37 4Q37 19 22 20Z" fill="url(#jade)" stroke="#225341" stroke-width="2.4"/>
+      <path d="M12 15L16 19M26 15L31 10" stroke="#e8f5b0" stroke-width="2.4"/>
+      <path d="M11 34Q18 29 29 34" stroke="#b88042" stroke-width="3.6" fill="none"/>
+    </g>
+    <g transform="translate(52 0)"><g id="bell">
+      <path d="M17 9Q16-2 23 4Q25 9 20 11" stroke="#915329" stroke-width="2.8" fill="#efac41"/>
+      <path d="M5 23C5 4 36 2 36 23C36 41 6 44 5 23Z" fill="url(#gold)" stroke="#99572d" stroke-width="2.5"/>
+      <path d="M4 20Q19 16 36 19M21 33L22 38" fill="none" stroke="#a9602a" stroke-width="2.6"/>
+      <circle cx="21" cy="30" r="3.6" fill="#744321"/>
+      <path d="M11 15L14 13M11 25L12 28" stroke="#fff5bf" stroke-width="2.7"/>
+    </g></g>
+  </g>
+</svg>

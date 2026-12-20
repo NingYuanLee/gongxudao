@@ -41,38 +41,3 @@ pub struct PetPosition {
     pub x: i32,
     pub y: i32,
 }
-
-/// 钻入时头部在主岛胶囊中的插槽：左右两端及相邻区块之间。
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum PetSlot {
-    #[default]
-    Left,
-    AfterGregorian,
-    AfterCalendar,
-    AfterClock,
-    AfterWeather,
-    Right,
-}
-impl PetSlot {
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::Left => "left",
-            Self::AfterGregorian => "after_gregorian",
-            Self::AfterCalendar => "after_calendar",
-            Self::AfterClock => "after_clock",
-            Self::AfterWeather => "after_weather",
-            Self::Right => "right",
-        }
-    }
-    pub fn parse(value: &str) -> Option<Self> {
-        match value {
-            "left" => Some(Self::Left),
-            "after_gregorian" => Some(Self::AfterGregorian),
-            "after_calendar" => Some(Self::AfterCalendar),
-            "after_clock" => Some(Self::AfterClock),
-            "after_weather" => Some(Self::AfterWeather),
-            "right" => Some(Self::Right),
-            _ => None,
-        }
-    }
-}

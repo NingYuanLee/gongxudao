@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="1298" height="1756" viewBox="0 0 1298 1756" data-body="nose" stroke-linecap="round" stroke-linejoin="round">
+<title>序仔 · 鼻头与口鼻毛 · 部件原画与动作姿态</title>
+<desc>鼻尖高光和口鼻周围的乳白色毛晕分开绘制。 原画用于动作装配，姿态用于对照。图注和底纸可单独隐藏。</desc>
+<defs><radialGradient id="pigment-10"><stop stop-color="#ebad64" /><stop offset=".55" stop-color="#ebad64" stop-opacity=".54" /><stop offset="1" stop-color="#ebad64" stop-opacity="0" /></radialGradient><radialGradient id="pigment-11"><stop stop-color="#fff8e5" /><stop offset=".55" stop-color="#fff8e5" stop-opacity=".54" /><stop offset="1" stop-color="#fff8e5" stop-opacity="0" /></radialGradient><linearGradient x1="0%" x2="0%" y1="0%" y2="100%" id="pigment-45"><stop offset="0%" stop-color="#408067" /><stop offset="50%" stop-color="#0a312c" /><stop offset="100%" stop-color="#061d1e" /></linearGradient></defs>
+<g id="paper" inkscape:groupmode="layer" inkscape:label="底纸">
+<rect x="0" y="0" width="1298" height="1756" rx="0" fill="#f3f4ed"/>
+<rect x="46" y="213" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="290" y="213" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="534" y="213" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="778" y="213" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="1022" y="213" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="46" y="449" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="290" y="449" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="534" y="449" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="778" y="449" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="1022" y="449" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="46" y="685" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="290" y="685" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="534" y="685" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="46" y="993" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="290" y="993" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="534" y="993" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="778" y="993" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="1022" y="993" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="46" y="1229" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="290" y="1229" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="534" y="1229" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="778" y="1229" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="1022" y="1229" width="230" height="222" rx="13" fill="#cee3d9"/>
+<rect x="46" y="1465" width="230" height="222" rx="13" fill="#cee3d9"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="图注与编号" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="46" y="33" width="34" height="4" rx="2" fill="#cf774c"/>
+<text x="92" y="41" font-size="16" fill="#24685c" font-weight="600" text-anchor="start">序仔    /    身体部件    /    五官</text>
+<text x="46" y="99" font-size="39" fill="#103e39" font-weight="700" text-anchor="start">鼻头与口鼻毛</text>
+<text x="46" y="134" font-size="16" fill="#526e69" font-weight="500" text-anchor="start">鼻尖高光和口鼻周围的乳白色毛晕分开绘制。</text>
+<text x="1252" y="43" font-size="18" fill="#24685c" font-weight="600" text-anchor="end">07   /   18</text>
+<text x="1252" y="99" font-size="19" fill="#24685c" font-weight="600" text-anchor="end">13 格原画     11 格姿态</text>
+<rect x="46" y="167" width="27" height="27" rx="7" fill="#24685c"/>
+<text x="59.5" y="187" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="85" y="189" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">部件原画</text>
+<text x="199" y="188" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">同一画法只收一格，左右按画面方向标注</text>
+<text x="1252" y="188" font-size="16" fill="#24685c" font-weight="600" text-anchor="end">13 格</text>
+<text x="60" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A01</text>
+<text x="161.0" y="404" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">00  正面站立 · 鼻头</text>
+<text x="161.0" y="425" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">五条轨道共用</text>
+<text x="304" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A02</text>
+<text x="405.0" y="404" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">01  半侧站立 · 鼻头</text>
+<text x="405.0" y="425" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随 · 情景</text>
+<text x="548" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A03</text>
+<text x="649.0" y="404" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">03  斜向着地 · 口鼻毛</text>
+<text x="649.0" y="425" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随 · 情景</text>
+<text x="792" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A04</text>
+<text x="893.0" y="404" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">13  正上方仰望 · 口鼻毛</text>
+<text x="893.0" y="425" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="1036" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A05</text>
+<text x="1137.0" y="404" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">14  偏右仰望 · 口鼻毛</text>
+<text x="1137.0" y="425" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="60" y="471" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A06</text>
+<text x="161.0" y="640" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">15  右斜上看 · 口鼻毛</text>
+<text x="161.0" y="661" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="304" y="471" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A07</text>
+<text x="405.0" y="640" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">16  向右抬头 · 口鼻毛</text>
+<text x="405.0" y="661" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="548" y="471" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A08</text>
+<text x="649.0" y="640" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">17  向右侧站 · 鼻头</text>
+<text x="649.0" y="661" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随 · 情景</text>
+<text x="792" y="471" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A09</text>
+<text x="893.0" y="640" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">26  向左侧身仰望 · 鼻头</text>
+<text x="893.0" y="661" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="1036" y="471" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A10</text>
+<text x="1137.0" y="640" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">29  仰望正上方 · 口鼻毛</text>
+<text x="1137.0" y="661" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="60" y="707" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A11</text>
+<text x="161.0" y="876" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">30  偏右向上看 · 口鼻毛</text>
+<text x="161.0" y="897" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="304" y="707" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A12</text>
+<text x="405.0" y="876" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">31  右半侧仰望 · 口鼻毛</text>
+<text x="405.0" y="897" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="548" y="707" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A13</text>
+<text x="649.0" y="876" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">半背 · 鼻头</text>
+<text x="649.0" y="897" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">情景 · 背影</text>
+<rect x="46" y="947" width="27" height="27" rx="7" fill="#a55437"/>
+<text x="59.5" y="967" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="85" y="969" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">动作姿态</text>
+<text x="199" y="968" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">按实际动作取样，保留镜像、倾斜和关节弯曲</text>
+<text x="1252" y="968" font-size="16" fill="#a55437" font-weight="600" text-anchor="end">11 格</text>
+<text x="60" y="1015" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B01</text>
+<text x="161.0" y="1184" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">06  斜前着地 · 口鼻毛</text>
+<text x="161.0" y="1205" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="304" y="1015" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B02</text>
+<text x="405.0" y="1184" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">08  半侧微倾 · 鼻头</text>
+<text x="405.0" y="1205" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="548" y="1015" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B03</text>
+<text x="649.0" y="1184" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">10  向左抬头 · 口鼻毛</text>
+<text x="649.0" y="1205" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="792" y="1015" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B04</text>
+<text x="893.0" y="1184" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">11  左斜上看 · 口鼻毛</text>
+<text x="893.0" y="1205" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="1036" y="1015" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B05</text>
+<text x="1137.0" y="1184" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">12  偏左仰望 · 口鼻毛</text>
+<text x="1137.0" y="1205" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="60" y="1251" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B06</text>
+<text x="161.0" y="1420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">25  向左侧站 · 鼻头</text>
+<text x="161.0" y="1441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="304" y="1251" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B07</text>
+<text x="405.0" y="1420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">27  偏左侧抬头 · 鼻头</text>
+<text x="405.0" y="1441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="548" y="1251" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B08</text>
+<text x="649.0" y="1420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">31  偏右侧抬头 · 鼻头</text>
+<text x="649.0" y="1441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="792" y="1251" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B09</text>
+<text x="893.0" y="1420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">32  右侧微仰 · 鼻头</text>
+<text x="893.0" y="1441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="1036" y="1251" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B10</text>
+<text x="1137.0" y="1420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">鼻尖轻嗅</text>
+<text x="1137.0" y="1441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">表情 · 平静</text>
+<text x="60" y="1487" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B11</text>
+<text x="161.0" y="1656" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">悠闲 · 鼻头</text>
+<text x="161.0" y="1677" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">情景</text>
+<rect x="46" y="1718" width="1206" height="1" rx="0" fill="#c9d7ce"/>
+<text x="46" y="1742" font-size="14" fill="#526e69" font-weight="500" text-anchor="start">分层 SVG    /    原画与姿态按格放大，尺寸不代表实际比例</text>
+<text x="1252" y="1742" font-size="14" fill="#526e69" font-weight="600" text-anchor="end">序仔   ·   鼻头与口鼻毛</text>
+</g>
+<g id="originals" inkscape:groupmode="layer" inkscape:label="A  部件原画">
+<g id="A01" data-name="00  正面站立 · 鼻头" data-box="54 238 214 142" data-poses="0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 0.10 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.20 0.21 0.22 0.23 0.24 0.25 0.26 0.27 0.28 0.29 0.30 0.31 0.32 1.0 1.1 1.2 1.3 2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 3.0 3.1 3.2 3.3 3.4 3.5 3.6 3.7 4.1 4.2 4.4 4.6 4.7 4.8 4.9 4.10 4.11 4.12 4.14 4.16 4.17 4.18 4.20 4.22 4.24 4.25" data-frames="0.0.ear.0 0.1.peek.229 0.2.peek.229 0.3.ear.0 0.4.ear.0 0.5.ear.0 0.6.ear.0 0.7.ear.0 0.8.peek.229 0.9.peek.229 0.10.ear.0 0.11.ear.0 0.12.ear.0 0.13.ear.0 0.14.ear.0 0.15.ear.0 0.16.ear.0 0.17.peek.229 0.18.ear.0 0.19.ear.0 0.20.ear.0 0.21.ear.0 0.22.ear.0 0.23.ear.0 0.24.ear.0 0.25.peek.229 0.26.peek.229 0.27.ear.0 0.28.ear.0 0.29.ear.0 0.30.ear.0 0.31.ear.0 0.32.peek.229 1.0.ear.0 1.1.hold.0 1.2.timerAlarm.0 1.3.readLetter.0 2.0.ear.0 2.1.emotion.0 2.2.emotion.0 2.3.emotion.0 2.4.emotion.0 2.5.emotion.0 2.6.emotion.0 2.7.emotion.0 3.0.breathe.0 3.1.chuckle.0 3.2.stamp.0 3.3.sigh.0 3.4.skip.0 3.5.startle.0 3.6.tremble.0 3.7.wipe.0 4.1.boredA.0 4.2.cuteA.0 4.4.sleepA.0 4.6.shopA.0 4.7.drinkA.0 4.8.eatA.0 4.9.cookA.0 4.10.sweepA.312 4.11.sortA.0 4.12.carryA.933 4.14.studyA.0 4.16.playA.0 4.17.gameA.0 4.18.musicA.0 4.20.photoA.0 4.22.weightsA.0 4.24.ropeA.0 4.25.basketA.0" data-view="1 0 0 1 68 -36" transform="translate(161 309) scale(9.7) translate(-297.000000 -270.184392) matrix(1 0 0 1 68 -36)" data-binds="0.nose 3.nose 4.nose 5.nose 6.nose 7.nose 10.nose 11.nose 12.nose 13.nose 14.nose 15.nose 16.nose 18.nose 19.nose 20.nose 21.nose 22.nose 23.nose 24.nose 27.nose 28.nose 29.nose 30.nose 31.nose m1.nose m2.nose m3.nose m4.nose m5.nose m6.nose m7.nose" inkscape:groupmode="layer" inkscape:label="A01  00  正面站立 · 鼻头  /  五条轨道共用"><g id="art-0-nose"><g transform="translate(229 306) scale(1 1)"><path fill="url(#pigment-45)" d="M-10 0C-10 -7 10 -8 10 0Q10 2 6 3Q0 9 -6 3Q-10 3 -10 0" /><ellipse cx="2" cy="-2" rx="2.4" ry="1.1" transform="rotate(0 2 -2)" fill="#fff4d8" /></g></g></g>
+<g id="A02" data-name="01  半侧站立 · 鼻头" data-box="298 238 214 142" data-poses="0.1 0.2 0.8 0.9 4.0 4.3 4.10 4.12 4.13 4.15 4.23 4.25 4.26 4.30" data-frames="0.1.ear.0 0.2.ear.0 0.8.ear.0 0.9.ear.0 4.0.walkA.229 4.3.restA.0 4.10.sweepA.0 4.12.carryA.0 4.13.plantA.0 4.15.workB.612 4.23.runA.229 4.25.basketB.855 4.26.footballB.535 4.30.swimA.0" data-view="0.95458 0.0573493 -0.0348995 0.9993908 -319.48697 -73.4631978" transform="translate(405 309) scale(10.81507) translate(-355.460129 -266.715729) matrix(0.95458 0.0573493 -0.0348995 0.9993908 -319.48697 -73.4631978)" data-binds="1.nose 2.nose 8.nose 9.nose" inkscape:groupmode="layer" inkscape:label="A02  01  半侧站立 · 鼻头  /  跟随 · 情景"><g id="art-1-nose"><g transform="translate(718 299) scale(0.9 1)"><path fill="url(#pigment-45)" d="M-10 0C-10 -7 10 -8 10 0Q10 2 6 3Q0 9 -6 3Q-10 3 -10 0" /><ellipse cx="2" cy="-2" rx="2.4" ry="1.1" transform="rotate(0 2 -2)" fill="#fff4d8" /></g></g></g>
+<g id="A03" data-name="03  斜向着地 · 口鼻毛" data-box="542 238 214 142" data-poses="0.3 0.4 0.5 0.6 0.7 0.18 0.19 0.20 0.21 0.22 0.23 0.24 4.4" data-frames="0.3.ear.0 0.4.ear.0 0.5.ear.0 0.6.ear.0 0.7.ear.0 0.18.ear.0 0.19.ear.0 0.20.ear.0 0.21.ear.0 0.22.ear.0 0.23.ear.0 0.24.ear.0 4.4.sleepA.0" data-view="0.9257193 0.1632293 -0.1736482 0.9848078 472 390" transform="translate(649 309) scale(2.85117) translate(-471.652710 -391.969620) matrix(0.9257193 0.1632293 -0.1736482 0.9848078 472 390)" data-binds="3.veil 4.veil 5.veil 6.veil 7.veil 18.veil 19.veil 20.veil 21.veil 22.veil 23.veil 24.veil" inkscape:groupmode="layer" inkscape:label="A03  03  斜向着地 · 口鼻毛  /  跟随 · 情景"><g id="art-3-veil"><ellipse cx="0" cy="2" rx="37" ry="21" fill="url(#pigment-11)" opacity="0.8" /></g></g>
+<g id="A04" data-name="13  正上方仰望 · 口鼻毛" data-box="786 238 214 142" data-poses="0.13" data-frames="0.13.ear.0" data-view="1 0 0 1 68 -36" transform="translate(893 309) scale(2.318841) translate(-296.000000 -240.000000) matrix(1 0 0 1 68 -36)" data-binds="13.veil" inkscape:groupmode="layer" inkscape:label="A04  13  正上方仰望 · 口鼻毛  /  跟随"><g id="art-13-veil"><ellipse cx="228" cy="276" rx="40" ry="28" fill="url(#pigment-11)" opacity="0.8" /></g></g>
+<g id="A05" data-name="14  偏右仰望 · 口鼻毛" data-box="1030 238 214 142" data-poses="0.12 0.14" data-frames="0.12.ear.0 0.14.ear.0" data-view="1 0 0 1 74 -36" transform="translate(1137 309) scale(2.318841) translate(-326.000000 -242.000000) matrix(1 0 0 1 74 -36)" data-binds="14.veil 12.veil" inkscape:groupmode="layer" inkscape:label="A05  14  偏右仰望 · 口鼻毛  /  跟随"><g id="art-14-veil"><ellipse cx="252" cy="278" rx="40" ry="28" fill="url(#pigment-11)" opacity="0.8" /></g></g>
+<g id="A06" data-name="15  右斜上看 · 口鼻毛" data-box="54 474 214 142" data-poses="0.11 0.15" data-frames="0.11.ear.0 0.15.ear.0" data-view="1 0 0 1 78 -36" transform="translate(161 545) scale(2.318841) translate(-350.000000 -249.000000) matrix(1 0 0 1 78 -36)" data-binds="15.veil 11.veil" inkscape:groupmode="layer" inkscape:label="A06  15  右斜上看 · 口鼻毛  /  跟随"><g id="art-15-veil"><ellipse cx="272" cy="285" rx="40" ry="28" fill="url(#pigment-11)" opacity="0.8" /></g></g>
+<g id="A07" data-name="16  向右抬头 · 口鼻毛" data-box="298 474 214 142" data-poses="0.10 0.16" data-frames="0.10.ear.0 0.16.ear.0" data-view="1 0 0 1 68 -36" transform="translate(405 545) scale(2.318841) translate(-354.000000 -262.000000) matrix(1 0 0 1 68 -36)" data-binds="16.veil 10.veil" inkscape:groupmode="layer" inkscape:label="A07  16  向右抬头 · 口鼻毛  /  跟随"><g id="art-16-veil"><ellipse cx="286" cy="298" rx="40" ry="28" fill="url(#pigment-11)" opacity="0.8" /></g></g>
+<g id="A08" data-name="17  向右侧站 · 鼻头" data-box="542 474 214 142" data-poses="0.17 0.25 0.32 4.0 4.5 4.10 4.12 4.15 4.23 4.25 4.26 4.27 4.28 4.29 4.30 4.31" data-frames="0.17.ear.0 0.25.ear.0 0.32.ear.0 4.0.walkA.0 4.5.looA.0 4.10.sweepB.551 4.12.carryA.661 4.15.workA.0 4.23.runA.0 4.25.basketB.155 4.26.footballA.0 4.27.racketA.0 4.28.bathA.0 4.29.washA.0 4.30.swimB.460 4.31.cycleA.0" data-view="1 0 0 1 -821 -36" transform="translate(649 545) scale(10.95417) translate(-395.000000 -254.184387) matrix(1 0 0 1 -821 -36)" data-binds="17.nose 25.nose 32.nose" inkscape:groupmode="layer" inkscape:label="A08  17  向右侧站 · 鼻头  /  跟随 · 情景"><g id="art-17-nose"><g transform="translate(1216 290) scale(0.63 1)"><path fill="url(#pigment-45)" d="M-10 0C-10 -7 10 -8 10 0Q10 2 6 3Q0 9 -6 3Q-10 3 -10 0" /><ellipse cx="2" cy="-2" rx="2.4" ry="1.1" transform="rotate(0 2 -2)" fill="#fff4d8" /></g></g></g>
+<g id="A09" data-name="26  向左侧身仰望 · 鼻头" data-box="786 474 214 142" data-poses="0.26" data-frames="0.26.ear.0" data-view="-1.1104182 -0.1461893 -0.1305262 0.9914449 1586.01789 112.738499" transform="translate(893 545) scale(10.84177) translate(-197.930061 -222.616822) matrix(-1.1104182 -0.1461893 -0.1305262 0.9914449 1586.01789 112.738499)" data-binds="26.nose" inkscape:groupmode="layer" inkscape:label="A09  26  向左侧身仰望 · 鼻头  /  跟随"><g id="art-26-nose"><g transform="translate(1216 290) scale(0.63 1)"><path fill="url(#pigment-45)" d="M-10 0C-10 -7 10 -8 10 0Q10 2 6 3Q0 9 -6 3Q-10 3 -10 0" /><ellipse cx="-2" cy="-2" rx="2.4" ry="1.1" transform="rotate(0 2 -2)" fill="#fff4d8" /></g></g></g>
+<g id="A10" data-name="29  仰望正上方 · 口鼻毛" data-box="1030 474 214 142" data-poses="0.29" data-frames="0.29.ear.0" data-view="1 0 0 1 0 0" transform="translate(1137 545) scale(2.033543) translate(-300.000000 -191.225000) matrix(1 0 0 1 0 0)" data-binds="29.head.veil" inkscape:groupmode="layer" inkscape:label="A10  29  仰望正上方 · 口鼻毛  /  跟随"><g id="art-29-head-veil" transform="translate(0 -4)" inkscape:groupmode="layer" inkscape:label="口鼻水彩"><ellipse cx="300" cy="195" rx="48" ry="27" fill="url(#pigment-11)" opacity="0.89" /><ellipse cx="299" cy="212" rx="29" ry="10" fill="url(#pigment-10)" opacity="0.13" /><g transform="translate(300 203) rotate(0)"><path fill="#eaa673" opacity="0.23" d="M-13 7Q-9 8 -2 12Q-10 12 -13 7M9 9Q21 7 27 -1Q25 8 9 9" /></g></g></g>
+<g id="A11" data-name="30  偏右向上看 · 口鼻毛" data-box="54 710 214 142" data-poses="0.28 0.30" data-frames="0.28.ear.0 0.30.ear.0" data-view="1 0 0 1 0 0" transform="translate(161 781) scale(2.051742) translate(-349.000000 -199.000000) matrix(1 0 0 1 0 0)" data-binds="30.head.veil" inkscape:groupmode="layer" inkscape:label="A11  30  偏右向上看 · 口鼻毛  /  跟随"><g id="art-30-head-veil" transform="translate(26 3)" inkscape:groupmode="layer" inkscape:label="口鼻水彩"><ellipse cx="323" cy="196" rx="48" ry="27" fill="url(#pigment-11)" opacity="0.89" transform="rotate(-5 323 196)" /><ellipse cx="322" cy="213" rx="29" ry="10" fill="url(#pigment-10)" opacity="0.13" transform="rotate(-5 322 213)" /><g transform="translate(323 204) rotate(-5)"><path fill="#eaa673" opacity="0.23" d="M-13 7Q-9 8 -2 12Q-10 12 -13 7M9 9Q21 7 27 -1Q25 8 9 9" /></g></g></g>
+<g id="A12" data-name="31  右半侧仰望 · 口鼻毛" data-box="298 710 214 142" data-poses="0.27 0.31" data-frames="0.27.ear.0 0.31.ear.0" data-view="1 0 0 1 0 0" transform="translate(405 781) scale(2.235652) translate(-415.840012 -211.000000) matrix(1 0 0 1 0 0)" data-binds="31.head.veil" inkscape:groupmode="layer" inkscape:label="A12  31  右半侧仰望 · 口鼻毛  /  跟随"><g id="art-31-head-veil" transform="translate(55 10) scale(.93 1)" inkscape:groupmode="layer" inkscape:label="口鼻水彩"><ellipse cx="388" cy="201" rx="48" ry="27" fill="url(#pigment-11)" opacity="0.89" transform="rotate(-14 388 201)" /><ellipse cx="387" cy="218" rx="29" ry="10" fill="url(#pigment-10)" opacity="0.13" transform="rotate(-14 387 218)" /><g transform="translate(388 209) rotate(-14)"><path fill="#eaa673" opacity="0.23" d="M-13 7Q-9 8 -2 12Q-10 12 -13 7M9 9Q21 7 27 -1Q25 8 9 9" /></g></g></g>
+<g id="A13" data-name="半背 · 鼻头" data-box="542 710 214 142" data-poses="4.19 4.25 5.0" data-frames="4.19.paintA.0 4.25.basketB.155 5.0" data-view="1.022 -0.062 0 1 -1252.044 57.124" transform="translate(649 781) scale(10.86462) translate(-399.507980 -248.116386) matrix(1.022 -0.062 0 1 -1252.044 57.124)" data-binds="rear.cheek.nose" inkscape:groupmode="layer" inkscape:label="A13  半背 · 鼻头  /  情景 · 背影"><g id="art-rear-cheek-nose" inkscape:groupmode="layer" inkscape:label="鼻头"><g transform="translate(1616 291) scale(0.6 1)"><path fill="url(#pigment-45)" d="M-10 0C-10 -7 10 -8 10 0Q10 2 6 3Q0 9 -6 3Q-10 3 -10 0" /><ellipse cx="2" cy="-2" rx="2.4" ry="1.1" transform="rotate(0 2 -2)" fill="#fff4d8" /></g></g></g>
+</g>
+<g id="examples" inkscape:groupmode="layer" inkscape:label="B  动作姿态">
+<g id="B01" data-name="06  斜前着地 · 口鼻毛" data-box="54 1018 214 142" data-poses="0.6" data-frames="0.6.ear.0" data-view="-0.994522 0.1045285 0.1045285 0.994522 212 392" transform="translate(161 1089) scale(2.667116) translate(-212.209061 -393.989044) matrix(-0.994522 0.1045285 0.1045285 0.994522 212 392)" data-frame="0.6.ear.0" inkscape:groupmode="layer" inkscape:label="B01  06  斜前着地 · 口鼻毛  /  跟随"><use xlink:href="#art-3-veil" /></g>
+<g id="B02" data-name="08  半侧微倾 · 鼻头" data-box="298 1018 214 142" data-poses="0.8" data-frames="0.8.ear.0" data-view="-0.9301193 0.2222391 0.2079117 0.9781476 834.4707031 -164.600235" transform="translate(405 1089) scale(10.71594) translate(-228.783998 -287.484102) matrix(-0.9301193 0.2222391 0.2079117 0.9781476 834.4707031 -164.600235)" data-frame="0.8.ear.0" inkscape:groupmode="layer" inkscape:label="B02  08  半侧微倾 · 鼻头  /  跟随"><use xlink:href="#art-1-nose" /></g>
+<g id="B03" data-name="10  向左抬头 · 口鼻毛" data-box="542 1018 214 142" data-poses="0.10" data-frames="0.10.ear.0" data-view="-1 0 0 1 532 -36" transform="translate(649 1089) scale(2.318841) translate(-246.000000 -262.000000) matrix(-1 0 0 1 532 -36)" data-frame="0.10.ear.0" inkscape:groupmode="layer" inkscape:label="B03  10  向左抬头 · 口鼻毛  /  跟随"><use xlink:href="#art-16-veil" /></g>
+<g id="B04" data-name="11  左斜上看 · 口鼻毛" data-box="786 1018 214 142" data-poses="0.11" data-frames="0.11.ear.0" data-view="-1 0 0 1 512 -36" transform="translate(893 1089) scale(2.318841) translate(-240.000000 -249.000000) matrix(-1 0 0 1 512 -36)" data-frame="0.11.ear.0" inkscape:groupmode="layer" inkscape:label="B04  11  左斜上看 · 口鼻毛  /  跟随"><use xlink:href="#art-15-veil" /></g>
+<g id="B05" data-name="12  偏左仰望 · 口鼻毛" data-box="1030 1018 214 142" data-poses="0.12" data-frames="0.12.ear.0" data-view="-1 0 0 1 516 -36" transform="translate(1137 1089) scale(2.318841) translate(-264.000000 -242.000000) matrix(-1 0 0 1 516 -36)" data-frame="0.12.ear.0" inkscape:groupmode="layer" inkscape:label="B05  12  偏左仰望 · 口鼻毛  /  跟随"><use xlink:href="#art-14-veil" /></g>
+<g id="B06" data-name="25  向左侧站 · 鼻头" data-box="54 1254 214 142" data-poses="0.25" data-frames="0.25.ear.0" data-view="-1 0 0 1 1421 -36" transform="translate(161 1325) scale(10.95417) translate(-205.000000 -254.184387) matrix(-1 0 0 1 1421 -36)" data-frame="0.25.ear.0" inkscape:groupmode="layer" inkscape:label="B06  25  向左侧站 · 鼻头  /  跟随"><use xlink:href="#art-17-nose" /></g>
+<g id="B07" data-name="27  偏左侧抬头 · 鼻头" data-box="298 1254 214 142" data-poses="0.27" data-frames="0.27.ear.0" data-view="-0.9838799 -0.2453088 -0.2554695 1.0246323 512.4821777 -54.361763" transform="translate(405 1325) scale(9.737395) translate(-208.952904 -202.972386) matrix(-0.9838799 -0.2453088 -0.2554695 1.0246323 512.4821777 -54.361763)" data-frame="0.27.ear.0" inkscape:groupmode="layer" inkscape:label="B07  27  偏左侧抬头 · 鼻头  /  跟随"><use xlink:href="#art-0-nose" /></g>
+<g id="B08" data-name="31  偏右侧抬头 · 鼻头" data-box="542 1254 214 142" data-poses="0.31" data-frames="0.31.ear.0" data-view="0.9838799 -0.2453088 0.2554695 1.0246323 87.5178375 -54.361763" transform="translate(649 1325) scale(9.667346) translate(-390.974918 -202.972386) matrix(0.9838799 -0.2453088 0.2554695 1.0246323 87.5178375 -54.361763)" data-frame="0.31.ear.0" inkscape:groupmode="layer" inkscape:label="B08  31  偏右侧抬头 · 鼻头  /  跟随"><use xlink:href="#art-0-nose" /></g>
+<g id="B09" data-name="32  右侧微仰 · 鼻头" data-box="786 1254 214 142" data-poses="0.32" data-frames="0.32.ear.0" data-view="1.1784385 -0.1845385 0.1562575 0.9978395 -1072.7342529 153.2473602" transform="translate(893 1325) scale(10.71657) translate(-405.530795 -218.286549) matrix(1.1784385 -0.1845385 0.1562575 0.9978395 -1072.7342529 153.2473602)" data-frame="0.32.ear.0" inkscape:groupmode="layer" inkscape:label="B09  32  右侧微仰 · 鼻头  /  跟随"><use xlink:href="#art-17-nose" /></g>
+<g id="B10" data-name="鼻尖轻嗅" data-box="1030 1254 214 142" data-poses="2.0" data-frames="2.0.nose.190" data-view="1.0902673 0.0399783 -0.0390988 1.0662833 60.0269432 -68.8912811" transform="translate(1137 1325) scale(8.824766) translate(-297.726715 -266.743057) matrix(1.0902673 0.0399783 -0.0390988 1.0662833 60.0269432 -68.8912811)" data-frame="2.0.nose.190" inkscape:groupmode="layer" inkscape:label="B10  鼻尖轻嗅  /  表情 · 平静"><use xlink:href="#art-0-nose" /></g>
+<g id="B11" data-name="悠闲 · 鼻头" data-box="54 1490 214 142" data-poses="4.3" data-frames="4.3.restA.0" data-view="0.9011038 -0.3201939 0.358368 0.9335804 -506.4628286 189.675829" transform="translate(161 1561) scale(10.53884) translate(-247.612852 -238.819409) matrix(0.9011038 -0.3201939 0.358368 0.9335804 -506.4628286 189.675829)" data-frame="4.3.restA.0" inkscape:groupmode="layer" inkscape:label="B11  悠闲 · 鼻头  /  情景"><use xlink:href="#art-1-nose" /></g>
+</g>
+</svg>

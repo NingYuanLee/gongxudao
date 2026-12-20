@@ -1,18 +1,24 @@
 //! Owns the pet's attention. Notification presentation and message sources
 //! use this boundary instead of writing directly into mouse-follow channels.
-use crate::pet::animation::{Animation, HeldAttention, RigPose};
+use crate::pet::animation::{Animation, RigPose};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Mode {
     #[default]
     Follow,
     Notification,
+    Scene,
+    Cuju,
 }
+
 impl Mode {
+    pub const ALL: [Self; 4] = [Self::Follow, Self::Notification, Self::Scene, Self::Cuju];
     pub fn label(self) -> &'static str {
         match self {
-            Self::Follow => "跟随",
-            Self::Notification => "通知",
+            Self::Follow => "跟随鼠标",
+            Self::Notification => "消息通知",
+            Self::Scene => "情景演绎",
+            Self::Cuju => "桌面蹴鞠",
         }
     }
 }
@@ -20,38 +26,39 @@ impl Mode {
 #[derive(Default)]
 pub struct Controller {
     animation: Animation,
-    held: Option<HeldAttention>,
+    mode: Mode,
 }
 impl Controller {
     pub fn mode(&self) -> Mode {
-        if self.held.is_some() {
-            Mode::Notification
-        } else {
-            Mode::Follow
-        }
+        self.mode
     }
     /// Idempotent: repeated requests do not restart an action or change its aim.
     pub fn set_mode(&mut self, mode: Mode) -> bool {
         if self.mode() == mode {
             return false;
         }
-        match mode {
-            Mode::Follow => {
-                self.animation.resume_attention();
-                self.held = None;
-            }
-            Mode::Notification => self.held = Some(self.animation.hold_attention()),
-        }
+        self.animation.reset_cursor_gestures();
+        self.mode = mode;
         true
     }
+    pub fn set_motions(&mut self, motions: crate::config::follow::Motions) {
+        self.animation.set_motions(motions);
+    }
     pub fn update(&mut self, x: f32, y: f32, dt: f32, mood: usize) -> RigPose {
-        match self.held {
-            Some(held) => self.animation.update_held(held, dt, mood),
-            None => self.animation.update(x, y, dt, mood),
+        match self.mode {
+            Mode::Follow => self.animation.update(x, y, dt, mood),
+            Mode::Notification | Mode::Scene | Mode::Cuju => self.animation.update_front(dt, mood),
         }
     }
-    pub fn face_front_for_notification(&mut self) {
-        self.held = Some(self.animation.front_attention());
+    pub fn peeking(&self) -> bool {
+        self.animation.peeking()
+    }
+    pub fn region(&self) -> i32 {
+        let (zone, direction) = self.debug_region();
+        if zone == 0 {
+            return 0;
+        }
+        1 + direction.unwrap_or(0) as i32 + 16 * i32::from(zone - 1)
     }
     pub fn playback_speed(&self) -> f32 {
         self.animation.playback_speed()
@@ -100,19 +107,19 @@ mod tests {
         }
     }
     #[test]
-    fn notification_keeps_pose_and_gaze_but_micro_animations_continue() {
+    fn notification_faces_forward_but_micro_animations_continue() {
         let mut behavior = Controller::default();
+        behavior.set_mode(Mode::Notification);
         let mut before = RigPose::default();
         for _ in 0..180 {
-            before = behavior.update(0.2, 0.3, DT, 0);
+            before = behavior.update(0., 0., DT, 0);
         }
-        behavior.set_mode(Mode::Notification);
         let mut blink = false;
         let mut breathing = false;
         let mut ears = false;
         for _ in 0..1200 {
             let pose = behavior.update(6., 5., DT, 0);
-            assert_eq!(pose.gaze, before.gaze);
+            assert!(pose.gaze.0.abs() < 0.0001 && (pose.gaze.1 - 0.12).abs() < 0.0001);
             assert_eq!(pose.head, before.head);
             assert_eq!(pose.body, before.body);
             assert!(pose.ground_pose.is_none() && pose.side_pose.is_none());
@@ -123,7 +130,7 @@ mod tests {
         assert!(blink && breathing && ears);
     }
     #[test]
-    fn grounding_finishes_before_holding_and_resume_uses_latest_cursor() {
+    fn notification_turns_forward_and_resume_uses_latest_cursor() {
         let mut behavior = Controller::default();
         for _ in 0..180 {
             behavior.update(0., 0.3, DT, 0);
@@ -132,25 +139,23 @@ mod tests {
             behavior.update(1., 1.8, DT, 0);
         }
         behavior.set_mode(Mode::Notification);
-        let gaze = behavior.update(-8., -8., DT, 0).gaze;
         let mut pose = RigPose::default();
         for _ in 0..240 {
             pose = behavior.update(-8., -8., DT, 0);
         }
-        assert_eq!(pose.gaze, gaze);
+        assert!(pose.gaze.0.abs() < 0.01 && (pose.gaze.1 - 0.12).abs() < 0.01);
+        assert_eq!(behavior.debug_region().0, 0);
+        assert!(pose.ground_pose.is_none() && pose.side_pose.is_none());
+        assert!(behavior.set_mode(Mode::Follow));
+        assert!(!behavior.set_mode(Mode::Follow));
+        for _ in 0..360 {
+            pose = behavior.update(1., 1.8, DT, 0);
+        }
         assert_eq!(behavior.debug_region(), (1, Some(3)));
         assert_eq!(
             pose.ground_pose.map(|p| (p.edge, p.progress)),
             Some((2, 0.5))
         );
-        assert!(behavior.set_mode(Mode::Follow));
-        assert!(!behavior.set_mode(Mode::Follow));
-        for _ in 0..360 {
-            pose = behavior.update(0., 0.3, DT, 0);
-        }
-        assert_eq!(behavior.debug_region().0, 0);
-        assert!(pose.ground_pose.is_none() && pose.side_pose.is_none());
-        assert_eq!(pose.body.direction, None);
     }
     #[test]
     fn announcement_reaches_front_without_reading_new_mouse_targets() {
@@ -159,7 +164,7 @@ mod tests {
             for _ in 0..180 {
                 c.update(target.0, target.1, DT, 0);
             }
-            c.face_front_for_notification();
+            c.set_mode(Mode::Notification);
             let mut pose = RigPose::default();
             for _ in 0..600 {
                 pose = c.update(8., 8., DT, 0);

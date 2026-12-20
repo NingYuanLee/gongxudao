@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>序仔 · 红领巾与金铃试配</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1600px;padding:22px 4%;background:#f5f4ee;color:#143d39;font:15px/1.7 "Microsoft YaHei",sans-serif}header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}a{color:#116555}button,select{font:inherit;background:white;border:1px solid #c6d6d2;border-radius:9px;padding:6px 13px;color:inherit}button{cursor:pointer}button.on{background:#145c54;color:white}svg,img{display:block;width:100%;max-height:70vh;object-fit:contain;background:white;margin-top:15px;border-radius:16px}img{max-width:990px;margin:16px auto}small{color:#8c4924}h1{font-size:26px;margin:14px 0 2px}</style>
+<header><a href="index.html#gear">← 配饰与道具</a><a href="dimensions.html">量体档案</a><a href="accessories/scarf.svg">领巾分层 SVG ↗</a><a href="accessories/bell.svg">金铃分层 SVG ↗</a></header>
+<h1>红领巾与金铃 · 五视图试配　<small>穿戴定稿</small></h1>
+<p>斜戴红领巾和金铃均已定稿。金铃沿翻边悬挂，从半背和全背看被身体遮住。可单独隐藏金铃，或关闭领巾查看裸模。</p>
+<nav><select id="angle" aria-label="查看角度"><option>五视图</option><option>正面</option><option>半侧</option><option>全侧</option><option>半背</option><option>全背</option></select><button id="zoom">查看颈肩</button><button id="show" aria-pressed="true" class="on">领巾已显示</button><button id="bellToggle" class="on" aria-pressed="true">金铃已显示</button><button id="dark">深色背景</button></nav>
+<svg id="stage" viewBox="0 42 2172 598" xmlns="http://www.w3.org/2000/svg">
+<image href="neutral.svg" width="2172" height="724"/>
+<defs><mask id="chin" maskUnits="userSpaceOnUse" x="0" y="270" width="2172" height="240">
+<rect y="270" width="2172" height="240" fill="white"/>
+<g stroke="black" fill="black" stroke-width="4.6" stroke-linejoin="round">
+<path d="M90 280H380V329L338 352Q321 354 309 347Q233 381 137 347Q121 354 110 352L90 330Z"/>
+<path transform="matrix(.956 .024 0 1 34.82 -15.72)" d="M500 280H808V312L752 333Q754 339 761 342Q747 349 729 349C685 365 628 365 590 350Q577 355 565 354Q572 349 575 343Q548 346 528 330L500 300Z"/>
+<path d="M962 289H1219C1226 324 1184 347 1161 358C1128 370 1089 372 1054 361Q1055 362 1058 364C1041 365 1020 361 1009 353Q1015 351 1017 347Q997 343 985 328Q989 329 995 326C980 319 969 308 962 289Z"/>
+<path transform="matrix(1.022 -.062 0 1 1297.556 12.524)" d="M68 282H322V295Q296 312 292 329Q284 343 244 361L230 371L213 364L199 371L168 359Q145 361 126 358L134 351Q122 354 108 353Q114 349 118 341C103 343 91 339 81 329Q93 328 100 321C84 315 70 302 68 282Z"/>
+<path transform="translate(1710 0)" d="M57 277H391V278C385 301 373 312 350 319Q358 326 370 327Q357 342 323 340Q325 348 335 352Q316 356 299 350Q301 355 307 358Q276 363 244 359Q236 369 231 372L215 365L201 371L171 359Q153 363 125 357L133 350Q120 354 108 353Q116 348 118 341Q91 344 73 326Q87 325 96 319Q60 305 57 277Z"/>
+</g></mask></defs>
+<g mask="url(#chin)" id="cloth"></g><g id="bells"></g></svg>
+<h2>金铃六视图</h2>上排为正面、半侧和全侧，下排为全背、俯视和仰视。
+<img src="accessories/bell.svg" alt="胸前金铃六视图">
+<h2>领巾六视图</h2>上排为正面、半侧和全侧，下排为半背、全背和俯视。
+<img src="accessories/scarf.svg" alt="红领巾六视图">
+<script>
+const $=id=>document.getElementById(id);
+const fits=[[225,342,1,1],[662,340,1,.99],[1112,345,1,1],[1526,344,1,1],[1926,346,1,1]];
+$('cloth').innerHTML=fits.map(([x,y,w,h],i)=>'<svg x="'+(x-155*w)+'" y="'+(y-112*h)+'" width="'+310*w+'" height="'+265*h+'" viewBox="'+(i%3*310)+' '+(Math.floor(i/3)*265)+' 310 265" preserveAspectRatio="none" overflow="hidden"><image href="accessories/scarf.svg" width="930" height="530"/></svg>').join('');
+// 坐标为铃身中心，尺寸按原画布换算。侧视时挂环靠近布面。
+const bells=[[212,400,.199,0],[688,397,.198,-3],[1192,396,.195,-15]];
+$('bells').innerHTML=bells.map(([x,y,r,angle],i)=>'<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+r+')"><svg x="-160" y="-175" width="320" height="320" overflow="hidden" viewBox="'+i*320+' 0 320 320"><image href="accessories/bell.svg" width="960" height="640"/></svg></g>').join('');
+let close=false;
+function draw(){
+ const n=$('angle').selectedIndex,x=[0,15,465,882,1252,1708][n];
+ const w=n===3?370:n?437:2172,h=close?200:598;
+ $('stage').style.maxWidth=70*w/h+'vh';
+ $('stage').style.marginInline='auto';
+ $('stage').setAttribute('viewBox',[x,close?287:42,w,h].join(' '));
+}
+$('angle').onchange=draw;
+$('zoom').onclick=()=>{close=!close;$('zoom').textContent=close?'查看全身':'查看颈肩';draw()};
+let worn=true,withBell=true;
+function displayGear(){
+ $('cloth').style.display=worn?'':'none';
+ $('bells').style.display=worn&&withBell?'':'none';
+ $('bellToggle').disabled=!worn;
+ for(const [button,part,on] of [[$('show'),'领巾',worn],[$('bellToggle'),'金铃',worn&&withBell]]){
+  button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on));
+  button.textContent=part+(on?'已显示':'已隐藏')
+ }
+}
+$('show').onclick=()=>{worn=!worn;displayGear()};
+$('bellToggle').onclick=()=>{withBell=!withBell;displayGear()};
+$('dark').onclick=()=>{let dark=$('dark').classList.toggle('on');document.querySelectorAll('#stage,img').forEach(el=>el.style.background=dark?'#283b40':'white');$('dark').textContent=dark?'浅色背景':'深色背景'}
+</script></html>

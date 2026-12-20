@@ -40,22 +40,29 @@ pub struct SystemSnapshot {
 }
 #[derive(Clone, Default)]
 pub struct Snapshot {
-    pub messages: Arc<[Message]>,
+    pub messages: Arc<VecDeque<Message>>,
     pub unread: usize,
     pub revision: u64,
     pub alert_revision: u64,
+    /// 最近一条新系统消息触发时的 alert_revision，更新、标已读或本地写入不改它。
+    pub last_system_alert: u64,
 }
 #[derive(Default)]
 pub struct Center {
-    messages: VecDeque<Message>,
+    // 新消息排在最前。绘制行、主岛和气泡只读同一份队列，旧快照仍可独立查看。
+    messages: Arc<VecDeque<Message>>,
     next_id: u64,
     revision: u64,
     alert_revision: u64,
+    last_system_alert: u64,
     known_system: HashSet<String>,
     system_read: HashSet<String>,
 }
 impl Center {
     pub fn submit(&mut self, request: Request) -> Result<Option<u64>, &'static str> {
+        self.record(request, true)
+    }
+    fn record(&mut self, request: Request, announce: bool) -> Result<Option<u64>, &'static str> {
         let source = request.source.trim();
         let title = request.title.trim();
         if source.is_empty() || title.is_empty() {
@@ -69,13 +76,19 @@ impl Center {
             return Ok(None);
         }
         if self.messages.len() == CAPACITY {
-            let index = self.messages.iter().position(|m| !m.unread).unwrap_or(0);
-            self.messages.remove(index);
+            let index = self
+                .messages
+                .iter()
+                .rposition(|m| !m.unread)
+                .unwrap_or(CAPACITY - 1);
+            Arc::make_mut(&mut self.messages).remove(index);
         }
         self.next_id += 1;
         self.revision += 1;
-        self.alert_revision += 1;
-        self.messages.push_back(Message {
+        if announce {
+            self.alert_revision += 1;
+        }
+        Arc::make_mut(&mut self.messages).push_front(Message {
             id: self.next_id,
             source: source.into(),
             title: title.into(),
@@ -88,9 +101,10 @@ impl Center {
         Ok(Some(self.next_id))
     }
     pub fn read(&mut self, id: u64) -> bool {
-        let Some(message) = self.messages.iter_mut().find(|m| m.id == id && m.unread) else {
+        let Some(index) = self.messages.iter().position(|m| m.id == id && m.unread) else {
             return false;
         };
+        let message = &mut Arc::make_mut(&mut self.messages)[index];
         message.unread = false;
         if let Some(key) = &message.system_key {
             self.system_read.insert(key.clone());
@@ -100,7 +114,7 @@ impl Center {
     }
     pub fn read_all(&mut self) {
         if self.messages.iter().any(|m| m.unread) {
-            for m in &mut self.messages {
+            for m in Arc::make_mut(&mut self.messages) {
                 m.unread = false;
                 if let Some(key) = &m.system_key {
                     self.system_read.insert(key.clone());
@@ -123,7 +137,7 @@ impl Center {
             .iter()
             .map(|m| (m.created, m.key.clone()))
             .collect();
-        for m in &self.messages {
+        for m in self.messages.iter() {
             match &m.system_key {
                 None => candidates.push((m.created, format!("local:{}", m.id))),
                 Some(key) => {
@@ -142,7 +156,7 @@ impl Center {
             .map(|(_, key)| key)
             .collect();
         let before = self.messages.len();
-        self.messages.retain(|m| {
+        Arc::make_mut(&mut self.messages).retain(|m| {
             keep.contains(
                 &m.system_key
                     .clone()
@@ -156,8 +170,7 @@ impl Center {
             if !keep.contains(&s.key) {
                 continue;
             }
-            if let Some(m) = self
-                .messages
+            if let Some(m) = Arc::make_mut(&mut self.messages)
                 .iter_mut()
                 .find(|m| m.system_key.as_ref() == Some(&s.key))
             {
@@ -172,8 +185,9 @@ impl Center {
                 self.revision += 1;
                 if !baseline && !self.known_system.contains(&s.key) {
                     self.alert_revision += 1;
+                    self.last_system_alert = self.alert_revision;
                 }
-                self.messages.push_back(Message {
+                Arc::make_mut(&mut self.messages).push_front(Message {
                     id: self.next_id,
                     source: s.source,
                     title: s.title,
@@ -194,16 +208,17 @@ impl Center {
         } else {
             self.known_system.extend(parsed);
         }
-        self.messages
+        Arc::make_mut(&mut self.messages)
             .make_contiguous()
-            .sort_by_key(|m| (m.created, m.id));
+            .sort_by_key(|m| std::cmp::Reverse((m.created, m.id)));
     }
     pub fn snapshot(&self) -> Snapshot {
         Snapshot {
-            messages: self.messages.iter().rev().cloned().collect(),
+            messages: Arc::clone(&self.messages),
             unread: self.messages.iter().filter(|m| m.unread).count(),
             revision: self.revision,
             alert_revision: self.alert_revision,
+            last_system_alert: self.last_system_alert,
         }
     }
 }
@@ -216,6 +231,35 @@ pub fn snapshot() -> Snapshot {
 }
 pub fn submit(request: Request) -> Result<Option<u64>, &'static str> {
     store().lock().unwrap().submit(request)
+}
+/// 序仔的回信进入同一个消息中心，姿态由送信队列接管，不重复吹喇叭。
+pub(crate) fn record_letter(title: String, body: String) -> Result<u64, String> {
+    store()
+        .lock()
+        .unwrap()
+        .record(
+            Request {
+                source: "序仔".into(),
+                title,
+                body,
+                key: None,
+            },
+            false,
+        )
+        .map_err(String::from)?
+        .ok_or_else(|| "未写入消息。".to_owned())
+}
+/// 番茄到点已有独立的持续姿态。写入一次历史，不再触发通用喇叭。
+pub(crate) fn record_timer(title: String, body: String) {
+    let _ = store().lock().unwrap().record(
+        Request {
+            source: "番茄时钟".into(),
+            title,
+            body,
+            key: None,
+        },
+        false,
+    );
 }
 pub fn read(id: u64) -> bool {
     store().lock().unwrap().read(id)
@@ -236,13 +280,11 @@ pub fn sync_system(snapshot: SystemSnapshot, baseline: bool) {
 pub struct Announcement {
     elapsed: f32,
     speed: f32,
-    lowering: Option<(f32, f32)>,
+    dwell: f32,
 }
 /// Animation seconds for the prop to rise and to be put away again.
 const RAISE: f32 = 0.5;
 const LOWER: f32 = 0.5;
-/// Animation seconds a cancelled prop takes to go down.
-const CANCEL: f32 = 0.45;
 /// Real seconds the bubble stays up, independent of the animation speed.
 const DWELL: f32 = 3.2;
 impl Announcement {
@@ -250,8 +292,11 @@ impl Announcement {
         Self {
             elapsed: 0.,
             speed: speed.max(f32::MIN_POSITIVE),
-            lowering: None,
+            dwell: DWELL,
         }
+    }
+    pub fn set_reading_time(&mut self, length: usize) {
+        self.dwell = (1.6 + length as f32 * 0.115).clamp(DWELL, 6.5);
     }
     fn raise_span(&self) -> f32 {
         RAISE / self.speed
@@ -260,61 +305,76 @@ impl Announcement {
         LOWER / self.speed
     }
     fn hold_end(&self) -> f32 {
-        self.raise_span() + DWELL
+        self.raise_span() + self.dwell
     }
     fn end(&self) -> f32 {
         self.hold_end() + self.lower_span()
     }
-    pub fn cancel(&mut self) {
-        if self.lowering.is_none() {
-            self.lowering = Some((0., self.prop()));
-        }
-    }
     pub fn advance(&mut self, dt: f32, speed: f32, ready: bool) -> bool {
         let speed = speed.max(f32::MIN_POSITIVE);
-        self.speed = speed;
-        if let Some((time, start)) = &mut self.lowering {
-            *time += dt * speed;
-            return *time >= CANCEL || *start <= 0.;
+        if self.speed != speed {
+            // Change the rate without jumping to another part of the three-stage animation.
+            let rise = self.raise_span();
+            let hold = self.hold_end();
+            self.elapsed = if self.elapsed < rise {
+                self.elapsed * self.speed / speed
+            } else if self.elapsed < hold {
+                RAISE / speed + (self.elapsed - rise)
+            } else {
+                RAISE / speed + self.dwell + (self.elapsed - hold) * self.speed / speed
+            };
         }
+        self.speed = speed;
         if ready || self.elapsed > 0. {
             self.elapsed += dt;
         }
         self.elapsed >= self.end()
     }
-    pub fn prop(&self) -> f32 {
-        let smooth = |t: f32| {
-            let t = t.clamp(0., 1.);
-            t * t * (3. - 2. * t)
-        };
-        if let Some((t, start)) = self.lowering {
-            return start * (1. - smooth(t / CANCEL));
-        }
-        let raise = self.raise_span();
-        let hold_end = self.hold_end();
-        if self.elapsed < raise {
-            smooth(self.elapsed / raise)
-        } else if self.elapsed < hold_end {
+    // The SVG applies easing once to this wrist position, in either direction.
+    fn prop(&self) -> f32 {
+        if self.elapsed < self.raise_span() {
+            self.elapsed / self.raise_span()
+        } else if self.elapsed < self.hold_end() {
             1.
         } else {
-            1. - smooth((self.elapsed - hold_end) / self.lower_span())
+            ((self.end() - self.elapsed) / self.lower_span()).clamp(0., 1.)
         }
     }
     pub fn shouting(&self) -> bool {
-        self.lowering.is_none() && (self.raise_span()..self.hold_end()).contains(&self.elapsed)
+        (self.raise_span()..self.hold_end()).contains(&self.elapsed)
     }
-    pub fn sway(&self) -> f32 {
-        if self.shouting() {
-            (self.elapsed * 14.).sin() * 0.035
+    pub fn progress(&self) -> f32 {
+        // Normalize the current stage into the authored time line. The SVG handles wrist easing.
+        let at = if self.elapsed < self.raise_span() {
+            1050. * self.prop()
+        } else if self.shouting() {
+            1050. + 3200. * (self.elapsed - self.raise_span()) / self.dwell
         } else {
-            0.
-        }
+            4250. + 880. * (1. - self.prop())
+        };
+        (at / 5130.).clamp(0., 1.)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn letters_adapt_to_length_but_system_alerts_stay_brief() {
+        let mut note = Announcement::new(1.);
+        note.set_reading_time(44);
+        assert!(note.hold_end() > 6.5);
+        let mut speech = Announcement::new(1.);
+        for _ in 0..42 {
+            note.advance(0.1, 1., true);
+            speech.advance(0.1, 1., true);
+        }
+        assert!(note.shouting());
+        assert!(!speech.shouting());
+        let p = note.progress();
+        note.advance(0., 2., true);
+        assert!((note.progress() - p).abs() < 0.001)
+    }
     fn request(key: Option<&str>) -> Request {
         Request {
             source: "测试来源".into(),
@@ -322,6 +382,23 @@ mod tests {
             body: "仅用于测试".into(),
             key: key.map(str::to_string),
         }
+    }
+    #[test]
+    fn unchanged_readers_share_bodies_and_writes_keep_old_snapshots_valid() {
+        let mut c = Center::default();
+        let id = c.submit(request(None)).unwrap().unwrap();
+        let a = c.snapshot();
+        assert!(Arc::ptr_eq(&a.messages, &c.snapshot().messages));
+        assert!(c.read(id));
+        assert!(a.messages[0].unread);
+        assert!(!c.snapshot().messages[0].unread);
+        for _ in 0..CAPACITY {
+            c.submit(request(None)).unwrap();
+        }
+        assert_eq!(c.snapshot().messages[0].id, CAPACITY as u64 + 1);
+        assert_eq!(c.snapshot().messages.back().unwrap().id, 2);
+        c.submit(request(None)).unwrap();
+        assert_eq!(c.snapshot().messages.back().unwrap().id, 3);
     }
     #[test]
     fn unread_and_dedup_are_independent_of_presentation() {
@@ -353,7 +430,7 @@ mod tests {
         assert!(s.messages.iter().any(|m| m.id == 1));
     }
     #[test]
-    fn action_waits_for_stance_and_cancel_lowers_without_a_jump() {
+    fn action_waits_for_stance_and_completes_the_whole_gesture() {
         let mut a = Announcement::new(1.25);
         for _ in 0..300 {
             assert!(!a.advance(1. / 60., 1.25, false));
@@ -361,12 +438,12 @@ mod tests {
         }
         assert!(!a.advance(0.3, 1.25, true));
         let before = a.prop();
-        a.cancel();
-        assert_eq!(a.prop(), before);
+        let raised = a.progress() * 5130. / 1050.;
+        assert!((raised - before).abs() < 0.0001);
+        assert!(!a.advance(3.4, 1.25, true));
         assert!(!a.shouting());
-        assert!(!a.advance(0.1, 1.25, true));
-        assert!(a.prop() < before);
-        assert!(a.advance(0.4, 1.25, true));
+        assert!((a.progress() * 5130. - (4250. + 880. * (1. - a.prop()))).abs() < 0.001);
+        assert!(a.advance(0.31, 1.25, true));
         let mut a = Announcement::new(1.25);
         assert!(!a.advance(0.8, 1.25, true));
         assert!(a.shouting());
@@ -374,6 +451,18 @@ mod tests {
         assert!(a.shouting());
         assert!(a.advance(0.5, 1.25, true));
         assert_eq!(a.prop(), 0.);
+    }
+    #[test]
+    fn editing_speed_keeps_the_same_wrist_position_and_bubble_time() {
+        for elapsed in [0.15, 1.2, 3.86] {
+            let mut a = Announcement::new(1.);
+            assert!(!a.advance(elapsed, 1., true));
+            let at = a.progress();
+            let lifted = a.shouting();
+            assert!(!a.advance(0., 2.5, true));
+            assert_eq!(lifted, a.shouting());
+            assert!((at - a.progress()).abs() < 0.0001);
+        }
     }
     #[test]
     fn dwell_is_fixed_in_real_time_regardless_of_speed() {

@@ -1,6 +1,7 @@
 //! 主岛与整机的集成测试：窗口生命周期、通知链路、主题切换与材质合成。
 //! 这些测试会真正创建窗口，因此全部标记为需要人工触发或显式忽略。
 use super::*;
+mod cuju;
 #[cfg(test)]
 #[path = "../../build/system_toast_probe.rs"]
 mod system_toast_probe;
@@ -12,7 +13,7 @@ fn isolated_desktop_window() {
 }
 
 #[cfg(test)]
-unsafe fn capture_theme_preview(hwnd: HWND, name: &str) {
+pub(super) unsafe fn capture_theme_preview(hwnd: HWND, name: &str) {
     #[link(name = "user32")]
     unsafe extern "system" {
         #[link_name = "PrintWindow"]
@@ -265,6 +266,13 @@ fn weather_card_preview() {
             })
             .collect::<Vec<_>>();
         weather::show_for_test(weather::View {
+            current: Some(weather::Current {
+                description: "小雪",
+                temperature: -2.5,
+                feels: -5.0,
+                humidity: 80.,
+                wind: 3.2,
+            }),
             heading: "当地天气 · 18:48更新".into(),
             compact: "小雪 -3℃".into(),
             summary: "北京市 · 小雪 -2.5℃  体感-5.0℃".into(),
@@ -284,6 +292,159 @@ fn weather_card_preview() {
         capture_theme_preview(card.hwnd, "weather-card-light");
         drop(card);
         DestroyWindow(owner);
+        weather::show_for_test(weather::View::default());
+        crate::config::theme::apply(preferences.theme);
+    }
+}
+
+#[test]
+#[ignore = "renders animated weather and megaphone icons in the island, weather card and settings weather page"]
+fn icon_animation_preview() {
+    unsafe {
+        SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        let preferences = settings::snapshot();
+        let _apartment = weather::Apartment::ui().unwrap();
+        crate::notify::notifications::read_all();
+        let weekdays = ["今天", "周六", "周日", "周一", "周二", "周三", "周四"];
+        let codes = [95, 63, 45, 71, 3, 2, 0];
+        let names = ["雷雨", "细雨", "雾", "小雪", "阴", "多云", "晴"];
+        let daily = (0..7)
+            .map(|index| weather::Day {
+                weekday: weekdays[index].into(),
+                icon: crate::icons::weather_icon::from_code(codes[index], false),
+                description: names[index].into(),
+                high: 8.0 - index as f64,
+                low: -2.0 - index as f64,
+                precipitation: 20 * index as u32,
+                wind: 2.0 + index as f64,
+            })
+            .collect::<Vec<_>>();
+        weather::show_for_test(weather::View {
+            current: Some(weather::Current {
+                description: "雷雨",
+                temperature: 18.,
+                feels: 19.,
+                humidity: 76.,
+                wind: 4.2,
+            }),
+            heading: "当地天气 · 18:48更新".into(),
+            compact: "雷雨 18℃".into(),
+            summary: "上海市 · 雷雨 18.0℃  体感19.0℃".into(),
+            details: "湿度76%  风4.2m/s  当地今日-2～8℃".into(),
+            icon: crate::icons::weather_icon::from_code(95, false),
+            stale: false,
+            place: Some("上海市".into()),
+            coordinates: Some((31.23, 121.47)),
+            daily,
+        });
+        crate::config::theme::apply(crate::config::theme::Choice::Dark);
+        let class = wide("GongxudaoIconAnimationPreview");
+        let instance = GetModuleHandleW(null());
+        let wc = WNDCLASSW {
+            lpfnWndProc: Some(procedure),
+            hInstance: instance,
+            lpszClassName: class.as_ptr(),
+            ..Default::default()
+        };
+        assert_ne!(RegisterClassW(&wc), 0);
+        let hwnd = CreateWindowExW(
+            WS_EX_TOOLWINDOW,
+            class.as_ptr(),
+            wide("共序岛 · 图标预览").as_ptr(),
+            WS_POPUP,
+            40,
+            40,
+            800,
+            144,
+            null_mut(),
+            null_mut(),
+            instance,
+            null(),
+        );
+        assert!(!hwnd.is_null());
+        crate::island::dock::install(hwnd);
+        let mut island = Island::new(hwnd).unwrap();
+        let mut pet = pet::Pet::new(hwnd).unwrap();
+        ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+        if IsWindowVisible(hwnd) == 0 {
+            ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+        }
+        island.layout();
+        pet.tick();
+        let pump = || {
+            for _ in 0..6 {
+                let mut message = MSG::default();
+                while PeekMessageW(&mut message, null_mut(), 0, 0, PM_REMOVE) != 0 {
+                    TranslateMessage(&message);
+                    DispatchMessageW(&message);
+                }
+                UpdateWindow(hwnd);
+                DwmFlush();
+                std::thread::sleep(std::time::Duration::from_millis(16));
+            }
+        };
+        pump();
+        capture_theme_preview(hwnd, "icons-island-dark-storm-idle");
+        for index in 0..3 {
+            let _ = crate::notify::notifications::submit(crate::notify::notifications::Request {
+                source: "预览来源".into(),
+                title: format!("预览消息 {index}"),
+                body: "仅用于检查动画喇叭与未读文字。".into(),
+                key: None,
+            });
+        }
+        island.notices_changed();
+        island.layout();
+        pump();
+        capture_theme_preview(hwnd, "icons-island-dark-storm-unread");
+        island.toggle_weather();
+        pump();
+        if let Some(card) = island.weather_card.as_ref() {
+            UpdateWindow(card.hwnd);
+            capture_theme_preview(card.hwnd, "icons-weather-card-dark");
+        }
+        island.open_settings(Some(settings_window::Page::Weather));
+        pump();
+        let panel = island.panel_hwnd();
+        UpdateWindow(panel);
+        capture_theme_preview(panel, "icons-settings-weather-dark");
+        crate::config::theme::apply(crate::config::theme::Choice::Light);
+        island.repaint_theme(&mut pet);
+        if let Some(card) = island.weather_card.as_mut() {
+            card.theme();
+        }
+        pump();
+        if let Some(card) = island.weather_card.as_ref() {
+            UpdateWindow(card.hwnd);
+            capture_theme_preview(card.hwnd, "icons-weather-card-light");
+        }
+        UpdateWindow(panel);
+        capture_theme_preview(panel, "icons-settings-weather-light");
+        capture_theme_preview(hwnd, "icons-island-light-storm-unread");
+        crate::notify::notifications::read_all();
+        weather::show_for_test(weather::View {
+            heading: "当地天气 · 22:10更新".into(),
+            compact: "晴 6℃".into(),
+            summary: "夜间晴 6.0℃".into(),
+            icon: crate::icons::weather_icon::from_code(0, true),
+            ..Default::default()
+        });
+        island.notices_changed();
+        island.layout();
+        pump();
+        crate::config::theme::apply(crate::config::theme::Choice::Dark);
+        island.repaint_theme(&mut pet);
+        pump();
+        capture_theme_preview(hwnd, "icons-island-dark-clear-night-idle");
+        island.close_cards();
+        if let Some(panel) = island.panel.as_ref() {
+            panel.hide();
+        }
+        ShowWindow(hwnd, SW_HIDE);
+        drop(island);
+        drop(pet);
+        DestroyWindow(hwnd);
+        crate::notify::notifications::read_all();
         weather::show_for_test(weather::View::default());
         crate::config::theme::apply(preferences.theme);
     }
@@ -332,6 +493,7 @@ fn settings_tray_lifecycle() {
         assert!(!fringe.is_null());
         assert_ne!(IsWindowVisible(fringe), 0);
         let p = crate::shell::silhouette::padding(dpi(hwnd));
+        let middle_y = p + scale(BODY_HEIGHT, dpi(hwnd)) / 2;
         let clip = CreateRectRgn(0, 0, 0, 0);
         assert_ne!(GetWindowRgn(hwnd, clip), 0);
         assert_eq!(
@@ -339,16 +501,13 @@ fn settings_tray_lifecycle() {
             0,
             "transparent padding must not intercept desktop clicks"
         );
-        assert_ne!(
-            PtInRegion(clip, p + scale(200, dpi(hwnd)), p + scale(32, dpi(hwnd))),
-            0
-        );
+        assert_ne!(PtInRegion(clip, p + scale(200, dpi(hwnd)), middle_y), 0);
         DeleteObject(clip);
         let mut before = RECT::default();
         GetWindowRect(hwnd, &mut before);
         let content_hit = WindowFromPoint(POINT {
             x: before.left + p + scale(200, dpi(hwnd)),
-            y: before.top + p + scale(32, dpi(hwnd)),
+            y: before.top + middle_y,
         });
         assert_ne!(
             content_hit, fringe,
@@ -356,7 +515,7 @@ fn settings_tray_lifecycle() {
         );
         let padding_hit = WindowFromPoint(POINT {
             x: before.right - p / 2,
-            y: before.top + p + scale(32, dpi(hwnd)),
+            y: before.top + middle_y,
         });
         assert_ne!(
             padding_hit, fringe,
@@ -364,6 +523,40 @@ fn settings_tray_lifecycle() {
         );
         assert_ne!(padding_hit, hwnd);
         let point = |x: i32, y: i32| ((x as u16 as u32) | ((y as u16 as u32) << 16)) as isize;
+        // 按实际显示宽度从主岛窗口发送按下与松开。农历两行、时分和秒均可开关。
+        let card_click = |island: &mut Island, pet: &mut pet::Pet, id, px: i32, py: i32| {
+            let (_, x, width) = island
+                .columns(dpi(hwnd))
+                .spans()
+                .into_iter()
+                .find(|(action, _, _)| *action == id)
+                .unwrap();
+            let hit = point(
+                p + scale(x + width * px / 100, dpi(hwnd)),
+                p + scale(py, dpi(hwnd)),
+            );
+            SendMessageW(hwnd, WM_LBUTTONDOWN, 1, hit);
+            SendMessageW(hwnd, WM_LBUTTONUP, 0, hit);
+            let mut open = MSG::default();
+            assert_ne!(PeekMessageW(&mut open, hwnd, ACTION, ACTION, PM_REMOVE), 0);
+            assert_eq!(open.wParam, id);
+            island.action(open.wParam, pet);
+        };
+        assert!(island.time_card.is_none());
+        for (id, px, py, visible) in [
+            (OPEN_ALMANAC, 50, 8, true),
+            (OPEN_ALMANAC, 50, 24, false),
+            (OPEN_POMODORO, 30, 15, true),
+            (OPEN_POMODORO, 94, 21, false),
+            (OPEN_ALMANAC, 50, 20, true),
+            (OPEN_POMODORO, 40, 13, true),
+            (OPEN_POMODORO, 40, 13, false),
+        ] {
+            card_click(&mut island, &mut pet, id, px, py);
+            let cards = island.time_card.as_ref().unwrap();
+            assert_eq!(cards.visible(), visible);
+            assert_eq!(cards.visible_for(id), visible);
+        }
         SendMessageW(
             hwnd,
             WM_LBUTTONDOWN,
@@ -379,7 +572,7 @@ fn settings_tray_lifecycle() {
         );
         assert_eq!(crate::island::dock::shape_edge(), None);
         island.layout();
-        pet.layout(false);
+        pet.tick();
         let mut moved = RECT::default();
         GetWindowRect(hwnd, &mut moved);
         assert_eq!(
@@ -388,8 +581,14 @@ fn settings_tray_lifecycle() {
             "switching to four rounded corners must not move the content"
         );
         SendMessageW(hwnd, WM_CANCELMODE, 0, 0);
+        let mut accidental = MSG::default();
+        assert_eq!(
+            PeekMessageW(&mut accidental, hwnd, ACTION, ACTION, PM_REMOVE),
+            0
+        );
+        assert!(!island.time_card.as_ref().unwrap().visible());
         island.layout();
-        pet.layout(false);
+        pet.tick();
         GetWindowRect(hwnd, &mut moved);
         assert_eq!((moved.left, moved.top), (before.left, before.top));
         ShowWindow(hwnd, SW_HIDE);
@@ -414,16 +613,40 @@ fn settings_tray_lifecycle() {
         assert_eq!(SendMessageW(island.child(THEME), CB_GETCOUNT, 0, 0), 3);
         island.open_settings(Some(settings_window::Page::Animation));
         island.sync_mode(&pet);
+        let wind = island.child(CUJU_WIND);
+        assert_ne!(IsWindowVisible(wind), 0);
+        assert_eq!(window_text(wind), preferences.cuju_wind.to_string());
+        assert_ne!(IsWindowVisible(island.child(CUJU_MODE)), 0);
+        island.action(CUJU_SCORES, &mut pet);
+        assert_eq!(settings_window::page(panel), settings_window::Page::Cuju);
+        island.open_settings(Some(settings_window::Page::Animation));
         assert_ne!(IsWindowVisible(island.child(NOTIFICATION_MODE)), 0);
         assert_eq!(pet.mode(), crate::pet::behavior::Mode::Follow);
-        assert_eq!(IsWindowEnabled(island.child(FOLLOW_MODE)), 0);
-        island.action(NOTIFICATION_MODE, &mut pet);
+        assert_ne!(IsWindowEnabled(island.child(FOLLOW_MODE)), 0);
+        assert_eq!(
+            GetWindowLongPtrW(island.child(FOLLOW_MODE), GWLP_USERDATA),
+            1
+        );
+        let unread_before = crate::notify::notifications::snapshot().unread;
+        island.action(PET_CALL, &mut pet);
+        assert!(pet.announcing());
+        assert_eq!(
+            crate::notify::notifications::snapshot().unread,
+            unread_before
+        );
         assert_eq!(pet.mode(), crate::pet::behavior::Mode::Notification);
         assert_eq!(
             window_text(island.child(MODE_STATUS)),
-            "当前模式：通知（鼠标跟随已暂停）"
+            "当前模式：消息通知 · 举喇叭喊话"
         );
-        assert_eq!(IsWindowEnabled(island.child(NOTIFICATION_MODE)), 0);
+        assert_eq!(
+            GetWindowLongPtrW(island.child(NOTIFICATION_MODE), GWLP_USERDATA),
+            1
+        );
+        assert_eq!(
+            GetWindowLongPtrW(island.child(FOLLOW_MODE), GWLP_USERDATA),
+            0
+        );
         assert_ne!(IsWindowEnabled(island.child(FOLLOW_MODE)), 0);
         pet.tick();
         assert_eq!(pet.mode(), crate::pet::behavior::Mode::Notification);
@@ -435,10 +658,16 @@ fn settings_tray_lifecycle() {
             crate::pet::behavior::Mode::Notification,
             "closing settings must not silently change the behavior mode"
         );
-        island.action(FOLLOW_MODE, &mut pet);
-        assert_eq!(pet.mode(), crate::pet::behavior::Mode::Follow);
-        assert_eq!(window_text(island.child(MODE_STATUS)), "当前模式：跟随");
-        let unread_before = crate::notify::notifications::snapshot().unread;
+        island.action(PET_FOLLOW, &mut pet);
+        assert!(
+            pet.announcing(),
+            "an active announcement cannot be interrupted"
+        );
+        assert_eq!(IsWindowEnabled(island.child(NOTIFICATION_MODE)), 0);
+        assert_eq!(IsWindowEnabled(island.child(PET_ACTIONS)), 0);
+        assert_eq!(IsWindowEnabled(island.child(CUJU_MODE)), 0);
+        island.action(PET_CUJU, &mut pet);
+        assert!(pet.announcing());
         island.action(TEST_NOTIFICATION, &mut pet);
         island.action(TEST_NOTIFICATION, &mut pet);
         assert_eq!(
@@ -450,7 +679,7 @@ fn settings_tray_lifecycle() {
         while !pet.shouting() && entered.elapsed().as_secs_f32() < 12. {
             std::thread::sleep(std::time::Duration::from_millis(16));
             pet.tick();
-            island.notification_frame(&pet);
+            island.notification_frame(&mut pet);
         }
         assert!(
             pet.shouting(),
@@ -474,14 +703,7 @@ fn settings_tray_lifecycle() {
         let today = settings::clock();
         let cal = calendar::for_date(today.wYear, today.wMonth, today.wDay);
         let unread = crate::notify::notifications::snapshot().unread;
-        let columns = information::layout(
-            dpi(hwnd),
-            &cal,
-            &weather::view(),
-            unread,
-            island.pet_free,
-            island.pet_slot,
-        );
+        let columns = information::layout(dpi(hwnd), &cal, &weather::view(), unread);
         let badge_x = columns.unread_x + columns.unread_width / 2;
         let hit = point(p + scale(badge_x, dpi(hwnd)), p + scale(16, dpi(hwnd)));
         SendMessageW(hwnd, WM_LBUTTONDOWN, 1, hit);
@@ -663,7 +885,7 @@ fn settings_tray_lifecycle() {
         {
             std::thread::sleep(std::time::Duration::from_millis(16));
             pet.tick();
-            island.notification_frame(&pet);
+            island.notification_frame(&mut pet);
         }
         assert_eq!(pet.mode(), crate::pet::behavior::Mode::Follow);
         assert_eq!(
@@ -674,6 +896,10 @@ fn settings_tray_lifecycle() {
         crate::config::theme::apply(preferences.theme);
         island.repaint_theme(&mut pet);
         island.open_settings(Some(settings_window::Page::Theme));
+        // The twenty test messages above widened the unread badge. Compare the same
+        // content and fixed left opening across themes, including the right and bottom edges.
+        let mut before_theme = RECT::default();
+        assert_ne!(GetWindowRect(hwnd, &mut before_theme), 0);
         for (index, choice) in crate::config::theme::CHOICES.into_iter().enumerate() {
             crate::config::theme::apply(choice);
             island.repaint_theme(&mut pet);
@@ -689,9 +915,14 @@ fn settings_tray_lifecycle() {
             );
             GetWindowRect(hwnd, &mut moved);
             assert_eq!(
-                (moved.left, moved.top),
-                (before.left, before.top),
-                "theme changes must not move the island"
+                (moved.left, moved.top, moved.right, moved.bottom),
+                (
+                    before_theme.left,
+                    before_theme.top,
+                    before_theme.right,
+                    before_theme.bottom
+                ),
+                "theme changes must not move or resize the island"
             );
             UpdateWindow(panel);
             capture_theme_preview(panel, &format!("settings-{}", choice.name()));
@@ -734,13 +965,19 @@ fn settings_tray_lifecycle() {
         );
         assert_ne!(IsWindow(hwnd), 0);
         assert!(tray.registered());
+        // Changing pages can post the inertia editors' EN_KILLFOCUS saves. Deliver them
+        // through the usual handler before checking the next, independent tray command.
+        let mut message = MSG::default();
+        while PeekMessageW(&mut message, hwnd, ACTION, ACTION, PM_REMOVE) != 0 {
+            assert!(matches!(message.wParam, DRAG_DAMPING | DRAG_RESTITUTION));
+            island.action(message.wParam, &mut pet);
+        }
         SendMessageW(
             hwnd,
             crate::shell::tray::CALLBACK,
             0,
             ((1u32 << 16) | windows_sys::Win32::UI::Shell::NIN_SELECT) as isize,
         );
-        let mut message = MSG::default();
         assert_ne!(
             PeekMessageW(&mut message, hwnd, ACTION, ACTION, PM_REMOVE),
             0
@@ -1082,14 +1319,7 @@ fn composed_contour_has_no_rectangular_backing() {
                     let now = settings::clock();
                     let today_calendar = calendar::for_date(now.wYear, now.wMonth, now.wDay);
                     let unread = crate::notify::notifications::snapshot().unread;
-                    let columns = information::layout(
-                        d,
-                        &today_calendar,
-                        &weather::view(),
-                        unread,
-                        island.pet_free,
-                        island.pet_slot,
-                    );
+                    let columns = information::layout(d, &today_calendar, &weather::view(), unread);
                     let sample_x = columns.weather_x - super::information::BOARD_GAP / 2;
                     let body = at(p + scale(sample_x, d), p + scale(super::BODY_HEIGHT / 2, d));
                     let tint = crate::config::theme::channels(crate::config::theme::bg());

@@ -1,5 +1,8 @@
 //! Independent animation channels; angles are in radians and time in seconds.
-use crate::config::settings::PLAYBACK_SPEED;
+use crate::config::{
+    follow::{Motion, Motions},
+    settings::PLAYBACK_SPEED,
+};
 use std::{
     collections::VecDeque,
     f32::consts::{PI, TAU},
@@ -355,15 +358,9 @@ impl Default for RigPose {
     }
 }
 
-#[derive(Clone, Copy)]
-pub(crate) struct HeldAttention {
-    cursor: (f32, f32),
-    gaze: (f32, f32),
-    smooth_gaze: bool,
-}
-
 #[derive(Default)]
 pub struct Animation {
+    motions: Motions,
     time: f32,
     playback_speed: Option<f32>,
     history: VecDeque<(f32, Aim, Aim)>,
@@ -405,32 +402,15 @@ pub struct Animation {
     detail_next: [f32; 4],
 }
 impl Animation {
-    /// A notification owns attention, while the existing gait finishes its
-    /// last accepted target. It never receives a fabricated front-facing aim.
-    pub(crate) fn hold_attention(&mut self) -> HeldAttention {
-        let held = HeldAttention {
-            cursor: self.last_cursor.unwrap_or((0., 0.)),
-            gaze: self.gaze,
-            smooth_gaze: false,
-        };
-        self.reset_cursor_gestures();
-        held
-    }
-
-    pub(crate) fn resume_attention(&mut self) {
-        self.reset_cursor_gestures();
-    }
-
-    pub(crate) fn front_attention(&mut self) -> HeldAttention {
-        self.reset_cursor_gestures();
-        HeldAttention {
-            cursor: (0., 0.),
-            gaze: (0., 0.12),
-            smooth_gaze: true,
+    pub(crate) fn set_motions(&mut self, motions: Motions) {
+        if !motions.enabled(Motion::Peek) {
+            self.stealth_until = self.time;
+            self.stealth_kind = 0;
+            self.next_stealth = 0.;
         }
+        self.motions = motions;
     }
-
-    fn reset_cursor_gestures(&mut self) {
+    pub(super) fn reset_cursor_gestures(&mut self) {
         self.still_time = 0.;
         self.stealth_kind = 0;
         self.stealth_until = self.time;
@@ -440,8 +420,8 @@ impl Animation {
         self.next_glance = 0.;
     }
 
-    pub(crate) fn update_held(&mut self, held: HeldAttention, dt: f32, mood: usize) -> RigPose {
-        self.update_attention(held.cursor.0, held.cursor.1, dt, mood, Some(held))
+    pub(super) fn update_front(&mut self, dt: f32, mood: usize) -> RigPose {
+        self.update_attention(None, dt, mood)
     }
 
     pub fn playback_speed(&self) -> f32 {
@@ -491,6 +471,10 @@ impl Animation {
 
     pub fn debug_region(&self) -> (u8, Option<usize>) {
         (self.zone.unwrap_or(0), self.debug_direction)
+    }
+
+    pub(crate) fn peeking(&self) -> bool {
+        self.stealth_kind == 1 && self.time < self.stealth_until
     }
 
     fn lower_pose_target(zone: u8, direction: usize) -> (f32, f32) {
@@ -602,20 +586,20 @@ impl Animation {
     }
 
     pub fn update(&mut self, x: f32, y: f32, dt: f32, mood: usize) -> RigPose {
-        self.update_attention(x, y, dt, mood, None)
+        self.update_attention(Some((x, y)), dt, mood)
     }
 
-    fn update_attention(
-        &mut self,
-        x: f32,
-        y: f32,
-        dt: f32,
-        mood: usize,
-        held: Option<HeldAttention>,
-    ) -> RigPose {
+    fn update_attention(&mut self, cursor: Option<(f32, f32)>, dt: f32, mood: usize) -> RigPose {
+        // 通知与情景沿用回正路线，只有跟随模式接收指针目标。
+        let (x, y) = cursor.unwrap_or((0., 0.));
         // Scale once at the animation boundary. Routes, follow delays,
         // interpolation, blinks and independent detail channels stay in sync.
         let dt = dt * self.playback_speed();
+        let motions = if cursor.is_some() {
+            self.motions
+        } else {
+            Motions::default()
+        };
         self.time += dt;
         let now = self.time;
         let previous_head = self.history.back().and_then(|entry| entry.1.direction);
@@ -797,6 +781,7 @@ impl Animation {
                     }),
                     _ => None,
                 });
+        let mut settle_profile_stand = false;
         if self.side_transition.is_none() {
             if let Some((left, neighbor)) = Self::side_edge(previous_region, region) {
                 let side_id = if left { 9 } else { 1 };
@@ -855,6 +840,14 @@ impl Animation {
                             (3, true) => 11,
                             _ => 13,
                         });
+                    }
+                    if goal == 0. && t.neighbor == 2 {
+                        // The side arc already landed on the full-profile
+                        // key. Snap the smoothed standing yaw to the region
+                        // target on this frame; otherwise it still lags
+                        // below the profile threshold and briefly shows the
+                        // intermediate upright turn cels before settling.
+                        settle_profile_stand = true;
                     }
                     None
                 } else {
@@ -978,8 +971,13 @@ impl Animation {
         } else {
             (2., 0.)
         };
-        self.down_stance += (stance_target - self.down_stance) * (1. - (-dt * 5.).exp());
-        self.down_turn += (turn_target - self.down_turn) * (1. - (-dt * 6.).exp());
+        if settle_profile_stand {
+            self.down_stance = stance_target;
+            self.down_turn = turn_target;
+        } else {
+            self.down_stance += (stance_target - self.down_stance) * (1. - (-dt * 5.).exp());
+            self.down_turn += (turn_target - self.down_turn) * (1. - (-dt * 6.).exp());
+        }
         self.history.push_back((now, head_aim, body_aim));
         while self.history.len() > 1 && self.history[1].0 < now - 0.25 {
             self.history.pop_front();
@@ -990,20 +988,21 @@ impl Animation {
             .last_cursor
             .is_some_and(|(old_x, old_y)| (x - old_x).hypot(y - old_y) > 0.018);
         self.last_cursor = Some((x, y));
-        if cursor_moved || held.is_some() {
+        if cursor_moved || cursor.is_none() {
             self.still_time = 0.;
             self.glance_target = (0., 0.);
         } else {
             self.still_time += dt;
         }
-        if held.is_none() && self.next_stealth == 0. {
+        if cursor.is_some() && motions.enabled(Motion::Peek) && self.next_stealth == 0. {
             self.next_stealth = now + 2.0 + self.random() * 2.0;
         }
         if cursor_moved && now < self.stealth_until {
             self.stealth_until = now;
             self.stealth_kind = 0;
         }
-        if held.is_none()
+        if cursor.is_some()
+            && motions.enabled(Motion::Peek)
             && self.still_time > 1.4
             && self.body.transition.is_none()
             && self.body.pose.direction == delayed_body.direction
@@ -1032,14 +1031,17 @@ impl Animation {
         if now >= self.stealth_until {
             self.stealth_kind = 0;
         }
-        if held.is_none() && self.next_glance == 0. {
+        if cursor.is_some() && self.next_glance == 0. {
             self.next_glance = now + 1.0 + self.random() * 1.8;
         }
-        if front_region {
-            self.glance_target = (0., 0.);
-        } else if held.is_none() && self.still_time > 0.65 && now >= self.next_glance {
+        // 正面和仰望也能短暂扫视。随机偏移与指针目标分开，开关只作用于对应轴。
+        if cursor.is_some() && self.still_time > 0.65 && now >= self.next_glance {
             let angle = self.random() * TAU;
-            let magnitude = 0.10 + self.random() * 0.14;
+            let magnitude = if front_region {
+                0.22 + self.random() * 0.17
+            } else {
+                0.19 + self.random() * 0.15
+            };
             self.glance_target = (angle.cos() * magnitude, angle.sin() * magnitude);
             self.glance_until = now + 0.24 + self.random() * 0.40;
             self.next_glance = self.glance_until + 1.1 + self.random() * 2.5;
@@ -1059,8 +1061,18 @@ impl Animation {
             self.stealth_glance
         } else {
             (
-                x / length + self.glance_target.0,
-                y / length + self.glance_target.1,
+                x / length
+                    + if motions.enabled(Motion::Horizontal) {
+                        self.glance_target.0
+                    } else {
+                        0.
+                    },
+                y / length
+                    + if motions.enabled(Motion::Vertical) {
+                        self.glance_target.1
+                    } else {
+                        0.
+                    },
             )
         };
         if self.stealth_kind == 0
@@ -1070,17 +1082,11 @@ impl Animation {
             // downward eye line meets the person looking up at it.
             gaze_target.1 += 0.12;
         }
-        if let Some(held) = held {
-            if held.smooth_gaze {
-                self.gaze.0 += (held.gaze.0 - self.gaze.0) * speed;
-                self.gaze.1 += (held.gaze.1 - self.gaze.1) * speed;
-            } else {
-                self.gaze = held.gaze;
-            }
-        } else {
-            self.gaze.0 += (gaze_target.0 - self.gaze.0) * speed;
-            self.gaze.1 += (gaze_target.1 - self.gaze.1) * speed;
+        if cursor.is_none() {
+            gaze_target = (0., 0.12);
         }
+        self.gaze.0 += (gaze_target.0 - self.gaze.0) * speed;
+        self.gaze.1 += (gaze_target.1 - self.gaze.1) * speed;
         if self.next_blink == 0. {
             self.next_blink = now + 2.4 + self.random() * 2.4;
         }
@@ -1187,7 +1193,10 @@ impl Animation {
                 3 => 0.15,
                 _ => 0.,
             };
-            *ear = sign * (droop + pulse + 0.026 * (now * 2.2 + i as f32).sin());
+            *ear = sign * droop;
+            if motions.enabled([Motion::LeftEar, Motion::RightEar][i]) {
+                *ear = sign * (droop + pulse + 0.026 * (now * 2.2 + i as f32).sin());
+            }
         }
         if front_region {
             for i in 0..4 {
@@ -1200,7 +1209,7 @@ impl Animation {
             }
         }
         let center_body = center_transition.map(center_body_pose);
-        RigPose {
+        let mut pose = RigPose {
             gaze: self.gaze,
             head: if zone == 0 {
                 Turn::default()
@@ -1284,7 +1293,29 @@ impl Animation {
                 && zone != 0
                 && lower_pose_active)
                 .then_some(self.down_turn),
+        };
+        if !motions.enabled(Motion::Blink) {
+            pose.blink = 0.;
         }
+        if !motions.enabled(Motion::Tail) {
+            pose.tail = 0.;
+        }
+        if !motions.enabled(Motion::Tuft) {
+            pose.tuft_twitch = 0.;
+        }
+        if !motions.enabled(Motion::Whiskers) {
+            pose.whisker_breeze = 0.;
+        }
+        if !motions.enabled(Motion::Nose) {
+            pose.nose_twitch = 0.;
+        }
+        if !motions.enabled(Motion::Breath) {
+            pose.breath = 0.;
+        }
+        if !motions.enabled(Motion::Ribbon) {
+            pose.scarf_breeze = 0.;
+        }
+        pose
     }
 }
 

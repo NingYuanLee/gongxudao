@@ -1,0 +1,93 @@
+/* 角色分层与道具抽查。画面、预览卡与导出共享相同的 SVG。 */
+:is(#rig,#gear) [hidden]{display:none!important}
+#rig,#gear{scroll-margin-top:100px;overflow-anchor:none}
+.libraryTitle{margin:24px 0 13px}
+.libraryTitle h2{margin:0}
+.libraryTabs,.propFilters,.propFilters .row,.layerQuick,.rigSelect,.rigSelect .row{gap:6px}
+.libraryTabs button,.propFilters button,.layerQuick button{padding:6px 13px}
+.libraryTabs button.on,.layerQuick button.on{font-weight:600}
+.rigLayout,.propLayout{display:grid;gap:16px;align-items:start}
+.rigLayout{grid-template-columns:minmax(0,1.13fr) minmax(400px,1fr)}
+.rigLayout .panel,.propLayout .panel{padding:16px;margin-top:12px}
+@media(min-width:950px){#gear #perchGear{grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr)}}
+#perchGear h3{margin:0}
+#perchArt,#perchPreview{display:block;width:100%;height:clamp(215px,34vw,395px);object-fit:contain;margin:8px auto 14px;background:var(--stage);border-radius:12px}
+#perchPreview,#perchArt{padding:0;border:0;cursor:pointer}
+#perchArt svg{display:block;margin:auto;width:100%;height:100%}
+#perchPreview svg{display:block;margin:auto;width:100%;height:100%}
+#perchPose{max-width:100%}
+.rigCanvas,.propFocus{position:sticky;top:100px}
+.rigCanvas .row{margin-top:11px}
+.rigCanvas p:empty,#gearStatus:empty{display:none}
+#stack{height:clamp(328px,60vh,636px);overflow:hidden}
+#stack>svg,#propView>svg{display:block;width:100%;height:100%;min-width:0;min-height:0}
+#stack,#propView{grid-template:100% / 100%}
+#fitLayers{font-size:13px;padding:4px 11px}
+#fitLayers[aria-pressed=true]{background:#e4f1ed;border-color:#549588}
+.rigSelect select{max-width:100%;padding:4px 8px;font-size:14px}
+.rigSelect label{font-size:14px}
+#rigMove{flex:1 1 auto}
+#rigAt{width:92px;flex:1;min-width:58px;cursor:pointer}
+#rigProgress{min-width:46px;text-align:right;font:13px monospace;color:#406766}
+#rigMove select{max-width:132px}
+#pick{grid-template-columns:repeat(11,minmax(0,1fr))}
+.layerQuick{padding:9px 0}
+.layerQuick button,.propFilters button{font-size:13px;padding:5px 10px}
+#checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;margin-bottom:10px}
+@media(min-width:781px){
+ #checks{max-height:clamp(266px,calc(60vh - 62px),560px);overflow-y:auto;scrollbar-gutter:stable;padding-right:4px}
+}
+#checks .check{padding:4px 0;gap:4px;line-height:1.5;font-size:14px}
+#checks label,#propLayers label{cursor:pointer;display:flex;align-items:center;gap:4px;min-width:0}
+#checks label input,#propLayers input{flex-shrink:0;margin:3px 4px 3px 1px}
+#checks label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#checks button{padding:4px 7px;flex-shrink:0;color:#15756a;font-size:12px;border:0;background:#eff5f1;margin-left:auto}
+#checks button:hover{background:#d1e9df}
+#checks .muted{color:#778680}
+.propFilters{margin:15px 0 0}
+.propFilters input,.propFilters select{width:auto;max-width:100%;height:35px;border:1px solid #cdd7d1;border-radius:8px;background:white;color:inherit;font-family:inherit;font-size:14px;padding:4px 11px}
+.propFilters input{width:min(198px,100%)}
+.propLayout{grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr)}
+.propLayout h3{margin:0}
+#propCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin-top:11px;align-content:start;max-height:clamp(336px,54vh,690px);overflow-y:auto;scrollbar-gutter:stable;padding-right:6px}
+#propCards button{padding:3px 3px 6px;text-align:center;font-size:13px;line-height:1.5;border-radius:10px;min-width:0}
+#propCards svg{display:block;width:100%;height:80px;pointer-events:none;padding:6px 5px;background:var(--stage);border-radius:7px;margin-bottom:6px}
+#propCards button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+#propCards button.on{border-color:#135f54}
+#propCards p{grid-column:1/-1;padding:10px}
+#propView{height:clamp(206px,34vh,372px);margin:13px 0}
+#propLayers,#propScenes{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14px;margin:8px 0}
+#propLayers label{font-size:13px}
+#propLayers{max-height:134px;overflow:auto}
+#propScenes span{display:inline-flex;align-items:center;gap:6px}
+#propScenes a{font-size:14px}
+#propScenes button{font-size:13px;padding:3px 9px;border-color:#b9d3ca;color:#155e55;background:#f3f9f6}
+#propScenes button:hover{background:#e5f2ec}
+.propDownloads{padding-top:12px;border-top:1px solid var(--line);margin-top:13px;font-size:14px}
+#classicGear{margin-top:15px}
+#classicGear>.row{margin-top:10px}
+@media(max-width:1050px){
+ .rigLayout{grid-template-columns:1fr 1fr}
+ #pick{grid-template-columns:repeat(9,minmax(0,1fr))}
+ .rigCanvas,.propFocus{position:static}
+ .propLayout{grid-template-columns:minmax(0,1.35fr) minmax(266px,1fr)}
+ #propCards{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+ #checks .check{font-size:13px}
+}
+@media(max-width:780px){
+ .rigLayout,.propLayout{grid-template-columns:100%;gap:0}
+ .rigLayout .panel,.propLayout .panel{padding:12px}
+ #stack{height:clamp(230px,36vh,364px)}
+ #pick{grid-template-columns:repeat(11,minmax(0,1fr))}
+ #rig,#gear{scroll-margin-top:14px}
+ .libraryTitle{margin:15px 0 10px;gap:7px}
+ .libraryTitle h2{font-size:20px}
+ .libraryTitle .right,.propFilters .right{margin-left:0}
+ .libraryTitle a,.rigCanvas b{font-size:13px}
+ .libraryTabs button,.layerQuick button{font-size:13px;padding:5px 8px}
+ .propFilters input{flex:1;min-width:124px}
+ .propFocus{grid-row:1}
+ #propView{height:clamp(156px,23vh,234px)}
+ #propCards{max-height:45vh}
+ #checks button{padding:4px 5px}
+}

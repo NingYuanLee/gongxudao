@@ -177,7 +177,88 @@ fn frame_pixels(mask: &Mask, dpi: u32, light: bool) -> Vec<u8> {
     }
     pixels
 }
+// 直边的每一列相同。保留两端完整圆角及三倍阴影半径，仅复制中间的平直部分。
+// 缓存不随展开宽度增长，改变 DPI、窗口高度或停靠边时换成一份新的端部图。
+struct Ends {
+    key: (i32, u32, Option<Edge>),
+    mask: Mask,
+    pixels: Option<(bool, Vec<u8>)>,
+}
+thread_local! {static ENDS:RefCell<Option<Ends>>=const{RefCell::new(None)};}
+
+fn reference_width(h: i32, dpi: u32) -> i32 {
+    h + 2 * ((12. * dpi.max(96) as f32 / 96.).ceil() as i32 + 2)
+}
+fn ends<R>(h: i32, dpi: u32, edge: Option<Edge>, draw: impl FnOnce(&mut Ends) -> R) -> R {
+    ENDS.with_borrow_mut(|cache| {
+        let key = (h, dpi, edge);
+        if cache.as_ref().is_none_or(|saved| saved.key != key) {
+            *cache = Some(Ends {
+                key,
+                mask: direct_mask(reference_width(h, dpi), h, dpi, edge),
+                pixels: None,
+            });
+        }
+        draw(cache.as_mut().unwrap())
+    })
+}
+
+fn expand<T: Copy>(src: &[T], row: usize, dst: &mut [T], width: usize) {
+    let left = row / 2;
+    let right = width - (row - left);
+    for (a, b) in src.chunks_exact(row).zip(dst.chunks_exact_mut(width)) {
+        b[..left].copy_from_slice(&a[..left]);
+        b[left..right].fill(a[left]);
+        b[right..].copy_from_slice(&a[left..]);
+    }
+}
+
 pub fn mask(w: i32, h: i32, dpi: u32, edge: Option<Edge>) -> Mask {
+    if w < reference_width(h, dpi) {
+        return direct_mask(w, h, dpi, edge);
+    }
+    ends(h, dpi, edge, |ends| {
+        let width = w + 2 * padding(dpi);
+        let height = ends.mask.height;
+        let mut alpha = vec![0; (width * height) as usize];
+        expand(
+            &ends.mask.alpha,
+            ends.mask.width as usize,
+            &mut alpha,
+            width as usize,
+        );
+        Mask {
+            width,
+            height,
+            alpha,
+        }
+    })
+}
+fn paint_edge(mask: &Mask, dpi: u32, edge: Option<Edge>, light: bool, dst: &mut [u8]) {
+    let h = mask.height - 2 * padding(dpi);
+    if mask.width - 2 * padding(dpi) < reference_width(h, dpi) {
+        dst.copy_from_slice(&frame_pixels(mask, dpi, light));
+        return;
+    }
+    ends(h, dpi, edge, |ends| {
+        if ends
+            .pixels
+            .as_ref()
+            .is_none_or(|(theme, _)| *theme != light)
+        {
+            ends.pixels = Some((light, frame_pixels(&ends.mask, dpi, light)));
+        }
+        let source = &ends.pixels.as_ref().unwrap().1;
+        expand(
+            source.as_chunks::<4>().0,
+            ends.mask.width as usize,
+            dst.as_chunks_mut::<4>().0,
+            mask.width as usize,
+        );
+    });
+}
+
+fn direct_mask(w: i32, h: i32, dpi: u32, edge: Option<Edge>) -> Mask {
     let p = padding(dpi);
     let (width, height) = (w + 2 * p, h + 2 * p);
     let polygon = outline(w, h, dpi, edge);
@@ -279,7 +360,7 @@ struct Surface {
     height: i32,
 }
 impl Surface {
-    unsafe fn new(mask: &Mask, dpi: u32) -> Result<Self, String> {
+    unsafe fn new(mask: &Mask, dpi: u32, edge: Option<Edge>) -> Result<Self, String> {
         let dc = CreateCompatibleDC(null_mut());
         if dc.is_null() {
             return Err("无法创建轮廓绘制缓冲区。".into());
@@ -303,7 +384,7 @@ impl Surface {
         }
         let old = SelectObject(dc, bitmap);
         let pixels = std::slice::from_raw_parts_mut(bits as *mut u8, mask.alpha.len() * 4);
-        pixels.copy_from_slice(&frame_pixels(mask, dpi, crate::config::theme::is_light()));
+        paint_edge(mask, dpi, edge, crate::config::theme::is_light(), pixels);
         Ok(Self {
             dc,
             bitmap,
@@ -417,7 +498,7 @@ pub unsafe fn configure(
             return Ok(());
         }
         let mask = mask(w, h, dpi, edge);
-        let surface = Surface::new(&mask, dpi)?;
+        let surface = Surface::new(&mask, dpi, edge)?;
         let region = opaque_region(&mask);
         if region.is_null() {
             return Err("无法创建轮廓裁切区域。".into());
@@ -557,6 +638,36 @@ pub unsafe fn fringe_matches_background(owner: HWND) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn stretching_only_the_straight_span_preserves_coverage_and_shadow() {
+        for (dpi, w) in [
+            (96, 110),
+            (120, 452),
+            (144, 676),
+            (216, 1140),
+            (240, 1174),
+            (288, 235),
+        ] {
+            let h = (32 * dpi as i32 + 48) / 96;
+            for edge in [
+                None,
+                Some(Edge::Top),
+                Some(Edge::Left),
+                Some(Edge::Bottom),
+                Some(Edge::Right),
+            ] {
+                let expected = direct_mask(w, h, dpi, edge);
+                let stretched = mask(w, h, dpi, edge);
+                assert!(expected.alpha == stretched.alpha, "{w}px @ {dpi} {edge:?}");
+                let light = dpi % 5 == 0;
+                let pixels = frame_pixels(&expected, dpi, light);
+                let mut actual = vec![0; pixels.len()];
+                paint_edge(&stretched, dpi, edge, light, &mut actual);
+                assert!(pixels == actual, "阴影或边缘有误 {w}px @ {dpi} {edge:?}");
+            }
+        }
+    }
+
     #[test]
     fn straight_to_corner_curvature_vanishes_at_both_ends() {
         for edge in [

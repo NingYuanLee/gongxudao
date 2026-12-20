@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="930" height="844" viewBox="0 0 930 844" data-body="neck" stroke-linecap="round" stroke-linejoin="round">
+<title>序仔 · 后颈毛 · 部件原画与动作姿态</title>
+<desc>仰头时从头后露出的颈毛，随头部朝向转动。 原画用于动作装配，姿态用于对照。图注和底纸可单独隐藏。</desc>
+<defs><linearGradient x1="0" y1="0" x2="0" y2="1" id="pigment-87"><stop offset="0" stop-color="#519783" /><stop offset="0.25" stop-color="#82c6a8" /><stop offset="0.5" stop-color="#a4ddba" /><stop offset="0.75" stop-color="#91ceab" /><stop offset="1" stop-color="#5ca28e" /></linearGradient></defs>
+<g id="paper" inkscape:groupmode="layer" inkscape:label="底纸">
+<rect x="0" y="0" width="930" height="844" rx="0" fill="#f3f4ed"/>
+<rect x="46" y="213" width="412" height="238" rx="13" fill="#fffefa"/>
+<rect x="472" y="213" width="412" height="238" rx="13" fill="#fffefa"/>
+<rect x="46" y="537" width="412" height="238" rx="13" fill="#fffefa"/>
+<rect x="472" y="537" width="412" height="238" rx="13" fill="#fffefa"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="图注与编号" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="46" y="33" width="34" height="4" rx="2" fill="#cf774c"/>
+<text x="92" y="41" font-size="16" fill="#24685c" font-weight="600" text-anchor="start">序仔    /    身体部件    /    躯干</text>
+<text x="46" y="99" font-size="39" fill="#103e39" font-weight="700" text-anchor="start">后颈毛</text>
+<text x="46" y="134" font-size="16" fill="#526e69" font-weight="500" text-anchor="start">仰头时从头后露出的颈毛，随头部朝向转动。</text>
+<text x="884" y="43" font-size="18" fill="#24685c" font-weight="600" text-anchor="end">10   /   18</text>
+<text x="884" y="99" font-size="19" fill="#24685c" font-weight="600" text-anchor="end">2 格原画     2 格姿态</text>
+<rect x="46" y="167" width="27" height="27" rx="7" fill="#24685c"/>
+<text x="59.5" y="187" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="85" y="189" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">部件原画</text>
+<text x="199" y="188" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">同一画法只收一格，左右按画面方向标注</text>
+<text x="884" y="188" font-size="16" fill="#24685c" font-weight="600" text-anchor="end">2 格</text>
+<text x="60" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A01</text>
+<text x="252.0" y="420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">16  向右抬头</text>
+<text x="252.0" y="441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="486" y="235" font-size="13" fill="#24685c" font-weight="600" text-anchor="start">A02</text>
+<text x="678.0" y="420" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">29  仰望正上方</text>
+<text x="678.0" y="441" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<rect x="46" y="491" width="27" height="27" rx="7" fill="#a55437"/>
+<text x="59.5" y="511" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="85" y="513" font-size="22" fill="#1b4843" font-weight="650" text-anchor="start">动作姿态</text>
+<text x="199" y="512" font-size="15" fill="#526e69" font-weight="500" text-anchor="start">按实际动作取样，保留镜像、倾斜和关节弯曲</text>
+<text x="884" y="512" font-size="16" fill="#a55437" font-weight="600" text-anchor="end">2 格</text>
+<text x="60" y="559" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B01</text>
+<text x="252.0" y="744" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">10  向左抬头</text>
+<text x="252.0" y="765" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<text x="486" y="559" font-size="13" fill="#a55437" font-weight="600" text-anchor="start">B02</text>
+<text x="678.0" y="744" font-size="16" fill="#163e3a" font-weight="600" text-anchor="middle">26  左侧微仰</text>
+<text x="678.0" y="765" font-size="13" fill="#526e69" font-weight="500" text-anchor="middle">跟随</text>
+<rect x="46" y="806" width="838" height="1" rx="0" fill="#c9d7ce"/>
+<text x="46" y="830" font-size="14" fill="#526e69" font-weight="500" text-anchor="start">分层 SVG    /    原画与姿态按格放大，尺寸不代表实际比例</text>
+<text x="884" y="830" font-size="14" fill="#526e69" font-weight="600" text-anchor="end">序仔   ·   后颈毛</text>
+</g>
+<g id="originals" inkscape:groupmode="layer" inkscape:label="A  部件原画">
+<g id="A01" data-name="16  向右抬头" data-box="54 238 396 158" data-poses="0.10 0.16" data-frames="0.10.ear.0 0.16.ear.0" data-view="1 0 0 1 68 -36" transform="translate(252 317) scale(3.091234) translate(-346.500000 -318.904755) matrix(1 0 0 1 68 -36)" data-binds="16.nape 10.nape" inkscape:groupmode="layer" inkscape:label="A01  16  向右抬头  /  跟随"><g id="art-16-nape"><path fill="#438978" d="M252 333Q278 328 293 344Q296 355 305 360Q297 363 298 369Q281 373 271 378Z" /><path fill="#1a6c5f" opacity="0.6" d="M266 340Q293 340 302 363Q291 357 288 365L286 361L277 367Z" /></g></g>
+<g id="A02" data-name="29  仰望正上方" data-box="480 238 396 158" data-poses="0.26 0.27 0.28 0.29 0.30 0.31 0.32" data-frames="0.26.ear.0 0.27.ear.0 0.28.ear.0 0.29.ear.0 0.30.ear.0 0.31.ear.0 0.32.ear.0" data-view="1 0 0 1 0 0" transform="translate(678 317) scale(2.19186) translate(-300.301346 -311.563919) matrix(1 0 0 1 0 0)" data-binds="29.nape 26.nape 27.nape 28.nape 30.nape 31.nape 32.nape" inkscape:groupmode="layer" inkscape:label="A02  29  仰望正上方  /  跟随"><g id="art-29-nape"><path fill="url(#pigment-87)" d="M236 311C238 294 254 285 277 281C301 277 335 279 353 291C364 299 367 313 363 325C351 341 324 344 304 344C266 343 234 337 236 311Z" /><path fill="#1a6c5f" opacity="0.68" d="M237 310Q254 320 273 317L266 312C299 320 324 317 349 309L340 316Q353 313 364 304Q370 338 315 343C266 346 232 336 237 310Z" /><path fill="#fcffdc" opacity="0.29" d="M245 302Q254 285 292 284L278 288L294 288Q271 297 263 301L269 295Q255 297 245 302M311 284Q344 284 355 300Q340 292 337 292L342 296Q325 289 311 284" /><path fill="#4a9983" opacity="0.22" d="M251 303Q268 315 282 312L273 309Q301 314 322 308L316 312Q345 309 354 301Q351 324 294 323Q259 321 251 303" /></g></g>
+</g>
+<g id="examples" inkscape:groupmode="layer" inkscape:label="B  动作姿态">
+<g id="B01" data-name="10  向左抬头" data-box="54 562 396 158" data-poses="0.10" data-frames="0.10.ear.0" data-view="-1 0 0 1 532 -36" transform="translate(252 641) scale(3.091234) translate(-253.500000 -318.904755) matrix(-1 0 0 1 532 -36)" data-frame="0.10.ear.0" inkscape:groupmode="layer" inkscape:label="B01  10  向左抬头  /  跟随"><use xlink:href="#art-16-nape" /></g>
+<g id="B02" data-name="26  左侧微仰" data-box="480 562 396 158" data-poses="0.26" data-frames="0.26.ear.0" data-view="-1 0 0 1 600 0" transform="translate(678 641) scale(2.19186) translate(-299.698654 -311.563919) matrix(-1 0 0 1 600 0)" data-frame="0.26.ear.0" inkscape:groupmode="layer" inkscape:label="B02  26  左侧微仰  /  跟随"><use xlink:href="#art-29-nape" /></g>
+</g>
+</svg>

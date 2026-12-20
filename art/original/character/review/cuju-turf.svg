@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="-16 -16 32 32" width="384" height="384">
+ <title>蹴鞠 · 跟着序仔冒出的小草簇</title>
+ <desc>不连续的一小簇草，草尖朝前弯，草根无底板。每一簇沿实际球路独立淡出。</desc>
+ <g id="cuju-roots" inkscape:groupmode="layer" inkscape:label="低矮的草根和投影">
+  <path fill="#155641" opacity=".42" d="M-11 5Q-8 4-5 4.7Q0 2.5 9 4.3L7 5.2L11 5.6Q7 7 2 6.6Q-7 7.3-11 5Z"/>
+  <path fill="#236846" d="M-8 5Q-8.6 1-12-1Q-7-1-4 2Q-4-3-7-6Q-1-5 0 1Q2-8 8-10Q5-5 5 1Q8-2 12-1Q8 1 7 5Q1 7-8 5Z"/>
+ </g>
+ <g id="cuju-blades" inkscape:groupmode="layer" inkscape:label="高低弯叶">
+  <path fill="#48a85e" d="M-7.7 4.4Q-8 2-10.3.1Q-6-.1-3 4.7Q-3.2-.5-5.5-4.6Q-1-3 0 3Q2-5.8 6.6-8.2Q3-3 4.6 3.4Q6.5.2 10-.2L6.7 4.6Q1 6.4-7.7 4.4Z"/>
+  <path fill="#9ad25a" d="M-5.6-4.4Q-1.1-3 .4 4L-2.5 3.8Q-2.5-.6-5.6-4.4ZM1.2 4Q1.7-2.8 6.3-7.6Q3-1 3.8 2.7ZM-6 4.5Q-7 1.4-9.7.4Q-5.7.5-3.3 4.5Z"/>
+ </g>
+ <g id="cuju-tips" inkscape:groupmode="layer" inkscape:label="前景嫩芽">
+  <path fill="#cde875" d="M-2.6 4.9Q-2 2-4.8.8Q-.7 1-.2 4.3Q.4 1 3.7.1Q2.2 2.6 2.2 4.9ZM4.8 4Q6.4 1.5 8.3.8Q6.8 2.3 6.5 3.8Z"/>
+  <path fill="#f1f29d" d="M-.3 4.4Q-1.4 2.3-3.4 1.6Q-1.5 3.4-1.4 4.7ZM1.6 1.7L3.5.3L2.1 2.5Z"/>
+ </g>
+ <g id="cuju-flecks" inkscape:groupmode="layer" inkscape:label="跃起的两枚小碎叶">
+  <path fill="#64bc5b" d="M-9-4Q-12-4-13-7Q-9.8-7-9-4ZM8-4Q9-7 12-6.4Q11.2-4 8-4Z"/>
+ </g>
+</svg>
