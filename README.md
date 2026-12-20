@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-trailer.mp4"><img src="art/derived/launch/cover.jpg" width="100%" alt="共序岛，住在桌面上的小狐灵序仔在云海上的小岛向你招手。点开观看 96 秒宣传片。"></a>
+  <a href="https://gongxudao.lijiancishui.chatgpt.site#film"><img src="art/derived/launch/cover.jpg" width="100%" alt="共序岛，住在桌面上的小狐灵序仔在云海上的小岛向你招手。点开观看 96 秒宣传片。"></a>
 </p>
 
 <h1 align="center">共序岛</h1>
@@ -11,7 +11,8 @@
 
 <p align="center">
   <strong><a href="https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-0.2.0-windows-x64.zip">下载 Windows 版</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-trailer.mp4">观看 96 秒短片</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.lijiancishui.chatgpt.site">逛官网</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.lijiancishui.chatgpt.site#film">观看 96 秒短片</a>
   &nbsp; · &nbsp; <a href="https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0">版本说明</a>
   &nbsp; · &nbsp; <a href="docs/product/README.md">使用说明</a>
 </p>
@@ -55,7 +56,7 @@
 
 按住序仔，瞄准屏幕边缘的洞口，把它甩出去。它会蜷成一团，沿路翻出小草，撞墙时挤压回弹。进球后留意地面拱起的小土包，看看它从哪儿钻回来。
 
-<p align="center"><img src="art/derived/launch/cuju.gif" width="620" alt="序仔滚过桌面，三次反弹后进球，沿地下路线回到小窗"></p>
+<p align="center"><a href="https://gongxudao.lijiancishui.chatgpt.site#cuju"><img src="art/derived/launch/cuju.gif" width="620" alt="序仔滚过桌面，三次反弹后进球，沿地下路线回到小窗"></a><br><a href="https://gongxudao.lijiancishui.chatgpt.site#cuju"><strong>去网页踢一球 →</strong></a></p>
 
 「设置 → 蹴鞠积分」里可以查看进球记录、得分、碰撞次数和最近 100 次命中率。开挂档帮你转向，力度还得靠自己。挑战档开局时会出现风向标。
 
@@ -127,6 +128,8 @@ cargo test --locked
 修改角色素材时参考 [烘焙和测试说明](docs/engineering/README.md#构建与发布) 与 [Python 依赖](tools/requirements.txt)。
 
 </details>
+
+[下载横屏高清原片](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-trailer.mp4) · [下载 40 秒手机竖版](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-vertical.mp4) · [中文字幕与校验值](https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0)
 
 界面截图使用示例数据。宣传片与页面动图使用序仔的实装画面，云海和悬岛采用 [AI 辅助绘制的宣传插画](art/original/reference/launch/prompts.md)。短片含原创配乐及合成配音。
 
