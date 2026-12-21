@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://gongxudao.lijiancishui.chatgpt.site#film"><img src="art/derived/launch/cover.jpg" width="100%" alt="共序岛，住在桌面上的小狐灵序仔在云海上的小岛向你招手。点开观看 96 秒宣传片。"></a>
+  <a href="https://gongxudao.lijiancishui.chatgpt.site#film"><img src="art/derived/launch/cover.jpg" width="100%" alt="共序岛，住在桌面上的小狐灵序仔在云海上的小岛向你招手。点开观看常用功能演示，手机可选竖版。"></a>
 </p>
 
 <h1 align="center">共序岛</h1>
@@ -11,8 +11,10 @@
 
 <p align="center">
   <strong><a href="https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-0.2.0-windows-x64.zip">下载 Windows 版</a></strong>
-  &nbsp; · &nbsp; <a href="https://gongxudao.lijiancishui.chatgpt.site">逛官网</a>
-  &nbsp; · &nbsp; <a href="https://gongxudao.lijiancishui.chatgpt.site#film">观看 96 秒短片</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.lijiancishui.chatgpt.site">官网</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.z2l.top/">国内站</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.z2l.top/#wide">横版演示 02:32</a>
+  &nbsp; · &nbsp; <a href="https://gongxudao.z2l.top/#vertical">竖版演示 02:00</a>
   &nbsp; · &nbsp; <a href="https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0">版本说明</a>
   &nbsp; · &nbsp; <a href="docs/product/README.md">使用说明</a>
 </p>
@@ -20,7 +22,7 @@
 
 ## 三步上岛
 
-1. 下载 [gongxudao-0.2.0-windows-x64.zip](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-0.2.0-windows-x64.zip)。
+1. 在[国内下载页](https://gongxudao.z2l.top/release/)或 [GitHub Releases](https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0) 下载 `gongxudao-0.2.0-windows-x64.zip`。
 2. 右键选择「全部解压」，把文件放在同一个文件夹。
 3. 打开解压后的文件夹，双击 **`gongxudao.exe`**。序仔会从屏幕边缘的小窗探出头。
 
@@ -129,7 +131,16 @@ cargo test --locked
 
 </details>
 
-[下载横屏高清原片](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-trailer.mp4) · [下载 40 秒手机竖版](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-vertical.mp4) · [中文字幕与校验值](https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0)
+### 序仔放映室
+
+打开[横版演示](https://gongxudao.lijiancishui.chatgpt.site/#wide)或[竖版演示](https://gongxudao.lijiancishui.chatgpt.site/#vertical)，可以从章节目录直接跳到感兴趣的操作。想先看一眼序仔，也可以播放 [96 秒短片](https://gongxudao.lijiancishui.chatgpt.site/#trailer)。
+
+| 常用功能演示 | 图文剪贴板 | 番茄时钟 | 对话和任务 | 桌面蹴鞠 | 下载和启动 |
+| --- | --- | --- | --- | --- | --- |
+| [横版高清 MP4](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-features-wide.mp4) | 00:48 | 01:00 | 01:12 | 01:50 | 02:16 |
+| [竖版高清 MP4](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-features-vertical.mp4) | 00:38 | 00:48 | 00:58 | 01:30 | 01:44 |
+
+[国内下载视频和字幕](https://gongxudao.z2l.top/release/#videos) · [40 秒手机短片](https://github.com/NingYuanLee/gongxudao/releases/download/v0.2.0/gongxudao-vertical.mp4) · [GitHub 全部文件](https://github.com/NingYuanLee/gongxudao/releases/tag/v0.2.0)
 
 界面截图使用示例数据。宣传片与页面动图使用序仔的实装画面，云海和悬岛采用 [AI 辅助绘制的宣传插画](art/original/reference/launch/prompts.md)。短片含原创配乐及合成配音。
 
